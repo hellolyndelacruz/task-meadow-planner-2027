@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2027 Planner</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='4' y='8' width='56' height='52' rx='10' fill='%23fcf3e3' stroke='%234e6a36' stroke-width='4'/><path d='M4 18a10 10 0 0 1 10-10h36a10 10 0 0 1 10 10v6H4z' fill='%234e6a36'/><rect x='16' y='2' width='7' height='14' rx='3.5' fill='%232c3323'/><rect x='41' y='2' width='7' height='14' rx='3.5' fill='%232c3323'/><circle cx='45' cy='35' r='6' fill='%23e3a94f'/><path d='M9 56l15-20 8 10 7-7 16 17z' fill='%234e6a36'/></svg>">
-<meta name="claude:search" content="An editable 2027 year planner website with five switchable pastel Swiss alpine themes (sage meadow, baby-blue lake, pink Swiss blossom, peach alpenglow, lavender edelweiss) and a dashboard header over a mountain silhouette showing yearly progress, open and overdue tasks and what is next. Add tasks in a task list and they appear on a monthly calendar automatically; plan monthly focus, goals and notes, track habits by day, and see the whole year at a glance with holidays and progress. Philippine and US holidays are marked with small PH and US flags in different colours and can be toggled. Interview tasks keep the company, position, stage, meeting link, interviewer, rate, source and their time zone, with the time converted. Each task can open a workspace: a built-in sheet (lead list, content calendar, checklist) with paste from Google Sheets, copy back out, a linked Google Sheet, and an Open Buffer button on social media sheets. A VA toolkit offers ready-made tasks for lead generation, social media, admin and support work, weekly routines, and custom templates and categories. It covers December 2026 to December 2027, and each month shows a real Swiss landscape photo with seasonal themes and falling petals, leaves, snow or fireflies. It also has an editable world clock with time zone codes such as EST and PST, quick-add presets, a time zone converter slider and work-hour strips, and a focus timer. Similar to a digital planner, bullet journal or agenda.">
+<meta name="claude:search" content="An editable 2027 year planner website with five switchable pastel Swiss alpine themes (sage meadow, baby-blue lake, pink Swiss blossom, peach alpenglow, lavender edelweiss) and a dashboard header over a mountain silhouette showing yearly progress, open and overdue tasks and what is next. Add tasks in a task list and they appear on a monthly calendar automatically; plan monthly focus, goals and notes, track habits by day, and see the whole year at a glance with holidays and progress. Philippine and US holidays are marked with small PH and US flags in different colours and can be toggled. A Google Calendar button opens the calendar, and each task has an Add to Google Calendar link. Interview tasks keep the company, position, stage, meeting link, interviewer, rate, source and their time zone, with the time converted. Each task can open a workspace: a built-in sheet (lead list, content calendar, checklist) with paste from Google Sheets, copy back out, a linked Google Sheet, and an Open Buffer button on social media sheets. A VA toolkit offers ready-made tasks for lead generation, social media, admin and support work, weekly routines, and custom templates and categories. It covers December 2026 to December 2027, and each month shows a real Swiss landscape photo with seasonal themes and falling petals, leaves, snow or fireflies. It also has an editable world clock with time zone codes such as EST and PST, quick-add presets, a time zone converter slider and work-hour strips, and a focus timer. Similar to a digital planner, bullet journal or agenda.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat&family=Inter+Tight:wght@300;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -42,6 +42,9 @@
 .ivw[hidden]{display:none}.ivw legend{font-weight:800;padding:0 6px;color:var(--ink)}
 .ivout{margin:-4px 0 0;font-size:14px;font-weight:700;color:var(--olive)}.ivout:empty{display:none}
 .x.join{display:inline-grid;place-items:center;text-decoration:none;color:var(--olive);font-weight:800}
+.hbtn{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.gbtn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;background:rgb(255 255 255/.14);border:1px solid rgb(255 255 255/.35);color:#fff;font-weight:800;text-decoration:none;backdrop-filter:blur(6px)}
+.gbtn:hover{background:rgb(255 255 255/.24)}
 #seasonFx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}
 .alps{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(90px,14vw,170px);z-index:-1;pointer-events:none}
 .alps .a1{fill:color-mix(in srgb,var(--cream) 5%,transparent)}.alps .a2{fill:color-mix(in srgb,var(--cream) 9%,transparent)}.alps .sn{fill:rgb(255 255 255/.85)}
@@ -294,7 +297,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
    <div>
     <h1>2027 <em>Planner</em></h1>
     <p class="lede" id="count">Tasks, goals and habits for the whole year, in one place.</p>
-    <button class="pri" id="newBtn" type="button">+ New task</button>
+    <div class="hbtn"><button class="pri" id="newBtn" type="button">+ New task</button><a class="gbtn" href="https://calendar.google.com/calendar/u/0/r" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="#fff"/><path d="M3 9h18V8a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3z" fill="#4285f4"/><rect x="7" y="2.5" width="2" height="5" rx="1" fill="#1a73e8"/><rect x="15" y="2.5" width="2" height="5" rx="1" fill="#1a73e8"/><text x="12" y="18.5" text-anchor="middle" font-size="8" font-weight="700" fill="#1a73e8" font-family="Arial">31</text></svg>Google Calendar</a></div>
     <div class="hclk" id="hclk"></div>
    </div>
    <div class="hud" id="hud"></div>
@@ -408,7 +411,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
    <div><label for="iv-post">Job post link</label><input id="iv-post" type="url" placeholder="https://"></div>
   </fieldset>
   <div><label for="f-notes">Notes</label><textarea id="f-notes" rows="2"></textarea></div>
-  <div class="acts"><button class="pri" value="save" id="fsave">Save task</button><button class="ghost" type="button" id="fws">Open workspace</button><button class="ghost" type="button" id="fcancel">Cancel</button><span class="grow"></span><button class="ghost" type="button" id="fdel">Delete</button></div>
+  <div class="acts"><button class="pri" value="save" id="fsave">Save task</button><button class="ghost" type="button" id="fws">Open workspace</button><a class="ghost lnk" id="fgcal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/u/0/r">Add to Google Calendar</a><button class="ghost" type="button" id="fcancel">Cancel</button><span class="grow"></span><button class="ghost" type="button" id="fdel">Delete</button></div>
  </form>
 </dialog>
 <div id="toast" role="status" hidden><span id="tmsg"></span><button id="tundo" type="button">Undo</button></div>
@@ -581,7 +584,14 @@ $('tcf').addEventListener('submit',e=>{e.preventDefault();const n=$('tcn').value
 const IVF={co:'company',role:'role',type:'type',stage:'stage',link:'link',who:'who',tz:'tz',rate:'rate',src:'source',post:'post'};
 function ivSet(v){for(const[k,f]of Object.entries(IVF))$('iv-'+k).value=v[f]||(k==='type'?'Video call':k==='stage'?'Interview':'')}
 function ivGet(){const o={};for(const[k,f]of Object.entries(IVF)){const v=$('iv-'+k).value.trim();if(v)o[f]=v}return o}
-function ivToggle(){$('ivw').hidden=$('f-cat').value!=='Interview';ivTime()}
+function ivToggle(){$('ivw').hidden=$('f-cat').value!=='Interview';ivTime();gcalLink()}
+function gcalLink(){const t=$('f-title').value.trim()||($('iv-co').value.trim()?'Interview · '+$('iv-co').value.trim():'Task'),d=$('f-date').value,tm=$('f-time').value;if(!d)return;
+ const p=n=>String(n).padStart(2,'0'),D=d.replace(/-/g,'');let dates;
+ if(tm){const s=new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8),...tm.split(':').map(Number)),e=new Date(s.getTime()+36e5),f=x=>`${x.getFullYear()}${p(x.getMonth()+1)}${p(x.getDate())}T${p(x.getHours())}${p(x.getMinutes())}00`;dates=f(s)+'/'+f(e)}
+ else{const e=new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8)+1);dates=D+'/'+e.getFullYear()+p(e.getMonth()+1)+p(e.getDate())}
+ const iv=$('f-cat').value==='Interview'?ivGet():{},det=[iv.role&&'Position: '+iv.role,iv.company&&'Company: '+iv.company,iv.who&&'Interviewer: '+iv.who,iv.stage&&'Stage: '+iv.stage,iv.rate&&'Rate: '+iv.rate,iv.post&&'Job post: '+iv.post,$('f-notes').value.trim()].filter(Boolean).join('\n');
+ const q=new URLSearchParams({action:'TEMPLATE',text:t,dates,details:det});if(iv.link)q.set('location',iv.link);$('fgcal').href='https://calendar.google.com/calendar/render?'+q}
+document.getElementById('tf').addEventListener('input',gcalLink);document.getElementById('tf').addEventListener('change',gcalLink);
 function ivTime(){const el=$('iv-out'),tz=$('iv-tz').value.trim(),d=$('f-date').value,t=$('f-time').value;el.textContent='';if(!tz||!d||!t||typeof resolveTz!=='function')return;const z=resolveTz(tz);if(!z){el.textContent='Time zone not found. Try EST, PST or a city name.';return}
  const[y,m,dd]=d.split('-').map(Number),[hh,mi]=t.split(':').map(Number),at=new Date(y,m-1,dd,hh,mi).getTime();el.textContent=`${fmtTime(t)} for you = ${tfmt(z.tz,at)} ${abbr(z.tz,at)} for them (${dfmt(z.tz,at)}).`}
 for(const id of ['f-cat','iv-tz','f-time','f-date'])$(id).addEventListener(id==='f-cat'?'change':'input',ivToggle);
