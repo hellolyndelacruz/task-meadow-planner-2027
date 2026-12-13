@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="mxm1qa4z">
+<meta name="build" content="mxm1v1cp">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2027 Planner</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='4' y='8' width='56' height='52' rx='10' fill='%23fcf3e3' stroke='%234e6a36' stroke-width='4'/><path d='M4 18a10 10 0 0 1 10-10h36a10 10 0 0 1 10 10v6H4z' fill='%234e6a36'/><rect x='16' y='2' width='7' height='14' rx='3.5' fill='%232c3323'/><rect x='41' y='2' width='7' height='14' rx='3.5' fill='%232c3323'/><circle cx='45' cy='35' r='6' fill='%23e3a94f'/><path d='M9 56l15-20 8 10 7-7 16 17z' fill='%234e6a36'/></svg>">
@@ -480,7 +480,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <dialog id="dlg">
  <form id="tf" method="dialog">
   <h2 id="dtitle">New task</h2>
-  <div id="tplw"><label for="f-tpl">Start from a template</label><select id="f-tpl"></select></div>
+  <div id="tplw"><label for="f-tpq">Start from a template</label><input id="f-tpq" type="search" placeholder="Search templates: birthday, Canva, interview…" autocomplete="off" style="margin-bottom:6px"><select id="f-tpl" aria-label="Template"></select></div>
   <div><label for="f-title">Task</label><input id="f-title" placeholder="What do you need to do?"></div>
   <div class="r3"><div><label for="f-date">Date</label><input id="f-date" type="date" min="2026-11-01" max="2027-12-31" required></div><div><label for="f-time">Start (optional)</label><input id="f-time" type="time"></div><div><label for="f-end">End (optional)</label><input id="f-end" type="time"></div></div>
   <div id="edw" hidden><label for="f-edate">End date (optional, for multi-day)</label><input id="f-edate" type="date" min="2026-11-01" max="2027-12-31"></div>
@@ -709,7 +709,7 @@ function fillCats(){const o=Object.keys(cats()).map(c=>`<option>${esc(c)}</optio
 fillCats();
 $('fm').innerHTML='<option value="">All months</option>'+MR.map(m=>`<option value="${mkey(m)}">${MN[mo(m)]} ${yr(m)}</option>`).join('');
 function openTask(id,date,tp){
- const t=id?S.tasks[id]:tp||null;S.edit=id||null;fillCats();fillTpl();$('tplw').hidden=!!id;
+ const t=id?S.tasks[id]:tp||null;S.edit=id||null;fillCats();$('f-tpq').value='';fillTpl();$('tplw').hidden=!!id;
  $('dtitle').textContent=id?'Edit task':'New task';
  $('f-title').value=t?.title||'';$('f-date').value=t?.date||date||S.sel||(inRange(TODAY)?TODAY:ds(S.m,1));
  $('f-time').value=t?.time||'';$('f-end').value=t?.end||'';$('f-link').value=t?.link||'';$('f-rem').value=t?.rem||'';$('f-cat').value=t?.cat||'General VA';$('f-pri').value=t?.pri||'Medium';$('f-st').value=t?.status||'To do';$('f-notes').value=t?.notes||'';$('f-rep').value='';ivSet(t?.iv||{});ivToggle();
@@ -731,9 +731,13 @@ $('tf').addEventListener('submit',e=>{
  S.sel=date;S.m=+date.slice(5,7)-1;$('dlg').close();
 });
 function allTpl(){return [...TPL.map(([g,c,it])=>[g,it.map(([title,pri,notes,cc])=>({title,cat:cc||c,pri,notes}))]),['My templates',Object.entries(S.tpl).sort((a,b)=>(a[1].made||0)-(b[1].made||0)).map(([id,x])=>({...x,id}))]]}
-function fillTpl(){$('f-tpl').innerHTML='<option value="">None</option>'+allTpl().filter(g=>g[1].length).map(([g,it],gi)=>`<optgroup label="${esc(g)}">${it.map((x,i)=>`<option value="${gi}:${i}">${esc(x.title)}</option>`).join('')}</optgroup>`).join('')}
+function fillTpl(q=''){q=q.trim().toLowerCase();const gs=allTpl().map(([g,it],gi)=>[g,gi,it.map((x,i)=>[x,i]).filter(([x])=>!q||[x.title,g,x.cat,x.notes].join(' ').toLowerCase().includes(q))]).filter(g=>g[2].length),n=gs.reduce((a,g)=>a+g[2].length,0),el=$('f-tpl');
+ el.innerHTML=(q?`<option value="">${n?n+' '+(n===1?'match':'matches'):'No templates match'}</option>`:'<option value="">None</option>')+gs.map(([g,gi,it])=>`<optgroup label="${esc(g)}">${it.map(([x,i])=>`<option value="${gi}:${i}">${esc(x.title)}</option>`).join('')}</optgroup>`).join('');
+ if(q)el.size=Math.max(2,Math.min(9,n+gs.length+1));else el.removeAttribute('size')}
 const getTpl=v=>{const[g,i]=v.split(':').map(Number);return allTpl()[g]?.[1][i]};
-$('f-tpl').addEventListener('change',e=>{const x=getTpl(e.target.value);if(!x)return;$('f-title').value=x.title;$('f-cat').value=x.cat;$('f-pri').value=x.pri||'Medium';$('f-notes').value=x.notes||'';ivToggle()});
+$('f-tpl').addEventListener('change',e=>{const x=getTpl(e.target.value);if(!x)return;$('f-title').value=x.title;$('f-cat').value=x.cat;$('f-pri').value=x.pri||'Medium';$('f-notes').value=x.notes||'';ivToggle();const v=e.target.value;if($('f-tpq').value){$('f-tpq').value='';fillTpl();$('f-tpl').value=v}});
+$('f-tpq').addEventListener('input',e=>fillTpl(e.target.value));
+$('f-tpq').addEventListener('keydown',e=>{const el=$('f-tpl');if(e.key==='Enter'){e.preventDefault();const o=[...el.options].find(o=>o.value);if(o){el.value=o.value;el.dispatchEvent(new Event('change'))}}else if(e.key==='ArrowDown'&&el.size>1){e.preventDefault();el.focus();el.selectedIndex=Math.min(1,el.options.length-1)}});
 function renderToolkit(){
  const tkd=$('tkd');if(!tkd.value)tkd.value=S.sel||(inRange(TODAY)?TODAY:ds(S.m,1));
  $('tklib').innerHTML=allTpl().map(([g,it],gi)=>`<div class="tg"><h3>${esc(g)}</h3>${it.length?`<div class="tps">${it.map((x,i)=>`<div class="tpw"><button class="tp" type="button" data-tp="${gi}:${i}" style="--c:${col(x)}">${esc(x.title)}<small>${esc(x.cat)} · ${EVC.has(x.cat)?'Event':esc(x.pri||'Medium')}</small></button>${x.id?`<button class="x" type="button" data-tpdel="${esc(x.id)}" aria-label="Delete template">✕</button>`:''}</div>`).join('')}</div>`:'<p class="empty">Templates you save on the right show up here.</p>'}</div>`).join('');
