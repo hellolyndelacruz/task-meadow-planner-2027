@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="build" content="mxm1n7jk">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2027 Planner</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='4' y='8' width='56' height='52' rx='10' fill='%23fcf3e3' stroke='%234e6a36' stroke-width='4'/><path d='M4 18a10 10 0 0 1 10-10h36a10 10 0 0 1 10 10v6H4z' fill='%234e6a36'/><rect x='16' y='2' width='7' height='14' rx='3.5' fill='%232c3323'/><rect x='41' y='2' width='7' height='14' rx='3.5' fill='%232c3323'/><circle cx='45' cy='35' r='6' fill='%23e3a94f'/><path d='M9 56l15-20 8 10 7-7 16 17z' fill='%234e6a36'/></svg>">
@@ -1277,6 +1278,12 @@ else cu('db').then(d=>{
   }
 })();
 
+</script>
+<script>
+/* website only: if a newer version is live, refresh once so the browser cache never shows an old page */
+(function(){if(!/github\.io$/.test(location.hostname))return;const me=document.querySelector('meta[name=build]')?.content;
+const chk=()=>fetch(location.pathname,{cache:'reload'}).then(r=>r.text()).then(t=>{const m=t.match(/name="build" content="([^"]+)"/);if(m&&m[1]!==me){const k='planner-upd-'+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.reload()}}}).catch(()=>{});
+chk();addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();
 </script>
 </body>
 </html>
