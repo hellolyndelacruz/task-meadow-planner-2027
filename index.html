@@ -24,10 +24,20 @@
 .hero h1,.hero .lede,.hclk{text-shadow:0 2px 18px rgb(0 0 0/.35)}
 .hud{color:var(--ink)}.ring circle:first-of-type{stroke:var(--blush)}
 .phc{font-size:13px;margin:10px 0 0;color:var(--mute)}.phc a{font-weight:700}
-.tp-fx{justify-content:space-between;border-top:1px solid var(--line);margin-top:4px;border-radius:0 0 12px 12px!important}
 .tp-sw2{width:38px;height:22px;border-radius:99px;background:var(--line);position:relative;flex:none}
 .tp-sw2::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--card);box-shadow:0 1px 3px rgb(0 0 0/.3);transition:left .2s}
 .tp-fx[aria-checked=true] .tp-sw2{background:var(--olive)}.tp-fx[aria-checked=true] .tp-sw2::after{left:19px}
+.thp{position:absolute;right:0;top:calc(100% + 8px);z-index:20;background:var(--card);border-radius:20px;padding:10px;width:min(320px,calc(100vw - 32px));box-shadow:0 24px 60px -16px rgb(0 0 0/.35);border:1px solid var(--line);display:grid;gap:6px}
+.thp[hidden]{display:none}
+.thh{margin:6px 8px 4px;font-size:13px;font-weight:800;color:var(--mute)}
+.thp button{display:flex;align-items:center;gap:14px;width:100%;padding:10px 12px;border-radius:14px;color:var(--ink);text-align:left;border:2px solid transparent;min-height:56px}
+.thp button:hover{background:var(--soft)}
+.thp button[aria-pressed=true]{background:var(--soft);border-color:var(--olive)}
+.thp button[aria-pressed=true]::after{content:"";margin-left:auto;flex:none;width:12px;height:7px;border:solid var(--olive);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translate(2px,-2px)}
+.sws{display:flex;gap:3px;padding:5px 6px;border-radius:10px;background:color-mix(in srgb,var(--ink) 6%,transparent);flex:none}
+.sws i{width:10px;height:22px;border-radius:5px;box-shadow:inset 0 0 0 1px rgb(0 0 0/.08)}
+.tx b{display:block;font:600 18px/1.2 var(--hf)}.tx small{display:block;font-size:13px;color:var(--mute);font-weight:600;line-height:1.35}
+.tp-fx{justify-content:space-between;background:var(--soft)!important;border-radius:14px!important;margin-top:4px;font-weight:700;min-height:48px!important}
 #seasonFx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}
 .alps{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(90px,14vw,170px);z-index:-1;pointer-events:none}
 .alps .a1{fill:color-mix(in srgb,var(--cream) 5%,transparent)}.alps .a2{fill:color-mix(in srgb,var(--cream) 9%,transparent)}.alps .sn{fill:rgb(255 255 255/.85)}
@@ -37,13 +47,6 @@
 .thb{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 14px 6px 6px;border-radius:99px;background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.06),0 6px 18px -8px rgb(0 0 0/.25);text-align:left}
 .thb small{display:block;font-size:13px;color:var(--mute);font-weight:700;line-height:1.1}.thb b{font-weight:800;line-height:1.2}
 .sw{display:block;width:34px;height:34px;border-radius:50%;flex:none;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%);box-shadow:inset 0 0 0 1px rgb(0 0 0/.1)}
-.thp{position:absolute;right:0;top:calc(100% + 8px);z-index:20;background:var(--card);border-radius:18px;padding:6px;min-width:210px;box-shadow:0 20px 50px -12px rgb(0 0 0/.3);border:1px solid var(--line)}
-.thp[hidden]{display:none}
-.thp button{display:flex;align-items:center;gap:12px;width:100%;padding:8px 10px;border-radius:12px;font-weight:700;color:var(--ink);min-height:44px}
-.thp button:hover{background:var(--soft)}
-.thp button[aria-pressed=true]{background:var(--blush)}
-.thp button[aria-pressed=true]::after{content:"✓";margin-left:auto;color:var(--acc);font-weight:800}
-.thp .sw{width:26px;height:26px}
 .skins{display:flex;gap:6px;padding:4px;border-radius:99px;background:color-mix(in srgb,var(--cream) 8%,transparent);border:1px solid color-mix(in srgb,var(--cream) 15%,transparent)}
 .skins button{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%);border:2px solid transparent;position:relative}
 .skins button{box-shadow:0 0 0 1px rgb(0 0 0/.08)}.skins button[aria-pressed=true]{border-color:var(--cream)}
@@ -59,7 +62,7 @@ h1{font-size:clamp(40px,6vw,64px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size
 h1 em{font-style:italic;font-weight:400;color:var(--acc)}
 .grow{flex:1}
 /* hero */
-.hero{color:var(--cream);position:relative;overflow:hidden;padding-bottom:0!important;isolation:isolate}
+.hero{color:var(--cream);position:relative;z-index:5;overflow:visible;padding-bottom:0!important;isolation:isolate}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(color-mix(in srgb,var(--cream) 5%,transparent) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,color-mix(in srgb,var(--cream) 5%,transparent) 1px,transparent 1px) 0 0/32px 32px;mask-image:linear-gradient(180deg,#000 40%,transparent)}
 .hero::after{content:"";position:absolute;z-index:-1;width:620px;height:620px;right:-160px;top:-260px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--gold) 28.000000000000004%,transparent),transparent 65%)}
 .hero h1{color:var(--cream)}
@@ -281,7 +284,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
    <a class="brand" href="https://hellolyndelacruz.github.io/task-meadow-portfolio-v2/"><i><svg viewBox="0 0 120 104" aria-hidden="true"><circle cx="95" cy="19" r="12" fill="#e3a94f"/><g fill="#4e6a36"><rect x="6" y="14" width="52" height="11" rx="1.5"/><rect x="6" y="14" width="4.5" height="18" rx="1"/><rect x="53.5" y="14" width="4.5" height="18" rx="1"/><rect x="26" y="14" width="12" height="80"/><rect x="18" y="89" width="28" height="5.5" rx="1"/><polygon points="42,94 42,40 63,68 84,30 113,94 100,94 84,58 64,86 55,73 55,94"/><rect x="39" y="89" width="22" height="5.5" rx="1"/><rect x="95" y="89" width="22" height="5.5" rx="1"/></g><polygon points="84,32 75.9,46 80,43.6 84,48 87.4,43.8 90.3,46" fill="#fcf3e3"/></svg></i><span>Task Meadow<small>by Lyn</small></span></a>
    <span class="st" id="status">Loading your planner…</span>
    <div class="thm"><button class="thb" id="thb" type="button" aria-expanded="false" aria-controls="thp"><i class="sw" id="thsw"></i><span><small>Theme</small><b id="skn">Meadow</b></span><svg viewBox="0 0 12 8" width="12" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
-    <div class="thp" id="thp" hidden><button data-skin="auto" type="button" style="--a:#6b8a4e;--b:#4f86c0"><i class="sw"></i>Auto (by month)</button><button data-skin="spring" type="button" style="--a:#6b8a4e;--b:#ffc4d6"><i class="sw"></i>Spring</button><button data-skin="summer" type="button" style="--a:#264f46;--b:#f2b632"><i class="sw"></i>Summer</button><button data-skin="autumn" type="button" style="--a:#536344;--b:#e0a03a"><i class="sw"></i>Autumn</button><button data-skin="winter" type="button" style="--a:#2f4f6b;--b:#d6e4f0"><i class="sw"></i>Winter</button><button data-skin="dark" type="button" style="--a:#0e1a13;--b:#e8c25a"><i class="sw"></i>Night</button></div></div>
+    <div class="thp" id="thp" hidden><p class="thh">Choose a season</p><button data-skin="auto" type="button" style="--a:#6b8a4e;--b:#4f86c0"><span class="sws"><i style="background:#ffc4d6"></i><i style="background:#f2b632"></i><i style="background:#e0a03a"></i><i style="background:#4f86c0"></i></span><span class="tx"><b>Auto</b><small>Follows the month you are viewing</small></span></button><button data-skin="spring" type="button" style="--a:#6b8a4e;--b:#ffc4d6"><span class="sws"><i style="background:#6b8a4e"></i><i style="background:#d4dfa6"></i><i style="background:#d65f86"></i><i style="background:#ffc4d6"></i></span><span class="tx"><b>Spring</b><small>Meadow green, blossom pink</small></span></button><button data-skin="summer" type="button" style="--a:#264f46;--b:#f2b632"><span class="sws"><i style="background:#264f46"></i><i style="background:#a9cbcd"></i><i style="background:#f2b632"></i><i style="background:#e0803a"></i></span><span class="tx"><b>Summer</b><small>Lake blue, sunshine, sunset</small></span></button><button data-skin="autumn" type="button" style="--a:#536344;--b:#e0a03a"><span class="sws"><i style="background:#536344"></i><i style="background:#e8d8be"></i><i style="background:#e0a03a"></i><i style="background:#c8642a"></i></span><span class="tx"><b>Autumn</b><small>Olive, rust, harvest gold</small></span></button><button data-skin="winter" type="button" style="--a:#2f4f6b;--b:#d6e4f0"><span class="sws"><i style="background:#2f4f6b"></i><i style="background:#d6e4f0"></i><i style="background:#4f86c0"></i><i style="background:#fbfdff"></i></span><span class="tx"><b>Winter</b><small>Frosted slate and snow</small></span></button><button data-skin="dark" type="button" style="--a:#0e1a13;--b:#e8c25a"><span class="sws"><i style="background:#5e9a6c"></i><i style="background:#3a4840"></i><i style="background:#e8c25a"></i><i style="background:#2e3a33"></i></span><span class="tx"><b>Night</b><small>Moss under the stars</small></span></button></div></div>
   </div>
   <div class="hg">
    <div>
