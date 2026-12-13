@@ -482,6 +482,8 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <div id="tplw"><label for="f-tpl">Start from a template</label><select id="f-tpl"></select></div>
   <div><label for="f-title">Task</label><input id="f-title" placeholder="What do you need to do?"></div>
   <div class="r3"><div><label for="f-date">Date</label><input id="f-date" type="date" min="2026-11-01" max="2027-12-31" required></div><div><label for="f-time">Start (optional)</label><input id="f-time" type="time"></div><div><label for="f-end">End (optional)</label><input id="f-end" type="time"></div></div>
+  <div id="edw" hidden><label for="f-edate">End date (optional, for multi-day)</label><input id="f-edate" type="date" min="2026-11-01" max="2027-12-31"></div>
+  <p class="empty" id="evnote" hidden></p>
   <div class="r2"><div><label for="f-cat">Category</label><select id="f-cat"></select></div><div><label for="f-pri">Priority</label><select id="f-pri"><option>High</option><option selected>Medium</option><option>Low</option></select></div></div>
   <div class="r2"><div><label for="f-st">Status</label><select id="f-st"><option>To do</option><option>In progress</option><option>Pending</option><option>Rescheduled</option><option>Done</option><option>Cancelled</option></select></div><div id="repw"><label for="f-rep">Repeat</label><select id="f-rep"><option value="">Does not repeat</option><option value="w">Weekly until Dec 31</option><option value="m">Monthly until Dec</option><option value="y">Yearly</option></select></div></div>
   <fieldset id="ivw" class="ivw" hidden><legend>Interview details</legend>
@@ -532,8 +534,10 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <script>
 {
 const Y=2027,MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const CATS={'Job Hunting':'#d77a61',Interview:'#8b5fc7',Deadline:'#a8324f',Training:'#4f7bab','Lead Gen':'#2f7d6d','General VA':'#c98a2e',Admin:'#6b6fb5',SMM:'#c75c8f','E-commerce':'#7a8f2f',Portfolio:'#c94545',Networking:'#2f8fbf','Client Pairing':'#5b6fd6',Birthday:'#FBCFE8',Anniversary:'#FDA4AF','LDR Meetup':'#DDD6FE','Date Night':'#F5D0FE',Travel:'#BAE6FD',Personal:'#c4824f',Health:'#3f9a7f',Finance:'#b8902e',Family:'#c76a92',Other:'#8c8b78'};
-const SOFT=new Set(['Birthday','Anniversary','LDR Meetup','Date Night','Travel']);
+const CATS={'Job Hunting':'#d77a61',Interview:'#8b5fc7',Deadline:'#a8324f',Training:'#4f7bab','Lead Gen':'#2f7d6d','General VA':'#c98a2e',Admin:'#6b6fb5',SMM:'#c75c8f','E-commerce':'#7a8f2f',Portfolio:'#c94545',Networking:'#2f8fbf','Client Pairing':'#5b6fd6',Birthday:'#FBCFE8',Anniversary:'#FDA4AF','LDR Meetup':'#DDD6FE','Date Night':'#F5D0FE',Travel:'#BAE6FD',Monthsary:'#FDA4AF','Special Occasion':'#FECDD3',Personal:'#c4824f',Health:'#3f9a7f',Finance:'#b8902e',Family:'#c76a92',Other:'#8c8b78'};
+const SOFT=new Set(['Birthday','Anniversary','Monthsary','LDR Meetup','Date Night','Travel','Special Occasion']);
+const EVC=SOFT,ALLDAY=new Set(['Birthday','Anniversary','Monthsary']),MULTI=new Set(['LDR Meetup','Travel','Special Occasion']);
+const isEv=t=>EVC.has(t.cat);
 const PERS=new Set(['Personal','Family','Health','Finance',...SOFT]);
 const sc=t=>SOFT.has(t.cat)?' soft':'';
 const LEG={'Client Support':'#c98a2e',Work:'#4e6a36',Learning:'#4f7bab'};
@@ -556,7 +560,7 @@ const TPL=[
 ['Tech and eCommerce support','E-commerce',[['Work the Zendesk ticket queue','High',''],['Shopify: track orders and update customers','High',''],['Process refunds and returns in Gorgias','Medium',''],['Update canned replies and macros','Low',''],['Log and escalate bugs','Medium','']]],
 ['Job applications and interviews','Interview',[['Interview','High','Research the company, reread the job post, test mic, camera and internet'],['Final interview','High',''],['Skills test or trial task','High',''],['Send a thank-you email after the interview','Medium',''],['Follow up on my application','Medium',''],['Apply to this job','Medium','']]],
 ['Client pairing and onboarding','Client Pairing',[['Client matching check-in with the coordinator','Medium',''],['Research the client: website, socials, niche, competitors','High',''],['Update profile for endorsement','High','Resume, intro video, portfolio links'],['Client interview','High','Reread the role, test mic, camera and internet'],['Client assessment','High',''],['Discovery call','Medium','Goals, tools, communication, working hours'],['Follow up on pairing status','Medium',''],['Review client feedback','Medium',''],['Review the contract','High','Rate, hours, time zone, scope, payment terms'],['Onboarding session','High',''],['Account setup: email, Slack, tools, password manager','High',''],['Client-specific training','Medium',''],['Deployment prep: SOPs, schedule, checklist','High','']]],
-['Personal and relationship','Birthday',[['My Birthday','High','','Birthday'],["Boyfriend's Birthday",'High','Gift idea, message, plan','Birthday'],['Anniversary','High','','Anniversary'],['Monthsary','Medium','Use Repeat: Monthly','Anniversary'],['Upcoming meetup','High','','LDR Meetup'],['Arrival','High','Flight or bus, time, pickup','LDR Meetup'],['Departure','High','','LDR Meetup'],['Virtual date night','Medium','Movie, game or dinner call','Date Night'],['Travel plans','Medium','Bookings, budget, packing list','Travel'],['Special occasion','Medium','','Anniversary']]],
+['Personal and relationship','Birthday',[['My Birthday','','','Birthday'],["Boyfriend's Birthday",'','','Birthday'],['Anniversary','','','Anniversary'],['Monthsary','','','Monthsary'],['LDR meetup','','For several days, set an end date','LDR Meetup'],['Arrival','','Flight or bus, pickup','LDR Meetup'],['Departure','','','LDR Meetup'],['Virtual date night','','Movie, game or dinner call','Date Night'],['Travel plans','','Bookings, budget, packing list','Travel'],['Special occasion','','','Special Occasion'],['Buy a birthday gift','Medium','','Personal'],['Book flights or bus tickets','High','','Personal']]],
 ['Growth and portfolio','Portfolio',[['Add a new sample project to the portfolio','Medium',''],['Apply to 5 VA jobs','High','OnlineJobs.ph, Upwork, LinkedIn'],['Write 3 tailored proposals','Medium',''],['Typing test practice','Low','Goal: beat 55 WPM'],['Learn a new tool for 30 minutes','Low',''],['Post on LinkedIn about your VA journey','Medium',''],['Update resume and cover letter','Medium','']]]];
 const RT=[['Social media week','SMM',['Plan the weekly content calendar','Design 5 posts in Canva','Schedule posts in Buffer or Meta Business Suite','Reply to comments and DMs','Weekly insights report']],
 ['Lead gen week','Lead Gen',['Boolean search: 30 USA business owners','Find decision-maker emails in Apollo.io or Snov.io','Verify emails and mark status','Clean and dedupe the lead sheet','Lead delivery summary and QA check']],
@@ -576,7 +580,7 @@ const COLS=['tasks','months','habits','meta','tpl','sheets','apps','prog','pairs
 function setStatus(t){$('status').textContent=t}
 function loadLocal(){try{const o=JSON.parse(localStorage.getItem(LS)||'{}');for(const k of COLS)S[k]=o[k]||{}}catch{}}
 function saveLocal(){try{const o={};for(const k of COLS)o[k]=S[k];localStorage.setItem(LS,JSON.stringify(o))}catch{}}
-async function put(col,id,data){S[col]={...S[col],[id]:data};render();if(db){try{await db.doc(col+'/'+id).set(data)}catch(e){setStatus('Could not save: '+(e.message||e))}}else saveLocal()}
+async function put(col,id,data){if(col==='tasks'&&EVC.has(data?.cat)&&(data.status||data.pri))data={...data,status:'',pri:''};S[col]={...S[col],[id]:data};render();if(db){try{await db.doc(col+'/'+id).set(data)}catch(e){setStatus('Could not save: '+(e.message||e))}}else saveLocal()}
 async function del(col,id){const c={...S[col]};delete c[id];S[col]=c;render();if(db){try{await db.doc(col+'/'+id).delete()}catch(e){setStatus('Could not delete: '+(e.message||e))}}else saveLocal()}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
@@ -584,11 +588,18 @@ let tt;function toast(msg,undo){$('tmsg').textContent=msg;$('tundo').hidden=!und
 
 const tasks=()=>Object.entries(S.tasks).map(([id,t])=>({...t,id})).sort((a,b)=>(a.date+(a.time||'99')).localeCompare(b.date+(b.time||'99')));
 const pfOk=t=>!S.pf||S.pf==='a'||PERS.has(t.cat)===(S.pf==='p');
-const byDate=f=>{const o={};for(const t of tasks())if(!f||f(t))(o[t.date]||=[]).push(t);return o};
+const todo=()=>tasks().filter(t=>!isEv(t));
+function occ(t){if(!isEv(t))return[t.date];const md=t.date.slice(5);
+ if(t.cat==='Birthday'||t.cat==='Anniversary')return[Y-1,Y].map(y=>y+'-'+md).filter(k=>inRange(k)&&dOf(k).getMonth()+1===+md.slice(0,2));
+ if(t.cat==='Monthsary'){const dd=+t.date.slice(8);return MR.filter(m=>dd<=dim(m)).map(m=>ds(m,dd)).filter(k=>k>=t.date)}
+ if(t.edate&&t.edate>t.date){const out=[],d=dOf(t.date);for(let i=0;i<90;i++){const k=kOf(d);if(k>t.edate)break;out.push(k);d.setDate(d.getDate()+1)}return out}
+ return[t.date]}
+const nextOcc=t=>occ(t).find(k=>k>=TODAY);
+const byDate=f=>{const o={};for(const t of tasks())if(!f||f(t))for(const k of occ(t))(o[k]||=[]).push(t);return o};
 const cats=()=>{const o={...CATS};for(const[n,c]of(S.meta.cats?.list||[]))o[n]=c;for(const t of Object.values(S.tasks))if(LEG[t.cat]&&!o[t.cat])o[t.cat]=LEG[t.cat];return o};
 const col=t=>cats()[t.cat]||CATS.Other;
 const closed=t=>t.status==='Done'||t.status==='Cancelled';
-const isLate=t=>!closed(t)&&t.date<TODAY;
+const isLate=t=>!isEv(t)&&!closed(t)&&t.date<TODAY;
 const trange=t=>t.time?fmtTime(t.time)+(t.end&&t.end>t.time?'–'+fmtTime(t.end):''):'';
 const tlink=t=>[t.link,t.iv?.link].find(u=>/^https:\/\//.test(u||''))||'';
 
@@ -620,8 +631,8 @@ try{S.cv=localStorage.getItem(LS+'-cv')||'month'}catch{S.cv='month'}
 function renderWeek(sel,bd){const d0=dOf(sel);d0.setDate(d0.getDate()-d0.getDay());const days=[];for(let i=0;i<7;i++){const d=new Date(d0);d.setDate(d0.getDate()+i);days.push(kOf(d))}
  const a=days[0],b=days[6];$('mtitle').textContent=`${fmt(a)} – ${a.slice(5,7)===b.slice(5,7)?+b.slice(8):fmt(b)}, ${b.slice(0,4)}`;
  return days.map(k=>{if(!inRange(k))return'<div class="day out"></div>';const ts=bd[k]||[],hs=holOf(k),wd=dOf(k).getDay();return `<div class="day${wd%6===0?' we':''}${k===TODAY?' today':''}${k===sel?' sel':''}" data-day="${k}" role="button" tabindex="0" aria-label="${fmt(k)}, ${ts.length} tasks"><b><span>${dOf(k).toLocaleDateString('en-US',{weekday:'short'})} ${+k.slice(8)}</span></b>${hs.map(holLine).join('')}<div class="cells">${gcOf(k).map(e=>`<a class="chip gce" style="--c:#4285f4" href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.n)}</a>`).join('')}${pairOf(k).map(pairChip).join('')}${trnOf(k).map(trnChip).join('')}${ts.map(chip).join('')}</div><button class="more" data-new="${k}" style="text-align:left">+ Add</button></div>`}).join('')}
-function renderUp(){const open=tasks().filter(t=>!closed(t)&&t.date>=TODAY&&pfOk(t)).slice(0,6),late=tasks().filter(isLate).length,fu=apps().filter(fuDue),pd=prog().filter(p=>p.due&&(+p.pct||0)<100&&p.due<=kOf(new Date(nd.getTime()+14*864e5)));
- $('upn').innerHTML=`<h3>Up next</h3>${late?`<p class="late" style="margin-bottom:6px">${late} overdue ${late===1?'task':'tasks'} · <a href="#tasks" data-late>see them</a></p>`:''}${open.length?`<ul class="tl">${open.map(t=>`<li style="--c:${col(t)}"><button class="tt" data-id="${esc(t.id)}">${esc(t.title)}<small>${[fmt(t.date),trange(t),t.cat].filter(Boolean).map(esc).join(' · ')}</small></button></li>`).join('')}</ul>`:'<p class="empty">No tasks coming up.</p>'}${fu.length?`<p class="lbl">Follow-ups due</p><ul class="tl">${fu.map(a=>`<li style="--c:${STC[a.stage]||'#8c8b78'}"><button class="tt" data-app="${esc(a.id)}">${esc(a.co)}<small>${[a.role,a.stage,'since '+fmt(a.fu)].filter(Boolean).map(esc).join(' · ')}</small></button></li>`).join('')}</ul>`:''}${pd.length?`<p class="lbl">Training deadlines</p><ul class="tl">${pd.map(p=>`<li style="--c:${PTC[p.type]||'#4f7bab'}"><a class="tt" href="#jobs" style="text-decoration:none;color:inherit">${esc(p.name)}<small>${esc(p.type)} · ${+p.pct||0}% · ends ${fmt(p.due)}</small></a></li>`).join('')}</ul>`:''}`}
+function renderUp(){const open=[...todo().filter(t=>!closed(t)&&t.date>=TODAY&&pfOk(t)).map(t=>[t.date,t]),...tasks().filter(t=>isEv(t)&&pfOk(t)).map(t=>[nextOcc(t),t]).filter(x=>x[0])].sort((a,b)=>(a[0]+(a[1].time||'99')).localeCompare(b[0]+(b[1].time||'99'))).slice(0,6),late=todo().filter(isLate).length,fu=apps().filter(fuDue),pd=prog().filter(p=>p.due&&(+p.pct||0)<100&&p.due<=kOf(new Date(nd.getTime()+14*864e5)));
+ $('upn').innerHTML=`<h3>Up next</h3>${late?`<p class="late" style="margin-bottom:6px">${late} overdue ${late===1?'task':'tasks'} · <a href="#tasks" data-late>see them</a></p>`:''}${open.length?`<ul class="tl">${open.map(([d,t])=>`<li class="${sc(t).trim()}" style="--c:${col(t)}"><button class="tt" data-id="${esc(t.id)}">${esc(t.title)}<small>${[fmt(d),trange(t)||(isEv(t)?'All day':''),t.cat].filter(Boolean).map(esc).join(' · ')}</small></button></li>`).join('')}</ul>`:'<p class="empty">No tasks coming up.</p>'}${fu.length?`<p class="lbl">Follow-ups due</p><ul class="tl">${fu.map(a=>`<li style="--c:${STC[a.stage]||'#8c8b78'}"><button class="tt" data-app="${esc(a.id)}">${esc(a.co)}<small>${[a.role,a.stage,'since '+fmt(a.fu)].filter(Boolean).map(esc).join(' · ')}</small></button></li>`).join('')}</ul>`:''}${pd.length?`<p class="lbl">Training deadlines</p><ul class="tl">${pd.map(p=>`<li style="--c:${PTC[p.type]||'#4f7bab'}"><a class="tt" href="#jobs" style="text-decoration:none;color:inherit">${esc(p.name)}<small>${esc(p.type)} · ${+p.pct||0}% · ends ${fmt(p.due)}</small></a></li>`).join('')}</ul>`:''}`}
 function renderCal(){gcBar();gcLoad(S.m);
  const m=S.m,bd=byDate(pfOk);$('mtitle').textContent=`${MN[mo(m)]} ${yr(m)}`;
  for(const b of document.querySelectorAll('[data-cv]'))b.setAttribute('aria-pressed',b.dataset.cv===S.cv);
@@ -635,7 +646,7 @@ function renderCal(){gcBar();gcLoad(S.m);
  $('dayp').innerHTML=`<h3>${new Date(+sel.slice(0,4),+sel.slice(5,7)-1,+sel.slice(8)).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</h3>${hs.length?`<div style="display:grid;gap:4px;margin-bottom:10px">${hs.map(holLine).join('')}</div>`:''}${gcOf(sel).length?`<ul class="tl" style="margin-bottom:8px">${gcOf(sel).map(e=>`<li style="--c:#4285f4"><a class="tt" style="text-decoration:none;color:inherit" href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.n)}<small>${e.t?esc(fmtTime(e.t))+' · ':''}Google Calendar</small></a></li>`).join('')}</ul>`:''}${pairOf(sel).length?`<ul class="tl" style="margin-bottom:8px">${pairOf(sel).map(e=>`<li style="--c:${CATS['Client Pairing']}"><button class="tt" data-pair="${esc(e.p.id)}">${esc(e.l)} · ${esc(e.p.co)}<small>${[e.t?fmtTime(e.t):'',e.p.role,e.p.stage].filter(Boolean).map(esc).join(' · ')}</small></button>${/^https:\/\//.test(e.p.link||'')&&e.l==='Interview'?`<a class="x join" href="${esc(e.p.link)}" target="_blank" rel="noopener" aria-label="Join meeting">↗</a>`:''}</li>`).join('')}</ul>`:''}${ts.length?`<ul class="tl">${ts.map(li).join('')}</ul>`:pairOf(sel).length?'':'<p class="empty">Nothing planned yet.</p>'}<button class="ghost" style="margin-top:12px;width:100%" data-new="${sel}">+ Add task on ${fmt(sel)}</button>`;
  const mp=$('mplan');
  if(!mp.contains(document.activeElement)||mp.dataset.m!=m){
-  const k='m'+pad(m+1),mx=S.months[k]||{},mt=tasks().filter(t=>t.date.startsWith(mkey(m))),dn=mt.filter(t=>t.status==='Done').length,hl=Array.from({length:dim(m)},(_,i)=>ds(m,i+1)).flatMap(k=>holOf(k).map(x=>[k.slice(5),x]));
+  const k='m'+pad(m+1),mx=S.months[k]||{},mt=todo().filter(t=>t.date.startsWith(mkey(m))),dn=mt.filter(t=>t.status==='Done').length,hl=Array.from({length:dim(m)},(_,i)=>ds(m,i+1)).flatMap(k=>holOf(k).map(x=>[k.slice(5),x]));
   mp.dataset.m=m;
   mp.innerHTML=`<h3>${MN[mo(m)]}${m<0?' '+yr(m):''} plan</h3>
   <div><label>Progress: ${dn} of ${mt.length} done</label><div class="bar"><i style="width:${mt.length?dn/mt.length*100:0}%"></i></div></div>
@@ -644,10 +655,10 @@ function renderCal(){gcBar();gcLoad(S.m);
   <div><label for="m-notes">Notes</label><textarea id="m-notes" data-mf="notes" rows="3">${esc(mx.notes)}</textarea></div>
   <div><label>Holidays and occasions</label>${hl.length?`<ul class="tl">${hl.map(([d,x])=>`<li class="hli ${x.c}"><span class="tt">${FLAG[x.c]}${esc(x.n)}<small>${fmt(yr(m)+'-'+d)}${HT[x.c]?' · '+HT[x.c]+' holiday':' · Occasion'}</small></span></li>`).join('')}</ul>`:'<p class="empty">None this month.</p>'}</div>`}
 }
-const li=t=>`<li class="${closed(t)?'done':''}${sc(t)}" style="--c:${col(t)}" draggable="true" data-drag="${esc(t.id)}"><input type="checkbox" class="ck" data-tog="${esc(t.id)}" ${t.status==='Done'?'checked':''} aria-label="Mark done"><button class="tt" data-id="${esc(t.id)}">${esc(t.title)}<small>${[trange(t),t.iv?.company,t.iv?.stage||t.cat,t.pri,t.status!=='To do'&&t.status!=='Done'?t.status:''].filter(Boolean).map(esc).join(' · ')}</small></button>${tlink(t)?`<a class="x join" href="${esc(tlink(t))}" target="_blank" rel="noopener" title="Open link" aria-label="Open link">↗</a>`:''}</li>`;
+const li=t=>`<li class="${closed(t)?'done':''}${sc(t)}" style="--c:${col(t)}" draggable="true" data-drag="${esc(t.id)}">${isEv(t)?'':`<input type="checkbox" class="ck" data-tog="${esc(t.id)}" ${t.status==='Done'?'checked':''} aria-label="Mark done">`}<button class="tt" data-id="${esc(t.id)}">${esc(t.title)}<small>${(isEv(t)?[trange(t)||'All day',t.edate&&t.edate>t.date?'until '+fmt(t.edate):'',t.cat,t.notes]:[trange(t),t.iv?.company,t.iv?.stage||t.cat,t.pri,t.status!=='To do'&&t.status!=='Done'?t.status:'']).filter(Boolean).map(esc).join(' · ')}</small></button>${tlink(t)?`<a class="x join" href="${esc(tlink(t))}" target="_blank" rel="noopener" title="Open link" aria-label="Open link">↗</a>`:''}</li>`;
 
 function renderTasks(){
- const all=tasks(),q=$('q').value.trim().toLowerCase(),fm=$('fm').value,fc=$('fc').value,fs=$('fs').value;
+ const all=todo(),q=$('q').value.trim().toLowerCase(),fm=$('fm').value,fc=$('fc').value,fs=$('fs').value;
  const wk=new Date(nd);wk.setDate(nd.getDate()+7);const wks=`${wk.getFullYear()}-${pad(wk.getMonth()+1)}-${pad(wk.getDate())}`;
  const st=[['Total tasks',all.length],['Done',all.filter(t=>t.status==='Done').length],['In progress',all.filter(t=>t.status==='In progress').length],['Next 7 days',all.filter(t=>!closed(t)&&t.date>=TODAY&&t.date<=wks).length],['Overdue',all.filter(isLate).length,1]];
  $('stats').innerHTML=st.map(([l,n,h])=>`<div class="stat${h&&n?' hot':''}"><b>${n}</b><span>${l}</span></div>`).join('');
@@ -659,7 +670,7 @@ function renderTasks(){
 function renderYear(){
  const bd=byDate(),ae=document.activeElement;
  for(const el of document.querySelectorAll('[data-meta]'))if(el!==ae)el.value=(S.meta.year||{})[el.dataset.meta]||'';
- $('ygrid').innerHTML=MR.map(m=>{const n=MN[mo(m)]+(m<0?' '+yr(m):'');const mt=tasks().filter(t=>t.date.startsWith(mkey(m))),dn=mt.filter(t=>t.status==='Done').length,fo=(S.months['m'+pad(m+1)]||{}).focus;
+ $('ygrid').innerHTML=MR.map(m=>{const n=MN[mo(m)]+(m<0?' '+yr(m):'');const mt=todo().filter(t=>t.date.startsWith(mkey(m))),dn=mt.filter(t=>t.status==='Done').length,fo=(S.months['m'+pad(m+1)]||{}).focus;
   let c='';for(let i=0;i<first(m);i++)c+='<span></span>';
   for(let d=1;d<=dim(m);d++){const k=ds(m,d);c+=`<span class="${bd[k]?'has ':''}${(x=>x.length?(x.some(y=>y.c==='ph')&&x.some(y=>y.c==='us')?'hboth ':x.some(y=>y.c==='ph')?'hph ':x.some(y=>y.c==='us')?'hus ':'hoc '):'')(holOf(k))}${k===TODAY?'td':''}" ${holOf(k).length?`title="${esc(holOf(k).map(x=>(HT[x.c]?HT[x.c]+': ':'')+x.n).join(' / '))}"`:''}>${d}</span>`}
   return `<button class="card mini" data-go="${m}"><h3>${n}<small>${dn}/${mt.length} done</small></h3><div class="g7">${'SMTWTFS'.split('').map(x=>`<span style="color:var(--mute);font-weight:700">${x}</span>`).join('')}${c}</div><div class="bar"><i style="width:${mt.length?dn/mt.length*100:0}%"></i></div>${fo?`<p class="empty" style="margin-top:8px">Focus: ${esc(fo)}</p>`:''}</button>`}).join('');
@@ -672,7 +683,7 @@ function renderHabits(){
 }
 
 function renderHero(){
- const all=tasks(),dn=all.filter(t=>t.status==='Done').length,p=all.length?Math.round(dn/all.length*100):0,C=2*Math.PI*52;
+ const all=todo(),dn=all.filter(t=>t.status==='Done').length,p=all.length?Math.round(dn/all.length*100):0,C=2*Math.PI*52;
  const wk=new Date(nd);wk.setDate(nd.getDate()+7);const wks=`${wk.getFullYear()}-${pad(wk.getMonth()+1)}-${pad(wk.getDate())}`;
  const open=all.filter(t=>!closed(t)),late=open.filter(isLate).length,week=open.filter(t=>t.date>=TODAY&&t.date<=wks).length;
  const nx=open.find(t=>t.date>=TODAY);
@@ -701,14 +712,15 @@ function openTask(id,date,tp){
  $('dtitle').textContent=id?'Edit task':'New task';
  $('f-title').value=t?.title||'';$('f-date').value=t?.date||date||S.sel||(inRange(TODAY)?TODAY:ds(S.m,1));
  $('f-time').value=t?.time||'';$('f-end').value=t?.end||'';$('f-link').value=t?.link||'';$('f-rem').value=t?.rem||'';$('f-cat').value=t?.cat||'General VA';$('f-pri').value=t?.pri||'Medium';$('f-st').value=t?.status||'To do';$('f-notes').value=t?.notes||'';$('f-rep').value='';ivSet(t?.iv||{});ivToggle();
- $('repw').hidden=!!id;$('fdel').hidden=!id;$('fdup').hidden=!id;$('fws').hidden=true;$('f-tpl').value='';$('dlg').showModal();$('f-title').focus();
+ $('repw').hidden=!!id;$('fdel').hidden=!id;$('fdup').hidden=!id;$('fws').hidden=true;$('f-tpl').value='';$('f-edate').value=t?.edate||'';evToggle();$('dlg').showModal();$('f-title').focus();
 }
 $('tf').addEventListener('submit',e=>{
  e.preventDefault();const co=$('iv-co').value.trim(),title=$('f-title').value.trim()||($('f-cat').value==='Interview'&&co?'Interview · '+co:''),date=$('f-date').value;if(!title){toast('Add a task name first');$('f-title').focus();return}if(!date)return;
  const tm=$('f-time').value,en=$('f-end').value;if(tm&&en&&en<=tm){toast('End time must be after the start time');$('f-end').focus();return}
  const base={title,date,time:tm,end:tm?en:'',link:$('f-link').value.trim(),rem:$('f-rem').value,cat:$('f-cat').value,pri:$('f-pri').value,status:$('f-st').value,notes:$('f-notes').value.trim()};if(base.cat==='Interview')base.iv=ivGet();
+ if(EVC.has(base.cat)){base.pri='';base.status='';if(ALLDAY.has(base.cat)){base.time='';base.end=''}const ed=$('f-edate').value;base.edate=MULTI.has(base.cat)&&ed>date?ed:''}else base.edate='';
  if(S.edit)put('tasks',S.edit,{...S.tasks[S.edit],...base});
- else{const rep=$('f-rep').value,dates=[date];
+ else{const rep=EVC.has(base.cat)?'':$('f-rep').value,dates=[date];
   if(rep){const[,mm,dd]=date.split('-').map(Number);
    if(rep==='w'){const d=new Date(+date.slice(0,4),mm-1,dd);for(;;){d.setDate(d.getDate()+7);if(d.getFullYear()>Y)break;dates.push(`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`)}}
    else if(rep==='y'){if(date.startsWith(String(Y-1)))dates.push(Y+date.slice(4))}
@@ -723,7 +735,7 @@ const getTpl=v=>{const[g,i]=v.split(':').map(Number);return allTpl()[g]?.[1][i]}
 $('f-tpl').addEventListener('change',e=>{const x=getTpl(e.target.value);if(!x)return;$('f-title').value=x.title;$('f-cat').value=x.cat;$('f-pri').value=x.pri||'Medium';$('f-notes').value=x.notes||'';ivToggle()});
 function renderToolkit(){
  const tkd=$('tkd');if(!tkd.value)tkd.value=S.sel||(inRange(TODAY)?TODAY:ds(S.m,1));
- $('tklib').innerHTML=allTpl().map(([g,it],gi)=>`<div class="tg"><h3>${esc(g)}</h3>${it.length?`<div class="tps">${it.map((x,i)=>`<div class="tpw"><button class="tp" type="button" data-tp="${gi}:${i}" style="--c:${col(x)}">${esc(x.title)}<small>${esc(x.cat)} · ${esc(x.pri||'Medium')}</small></button>${x.id?`<button class="x" type="button" data-tpdel="${esc(x.id)}" aria-label="Delete template">✕</button>`:''}</div>`).join('')}</div>`:'<p class="empty">Templates you save on the right show up here.</p>'}</div>`).join('');
+ $('tklib').innerHTML=allTpl().map(([g,it],gi)=>`<div class="tg"><h3>${esc(g)}</h3>${it.length?`<div class="tps">${it.map((x,i)=>`<div class="tpw"><button class="tp" type="button" data-tp="${gi}:${i}" style="--c:${col(x)}">${esc(x.title)}<small>${esc(x.cat)} · ${EVC.has(x.cat)?'Event':esc(x.pri||'Medium')}</small></button>${x.id?`<button class="x" type="button" data-tpdel="${esc(x.id)}" aria-label="Delete template">✕</button>`:''}</div>`).join('')}</div>`:'<p class="empty">Templates you save on the right show up here.</p>'}</div>`).join('');
  $('tkrt').innerHTML=RT.map(([n,c,d],i)=>`<button class="tp" type="button" data-rt="${i}" style="--c:${col({cat:c})}">${esc(n)}<small>${d.length} tasks · ${esc(c)}</small></button>`).join('');
  const cl=S.meta.cats?.list||[];$('tcl').innerHTML=cl.length?cl.map(([n,c],i)=>`<span class="tag" style="--c:${esc(c)}">${esc(n)} <button class="x" type="button" data-cdel="${i}" aria-label="Delete category ${esc(n)}" style="width:28px;height:28px">✕</button></span>`).join(''):'<p class="empty">Your own categories show up here and in every category list.</p>';
  fillCats();
@@ -753,6 +765,12 @@ function ivTime(){const el=$('iv-out'),tz=$('iv-tz').value.trim(),d=$('f-date').
  const[y,m,dd]=d.split('-').map(Number),[hh,mi]=t.split(':').map(Number),at=new Date(y,m-1,dd,hh,mi).getTime();el.textContent=`${fmtTime(t)} for you = ${tfmt(z.tz,at)} ${abbr(z.tz,at)} for them (${dfmt(z.tz,at)}).`}
 for(const id of ['f-cat','iv-tz','f-time','f-date'])$(id).addEventListener(id==='f-cat'?'change':'input',ivToggle);
 $('fcancel').onclick=()=>$('dlg').close();
+function evToggle(){const c=$('f-cat').value,ev=EVC.has(c),ad=ALLDAY.has(c);
+ $('f-pri').parentElement.hidden=ev;$('f-st').parentElement.hidden=ev;$('repw').hidden=!!S.edit||ev;
+ $('f-time').parentElement.hidden=ad;$('f-end').parentElement.hidden=ad;$('edw').hidden=!MULTI.has(c);
+ $('evnote').hidden=!ad;$('evnote').textContent=c==='Monthsary'?'All-day event. Repeats every month automatically.':'All-day event. Repeats every year automatically.';
+ document.querySelector('label[for=f-title]').textContent=ev?'Event':'Task';$('fsave').textContent=ev?'Save event':'Save task';$('dtitle').textContent=(S.edit?'Edit ':'New ')+(ev?'event':'task')}
+$('f-cat').addEventListener('change',evToggle);
 $('fdup').onclick=()=>{const t=S.tasks[S.edit];if(!t)return;const{gid,...rest}=t,id=uid();put('tasks',id,{...rest,title:rest.title.replace(/ \(copy\)$/,'')+' (copy)',status:'To do',made:Date.now()});$('dlg').close();toast('Task duplicated. Change the date or details, then save.');openTask(id)};
 $('fdel').onclick=()=>{const id=S.edit,t=S.tasks[id];$('dlg').close();del('tasks',id);toast('Task deleted',()=>put('tasks',id,t))};
 
@@ -842,17 +860,17 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cv]');if(!
 document.addEventListener('dragstart',e=>{const c=e.target.closest?.('[data-drag]');if(!c)return;e.dataTransfer.setData('text/plain',c.dataset.drag);e.dataTransfer.effectAllowed='move'});
 document.addEventListener('dragover',e=>{const d=e.target.closest?.('[data-day]');if(d&&e.dataTransfer.types.includes('text/plain')){e.preventDefault();d.classList.add('drop')}});
 document.addEventListener('dragleave',e=>{const d=e.target.closest?.('[data-day]');if(d&&!d.contains(e.relatedTarget))d.classList.remove('drop')});
-document.addEventListener('drop',e=>{const d=e.target.closest?.('[data-day]');if(!d)return;e.preventDefault();d.classList.remove('drop');const id=e.dataTransfer.getData('text/plain'),t=S.tasks[id],k=d.dataset.day;if(!t||t.date===k)return;const old={...t};put('tasks',id,{...t,date:k});S.sel=k;render();toast('Moved to '+fmt(k),()=>put('tasks',id,old))});
+document.addEventListener('drop',e=>{const d=e.target.closest?.('[data-day]');if(!d)return;e.preventDefault();d.classList.remove('drop');const id=e.dataTransfer.getData('text/plain'),t=S.tasks[id],k=d.dataset.day;if(!t||t.date===k)return;const old={...t};put('tasks',id,{...t,date:k,...(t.edate?{edate:kOf(new Date(dOf(t.edate).getTime()+(dOf(k)-dOf(t.date))))}:{})});S.sel=k;render();toast('Moved to '+fmt(k),()=>put('tasks',id,old))});
 
 // reminders: 10 minutes before timed tasks, while the page is open
 let RM=false;try{RM=localStorage.getItem(LS+'-rm')==='1'}catch{}
 const fired=new Set();
 function rmBtn(){$('rmd').setAttribute('aria-pressed',RM);$('rmd').textContent=RM?'Reminders on':'Reminders off'}
 $('rmd').onclick=async()=>{RM=!RM;if(RM&&'Notification'in window&&Notification.permission==='default'){try{await Notification.requestPermission()}catch{}}try{localStorage.setItem(LS+'-rm',RM?'1':'0')}catch{}rmBtn();toast(RM?'Reminders on: 10 minutes before timed tasks, while this page is open':'Reminders off')};
-function rmTick(){const n=Date.now();
- for(const t of tasks()){if(closed(t)||t.rem==='off'||(!RM&&!t.rem)||(!t.time&&!t.rem))continue;
-  const at=dOf(t.date),[h,mi]=(t.time||'09:00').split(':').map(Number);at.setHours(h,mi,0,0);const due=at.getTime()-(t.rem?+t.rem:10)*6e4,key=t.id+t.date+(t.time||'')+(t.rem||'');
-  if(n<due||n-due>30*6e4||fired.has(key))continue;fired.add(key);const msg=`${t.title} · ${fmt(t.date)}${t.time?' at '+fmtTime(t.time):''}`;toast('Reminder: '+msg);try{if('Notification'in window&&Notification.permission==='granted')new Notification('2027 planner',{body:msg})}catch{}}}
+function rmTick(){const n=Date.now(),lo=kOf(new Date(n-864e5)),hi=kOf(new Date(n+8*864e5));
+ for(const t of tasks())for(const k of isEv(t)?occ(t).filter(x=>x>=lo&&x<=hi):[t.date]){if((!isEv(t)&&closed(t))||t.rem==='off'||(!RM&&!t.rem)||(!t.time&&!t.rem))continue;
+  const at=dOf(k),[h,mi]=(t.time||'09:00').split(':').map(Number);at.setHours(h,mi,0,0);const due=at.getTime()-(t.rem?+t.rem:10)*6e4,key=t.id+k+(t.time||'')+(t.rem||'');
+  if(n<due||n-due>30*6e4||fired.has(key))continue;fired.add(key);const msg=`${t.title} · ${fmt(k)}${t.time?' at '+fmtTime(t.time):''}`;toast('Reminder: '+msg);try{if('Notification'in window&&Notification.permission==='granted')new Notification('2027 planner',{body:msg})}catch{}}}
 rmBtn();setInterval(rmTick,30000);setTimeout(rmTick,2000);
 
 // client pairing and onboarding
@@ -891,13 +909,27 @@ function pmTick(){if(!RM)return;const n=new Date(),k=kOf(n),mins=n.getHours()*60
  for(const p of pairs()){if(p.ivd!==k||!p.ivt||PXS.includes(p.stage))continue;const[h,mi]=p.ivt.split(':').map(Number),d=h*60+mi-mins,key=p.id+k+p.ivt;if(d<0||d>10||pfired.has(key))continue;pfired.add(key);const msg=`Client interview with ${p.co} at ${fmtTime(p.ivt)}`;toast('Reminder: '+msg);try{if('Notification'in window&&Notification.permission==='granted')new Notification('2027 planner',{body:msg})}catch{}}}
 setInterval(pmTick,30000);setTimeout(pmTick,2500);
 
+// correct misclassified personal events and merge repeated copies (runs once per load, after data arrives)
+let migDone=false;
+function migrate(){if(migDone)return;const T=tasks();if(!T.length)return;migDone=true;let n=0,m=0;const act=/gift|buy|plan|prep|book|cake|party|greet|card|message|order|wrap/i;
+ for(const t of T){let c=t.cat;const soft=PERS.has(c)||c==='Other'||EVC.has(c);
+  if(/monthsary/i.test(t.title)&&!act.test(t.title)&&soft)c='Monthsary';
+  else if(/anniversary/i.test(t.title)&&!act.test(t.title)&&soft)c='Anniversary';
+  else if(/birthday/i.test(t.title)&&!act.test(t.title)&&soft)c='Birthday';
+  else if(/special occasion/i.test(t.title)&&soft)c='Special Occasion';
+  if(EVC.has(c)&&(c!==t.cat||t.status||t.pri||(ALLDAY.has(c)&&(t.time||t.end)))){const{id,...x}=t;put('tasks',id,{...x,cat:c,status:'',pri:'',...(ALLDAY.has(c)?{time:'',end:''}:{})});n++}}
+ const g={};for(const t of tasks())if(ALLDAY.has(t.cat))(g[t.cat+'|'+t.title.trim().toLowerCase()+'|'+(t.cat==='Monthsary'?t.date.slice(8):t.date.slice(5))]||=[]).push(t);
+ for(const a of Object.values(g)){if(a.length<2)continue;a.sort((x,y)=>x.date.localeCompare(y.date));const[keep,...rest]=a,notes=[...new Set(a.map(x=>x.notes).filter(Boolean))].join('\n');
+  if(notes!==(keep.notes||'')){const{id,...x}=keep;put('tasks',id,{...x,notes})}for(const x of rest){del('tasks',x.id);m++}}
+ if(n||m)toast(`Personal events updated${m?`, merged ${m} repeated ${m===1?'copy':'copies'}`:''}`)}
+
 // countdowns: next meetup, anniversary, birthdays (in Up next)
-function upCd(){if(HV.cd===false||S.pf==='w')return;const fut=tasks().filter(t=>t.date>=TODAY&&!closed(t)),items=[];
- const mt=fut.find(t=>t.cat==='LDR Meetup'&&!/depart/i.test(t.title));if(mt)items.push(['Next meetup',mt]);
- const an=fut.find(t=>/anniversary/i.test(t.title));if(an)items.push(['Anniversary',an]);
- const seen=new Set();for(const t of fut)if(/birthday/i.test(t.title)&&!seen.has(t.title.toLowerCase())){seen.add(t.title.toLowerCase());items.push([t.title,t])}
+function upCd(){if(HV.cd===false||S.pf==='w')return;const ev=tasks().filter(isEv).map(t=>[nextOcc(t),t]).filter(x=>x[0]).sort((a,b)=>a[0].localeCompare(b[0])),items=[];
+ const mt=ev.find(([,t])=>t.cat==='LDR Meetup'&&!/depart/i.test(t.title));if(mt)items.push(['Next meetup',...mt]);
+ const an=ev.find(([,t])=>t.cat==='Anniversary');if(an)items.push(['Anniversary',...an]);
+ for(const[k,t]of ev)if(t.cat==='Birthday')items.push([t.title,k,t]);
  if(!items.length)return;const dd=k=>Math.round((dOf(k)-dOf(TODAY))/864e5);
- $('upn').insertAdjacentHTML('beforeend',`<p class="lbl">Countdowns</p><ul class="tl">${items.map(([l,t])=>{const d=dd(t.date);return `<li class="soft" style="--c:${col(t)}"><button class="tt" data-id="${esc(t.id)}">${esc(l)}<small>${d===0?'Today':d===1?'Tomorrow':d+' days to go'} · ${fmt(t.date)}</small></button></li>`}).join('')}</ul>`)}
+ $('upn').insertAdjacentHTML('beforeend',`<p class="lbl">Countdowns</p><ul class="tl">${items.map(([l,k,t])=>{const d=dd(k);return `<li class="soft" style="--c:${col(t)}"><button class="tt" data-id="${esc(t.id)}">${esc(l)}<small>${d===0?'Today':d===1?'Tomorrow':d+' days to go'} · ${fmt(k)}</small></button></li>`}).join('')}</ul>`)}
 try{S.pf=localStorage.getItem(LS+'-pf')||'a'}catch{S.pf='a'}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pf]');if(!b)return;S.pf=b.dataset.pf;try{localStorage.setItem(LS+'-pf',S.pf)}catch{}render()});
 
@@ -1063,12 +1095,12 @@ let sk0='auto';try{sk0=localStorage.getItem(LS+'-skin')||sk0}catch{}skin(sk0);
 loadLocal();route();tick(true);
 const lt=setTimeout(()=>{if(!db)setStatus('Saved in this browser only')},10000);
 const cu=window.claude?.use;
-if(!cu){clearTimeout(lt);setStatus('Saved in this browser only')}
+if(!cu){clearTimeout(lt);setStatus('Saved in this browser only');setTimeout(migrate,600)}
 else cu('db').then(d=>{
- if(!d){clearTimeout(lt);setStatus('Saved in this browser only');return}
+ if(!d){clearTimeout(lt);setStatus('Saved in this browser only');setTimeout(migrate,600);return}
  db=d;let got=0;
- for(const c of COLS)db.collection(c).onSnapshot(snap=>{const o={};for(const x of snap.docs)o[x.id]=x.data();S[c]=o;if(++got>=COLS.length){clearTimeout(lt);setStatus('Synced · saves automatically')}render()},err=>setStatus('Sync problem: '+(err?.message||err)));
-}).catch(()=>{clearTimeout(lt);setStatus('Saved in this browser only')});
+ for(const c of COLS)db.collection(c).onSnapshot(snap=>{const o={};for(const x of snap.docs)o[x.id]=x.data();S[c]=o;if(++got>=COLS.length){clearTimeout(lt);setStatus('Synced · saves automatically');setTimeout(migrate,600)}render()},err=>setStatus('Sync problem: '+(err?.message||err)));
+}).catch(()=>{clearTimeout(lt);setStatus('Saved in this browser only');setTimeout(migrate,600)});
 }
 </script>
 <script>
