@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2027 Planner</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='4' y='8' width='56' height='52' rx='10' fill='%23fcf3e3' stroke='%234e6a36' stroke-width='4'/><path d='M4 18a10 10 0 0 1 10-10h36a10 10 0 0 1 10 10v6H4z' fill='%234e6a36'/><rect x='16' y='2' width='7' height='14' rx='3.5' fill='%232c3323'/><rect x='41' y='2' width='7' height='14' rx='3.5' fill='%232c3323'/><circle cx='45' cy='35' r='6' fill='%23e3a94f'/><path d='M9 56l15-20 8 10 7-7 16 17z' fill='%234e6a36'/></svg>">
-<meta name="claude:search" content="An editable 2027 year planner website with five switchable pastel Swiss alpine themes (sage meadow, baby-blue lake, pink Swiss blossom, peach alpenglow, lavender edelweiss) and a dashboard header over a mountain silhouette showing yearly progress, open and overdue tasks and what is next. Add tasks in a task list and they appear on a monthly calendar automatically; plan monthly focus, goals and notes, track habits by day, and see the whole year at a glance with holidays and progress. Philippine and US holidays are marked with small PH and US flags in different colours and can be toggled. A Google Calendar button opens the calendar, and each task has an Add to Google Calendar link. Interview tasks keep the company, position, stage, meeting link, interviewer, rate, source and their time zone, with the time converted. Each task can open a workspace: a built-in sheet (lead list, content calendar, checklist) with paste from Google Sheets, copy back out, a linked Google Sheet, and an Open Buffer button on social media sheets. A VA toolkit offers ready-made tasks for lead generation, social media, admin and support work, weekly routines, and custom templates and categories. It covers December 2026 to December 2027, and each month shows a real Swiss landscape photo with seasonal themes and falling petals, leaves, snow or fireflies. It also has an editable world clock with time zone codes such as EST and PST, quick-add presets, a time zone converter slider and work-hour strips, and a focus timer. Similar to a digital planner, bullet journal or agenda.">
+<meta name="claude:search" content="An editable 2027 year planner website with five switchable pastel Swiss alpine themes (sage meadow, baby-blue lake, pink Swiss blossom, peach alpenglow, lavender edelweiss) and a dashboard header over a mountain silhouette showing yearly progress, open and overdue tasks and what is next. Add tasks in a task list and they appear on a monthly calendar automatically; plan monthly focus, goals and notes, track habits by day, and see the whole year at a glance with holidays and progress. Philippine and US holidays are marked with small PH and US flags in different colours and can be toggled. On the claude.ai version, Google Calendar events show on the calendar and a button syncs the month's tasks into Google Calendar. A Google Calendar button opens the calendar, and each task has an Add to Google Calendar link. Interview tasks keep the company, position, stage, meeting link, interviewer, rate, source and their time zone, with the time converted. Each task can open a workspace: a built-in sheet (lead list, content calendar, checklist) with paste from Google Sheets, copy back out, a linked Google Sheet, and an Open Buffer button on social media sheets. A VA toolkit offers ready-made tasks for lead generation, social media, admin and support work, weekly routines, and custom templates and categories. It covers December 2026 to December 2027, and each month shows a real Swiss landscape photo with seasonal themes and falling petals, leaves, snow or fireflies. It also has an editable world clock with time zone codes such as EST and PST, quick-add presets, a time zone converter slider and work-hour strips, and a focus timer. Similar to a digital planner, bullet journal or agenda.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat&family=Inter+Tight:wght@300;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -45,6 +45,10 @@
 .hbtn{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .gbtn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;background:rgb(255 255 255/.14);border:1px solid rgb(255 255 255/.35);color:#fff;font-weight:800;text-decoration:none;backdrop-filter:blur(6px)}
 .gbtn:hover{background:rgb(255 255 255/.24)}
+.gcbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 8px 8px 14px;margin-bottom:12px;font-size:14px;font-weight:700}
+.gcbar[hidden]{display:none}.gcdot{width:10px;height:10px;border-radius:50%;background:#4285f4;flex:none}
+.gcbar .ghost{min-height:40px}.gcbar .ghost:disabled{opacity:.5;cursor:default}
+a.chip{text-decoration:none;color:inherit}.hk.gc i{background:#4285f4}
 #seasonFx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}
 .alps{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(90px,14vw,170px);z-index:-1;pointer-events:none}
 .alps .a1{fill:color-mix(in srgb,var(--cream) 5%,transparent)}.alps .a2{fill:color-mix(in srgb,var(--cream) 9%,transparent)}.alps .sn{fill:rgb(255 255 255/.85)}
@@ -310,6 +314,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <div class="cw">
    <div>
     <div class="mh"><button class="icon" data-act="prev" aria-label="Previous month">‹</button><h2 id="mtitle">January 2027</h2><button class="icon" data-act="next" aria-label="Next month">›</button></div>
+    <div class="gcbar" id="gcbar" hidden></div>
     <div class="hkey" role="group" aria-label="Show holidays"></div>
     <div class="g7 dow"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div></div>
     <div class="g7" id="cal"></div>
@@ -425,7 +430,7 @@ const USH={'01-01':"New Year's Day",'01-18':'Martin Luther King Jr. Day','02-15'
 const OCC=new Set(['02-14','03-28','05-09','06-20','10-31']),HOL={};
 for(const[o,c]of[[PHH,'ph'],[USH,'us']])for(const[d,n]of Object.entries(o))(HOL[d]||=[]).push({n,c:c==='ph'&&OCC.has(d)?'oc':c});
 const HOL26={'12-08':[{n:'Immaculate Conception',c:'ph'}],'12-24':[{n:'Christmas Eve',c:'ph'}],'12-25':[{n:'Christmas Day',c:'ph'},{n:'Christmas Day',c:'us'}],'12-30':[{n:'Rizal Day',c:'ph'}],'12-31':[{n:"New Year's Eve",c:'ph'}]};
-const HV={ph:true,us:true,oc:true};try{Object.assign(HV,JSON.parse(localStorage.getItem('planner2027-hv')||'{}'))}catch{}
+const HV={ph:true,us:true,oc:true,gc:true};try{Object.assign(HV,JSON.parse(localStorage.getItem('planner2027-hv')||'{}'))}catch{}
 const holOf=k=>((k.startsWith(String(Y-1))?HOL26:HOL)[k.slice(5)]||[]).filter(x=>HV[x.c]);
 const HT={ph:'PH',us:'US',oc:''};
 const FLAG={ph:'<svg class="flag" viewBox="0 0 18 12" role="img" aria-label="Philippines"><rect width="18" height="6" fill="#0038a8"/><rect y="6" width="18" height="6" fill="#ce1126"/><path d="M0 0L10.4 6 0 12z" fill="#fff"/><circle cx="3.4" cy="6" r="1.5" fill="#fcd116"/></svg>',
@@ -469,15 +474,35 @@ const cats=()=>{const o={...CATS};for(const[n,c]of(S.meta.cats?.list||[]))o[n]=c
 const col=t=>cats()[t.cat]||CATS.Other;
 const isLate=t=>t.status!=='Done'&&t.date<TODAY;
 
-function renderCal(){
+// Google Calendar sync (Claude version, via the viewer's connector)
+let GC=null,gcBusy={},gcMsg='';const GCE={};
+const gcOf=k=>{if(!GC||HV.gc===false)return[];const mine=new Set(tasks().map(t=>t.gid).filter(Boolean));return(GCE[k.slice(0,7)]?.list||[]).filter(e=>e.d===k&&!mine.has(e.id))};
+async function gcLoad(m,force){if(!GC)return;const key=mkey(m),c=GCE[key];if(gcBusy[key]||(!force&&c&&Date.now()-c.at<3e5))return;gcBusy[key]=1;
+ try{const next=m>=11?`${Y+1}-01-01`:ds(m+1,1);let list=[],tok;for(let p=0;p<5;p++){const res=await GC.list_events({startTime:ds(m,1)+'T00:00:00',endTime:next+'T00:00:00',pageSize:250,orderBy:'startTime',...(tok?{pageToken:tok}:{})});
+  for(const e of res?.events||[]){if(e.status==='cancelled')continue;const st=e.start?.dateTime||e.start?.date||'';if(!st)continue;list.push({id:String(e.id||''),n:String(e.summary||'(No title)'),d:st.slice(0,10),t:e.start?.dateTime?st.slice(11,16):'',link:/^https:\/\//.test(e.htmlLink||'')?e.htmlLink:'https://calendar.google.com/calendar/u/0/r'})}
+  tok=res?.nextPageToken;if(!tok)break}
+  GCE[key]={at:Date.now(),list};gcMsg=''}catch(e){GCE[key]={at:Date.now(),list:[]};gcMsg='Could not read Google Calendar: '+(e?.message||e?.code||e)}
+ delete gcBusy[key];render()}
+function gcBar(){const b=$('gcbar');if(!GC){b.hidden=true;return}b.hidden=false;const key=mkey(S.m),n=GCE[key]?.list.length,un=tasks().filter(t=>t.date.startsWith(key)&&!t.gid&&t.status!=='Done').length;
+ b.innerHTML=`<span class="gcdot"></span><span class="grow">${gcMsg?esc(gcMsg):`Google Calendar connected${n==null?' · loading…':` · ${n} ${n===1?'event':'events'} this month`}`}</span><button class="ghost" type="button" id="gcsync"${un?'':' disabled'}>Sync ${un} ${un===1?'task':'tasks'} to Google</button><button class="ghost" type="button" id="gcref">Refresh</button>`}
+async function gcPush(){const key=mkey(S.m),list=tasks().filter(t=>t.date.startsWith(key)&&!t.gid&&t.status!=='Done');if(!list.length)return;let ok=0;
+ for(const t of list){gcMsg=`Syncing ${ok+1} of ${list.length}…`;gcBar();try{const iv=t.iv||{},desc=[iv.company&&'Company: '+iv.company,iv.role&&'Position: '+iv.role,iv.who&&'Interviewer: '+iv.who,iv.stage&&'Stage: '+iv.stage,t.notes,'Added from my 2027 Planner'].filter(Boolean).join('\n');
+  let a;if(t.time){const[hh,mi]=t.time.split(':').map(Number),e=new Date(+t.date.slice(0,4),+t.date.slice(5,7)-1,+t.date.slice(8),hh+1,mi);a={startTime:`${t.date}T${t.time}:00`,endTime:`${e.getFullYear()}-${pad(e.getMonth()+1)}-${pad(e.getDate())}T${pad(e.getHours())}:${pad(e.getMinutes())}:00`}}
+  else{const e=new Date(+t.date.slice(0,4),+t.date.slice(5,7)-1,+t.date.slice(8)+1);a={allDay:true,startTime:t.date+'T00:00:00',endTime:`${e.getFullYear()}-${pad(e.getMonth()+1)}-${pad(e.getDate())}T00:00:00`}}
+  const ev=await GC.create_event({summary:t.title,description:desc,...a,...(/^https:\/\//.test(iv.link||'')?{location:iv.link}:{})});const gid=ev?.id||ev?.event?.id||'synced';const{id,...rest}=t;await put('tasks',id,{...rest,gid});ok++}
+  catch(e){gcMsg=`Synced ${ok}. Stopped: ${e?.message||e?.code||e}`;gcBar();return}}
+ gcMsg='';toast(`Added ${ok} ${ok===1?'task':'tasks'} to Google Calendar`);gcLoad(S.m,true)}
+document.addEventListener('click',e=>{if(e.target.id==='gcsync')gcPush();else if(e.target.id==='gcref')gcLoad(S.m,true)});
+(async()=>{try{const u=window.claude?.use;if(!u)return;const mc=await u('mcp');if(!mc)return;GC=await mc.server('Google Calendar');if(!GC)return;render()}catch(e){GC=null}})();
+function renderCal(){gcBar();gcLoad(S.m);
  const m=S.m,bd=byDate();$('mtitle').textContent=`${MN[mo(m)]} ${yr(m)}`;
  const cells=[];for(let i=0;i<first(m);i++)cells.push('<div class="day out"></div>');
  for(let d=1;d<=dim(m);d++){const k=ds(m,d),ts=bd[k]||[],hs=holOf(k),wd=(first(m)+d-1)%7;
-  cells.push(`<div class="day${wd%6===0?' we':''}${k===TODAY?' today':''}${k===S.sel?' sel':''}" data-day="${k}" role="button" tabindex="0" aria-label="${fmt(k)}, ${ts.length} tasks"><b><span>${d}</span></b>${hs.map(holLine).join('')}<div class="cells">${ts.slice(0,3).map(t=>`<button class="chip${t.status==='Done'?' done':''}" style="--c:${col(t)}" data-id="${esc(t.id)}" title="${esc(t.title)}">${esc(t.title)}</button>`).join('')}</div>${ts.length>3?`<span class="more">+${ts.length-3} more</span>`:''}</div>`)}
+  cells.push(`<div class="day${wd%6===0?' we':''}${k===TODAY?' today':''}${k===S.sel?' sel':''}" data-day="${k}" role="button" tabindex="0" aria-label="${fmt(k)}, ${ts.length} tasks"><b><span>${d}</span></b>${hs.map(holLine).join('')}<div class="cells">${gcOf(k).slice(0,2).map(e=>`<a class="chip gce" style="--c:#4285f4" href="${esc(e.link)}" target="_blank" rel="noopener" title="Google Calendar: ${esc(e.n)}">${esc(e.n)}</a>`).join('')}${ts.slice(0,3).map(t=>`<button class="chip${t.status==='Done'?' done':''}" style="--c:${col(t)}" data-id="${esc(t.id)}" title="${esc(t.title)}">${esc(t.title)}</button>`).join('')}</div>${ts.length>3?`<span class="more">+${ts.length-3} more</span>`:''}</div>`)}
  $('cal').innerHTML=cells.join('');
  const sel=S.sel&&S.sel.startsWith(mkey(m))?S.sel:(TODAY.startsWith(mkey(m))?TODAY:ds(m,1));
  const ts=bd[sel]||[],hs=holOf(sel);
- $('dayp').innerHTML=`<h3>${new Date(+sel.slice(0,4),+sel.slice(5,7)-1,+sel.slice(8)).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</h3>${hs.length?`<div style="display:grid;gap:4px;margin-bottom:10px">${hs.map(holLine).join('')}</div>`:''}${ts.length?`<ul class="tl">${ts.map(li).join('')}</ul>`:'<p class="empty">Nothing planned yet.</p>'}<button class="ghost" style="margin-top:12px;width:100%" data-new="${sel}">+ Add task on ${fmt(sel)}</button>`;
+ $('dayp').innerHTML=`<h3>${new Date(+sel.slice(0,4),+sel.slice(5,7)-1,+sel.slice(8)).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</h3>${hs.length?`<div style="display:grid;gap:4px;margin-bottom:10px">${hs.map(holLine).join('')}</div>`:''}${gcOf(sel).length?`<ul class="tl" style="margin-bottom:8px">${gcOf(sel).map(e=>`<li style="--c:#4285f4"><a class="tt" style="text-decoration:none;color:inherit" href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.n)}<small>${e.t?esc(fmtTime(e.t))+' · ':''}Google Calendar</small></a></li>`).join('')}</ul>`:''}${ts.length?`<ul class="tl">${ts.map(li).join('')}</ul>`:'<p class="empty">Nothing planned yet.</p>'}<button class="ghost" style="margin-top:12px;width:100%" data-new="${sel}">+ Add task on ${fmt(sel)}</button>`;
  const mp=$('mplan');
  if(!mp.contains(document.activeElement)||mp.dataset.m!=m){
   const k='m'+pad(m+1),mx=S.months[k]||{},mt=tasks().filter(t=>t.date.startsWith(mkey(m))),dn=mt.filter(t=>t.status==='Done').length,hl=Array.from({length:dim(m)},(_,i)=>ds(m,i+1)).flatMap(k=>holOf(k).map(x=>[k.slice(5),x]));
@@ -527,7 +552,7 @@ function renderHero(){
  <div class="kp"><div><b>${open.length}</b><span>Open</span></div><div><b>${week}</b><span>Next 7 days</span></div><div class="${late?'hot':''}"><b>${late}</b><span>Overdue</span></div></div>
  <div class="nx"><span>Next up</span>${nx?`<button data-id="${esc(nx.id)}">${esc(nx.title)} · ${fmt(nx.date)}</button>`:'<button data-new="">Nothing scheduled. Add a task</button>'}</div>`;
 }
-function renderKey(){const L=[['ph','PH holidays'],['us','US holidays'],['oc','Occasions']];for(const el of document.querySelectorAll('.hkey'))el.innerHTML=L.map(([c,l])=>`<button type="button" class="hk ${c}" data-hv="${c}" aria-pressed="${HV[c]}">${FLAG[c]||'<i></i>'}${l}</button>`).join('')}
+function renderKey(){const L=[['ph','PH holidays'],['us','US holidays'],['oc','Occasions'],...(GC?[['gc','Google Calendar']]:[])];for(const el of document.querySelectorAll('.hkey'))el.innerHTML=L.map(([c,l])=>`<button type="button" class="hk ${c}" data-hv="${c}" aria-pressed="${HV[c]}">${FLAG[c]||'<i></i>'}${l}</button>`).join('')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hv]');if(!b)return;HV[b.dataset.hv]=!HV[b.dataset.hv];try{localStorage.setItem('planner2027-hv',JSON.stringify(HV))}catch{}render()});
 function render(){renderKey();if(typeof SKP!=='undefined')applySkin();renderHero();
  for(const a of $('nav').children)a.toggleAttribute('aria-current',a.hash==='#'+S.view);
