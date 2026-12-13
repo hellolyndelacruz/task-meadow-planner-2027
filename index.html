@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="mxm1n7jk">
+<meta name="build" content="mxm1qa4z">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2027 Planner</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='4' y='8' width='56' height='52' rx='10' fill='%23fcf3e3' stroke='%234e6a36' stroke-width='4'/><path d='M4 18a10 10 0 0 1 10-10h36a10 10 0 0 1 10 10v6H4z' fill='%234e6a36'/><rect x='16' y='2' width='7' height='14' rx='3.5' fill='%232c3323'/><rect x='41' y='2' width='7' height='14' rx='3.5' fill='%232c3323'/><circle cx='45' cy='35' r='6' fill='%23e3a94f'/><path d='M9 56l15-20 8 10 7-7 16 17z' fill='%234e6a36'/></svg>">
@@ -754,7 +754,7 @@ $('tcf').addEventListener('submit',e=>{e.preventDefault();const n=$('tcn').value
 const IVF={co:'company',role:'role',type:'type',stage:'stage',link:'link',who:'who',tz:'tz',rate:'rate',src:'source',post:'post'};
 function ivSet(v){for(const[k,f]of Object.entries(IVF))$('iv-'+k).value=v[f]||(k==='type'?'Video call':k==='stage'?'Interview':'')}
 function ivGet(){const o={};for(const[k,f]of Object.entries(IVF)){const v=$('iv-'+k).value.trim();if(v)o[f]=v}return o}
-function ivToggle(){$('ivw').hidden=$('f-cat').value!=='Interview';ivTime();gcalLink()}
+function ivToggle(){$('ivw').hidden=$('f-cat').value!=='Interview';ivTime();gcalLink();evToggle()}
 function gcalLink(){const t=$('f-title').value.trim()||($('iv-co').value.trim()?'Interview · '+$('iv-co').value.trim():'Task'),d=$('f-date').value,tm=$('f-time').value;if(!d)return;
  const p=n=>String(n).padStart(2,'0'),D=d.replace(/-/g,'');let dates;
  if(tm){const en=$('f-end').value,s=new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8),...tm.split(':').map(Number)),e=en&&en>tm?new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8),...en.split(':').map(Number)):new Date(s.getTime()+36e5),f=x=>`${x.getFullYear()}${p(x.getMonth()+1)}${p(x.getDate())}T${p(x.getHours())}${p(x.getMinutes())}00`;dates=f(s)+'/'+f(e)}
