@@ -119,6 +119,11 @@ select[data-stg]{border-left:4px solid var(--c)}
 .pclosed{display:flex;flex-wrap:wrap;gap:10px}.pclosed .pcard{min-width:220px}
 #pdlg{width:min(680px,calc(100% - 24px))}
 .chip.pr{font-weight:800}
+.chip.soft{background:var(--c);border-left-color:color-mix(in srgb,var(--c) 55%,#6b4a5e);color:#3a2a35}
+.tl li.soft{border-left-color:color-mix(in srgb,var(--c) 70%,#6b4a5e)}
+.tag.soft{background:var(--c);color:#3a2a35}
+.hk.cd i{background:#FDA4AF}
+.hkey .seg{margin-left:auto}.hkey .seg button{min-height:32px;font-size:13px}
 /* hero */
 .hero{color:var(--cream);position:relative;z-index:5;overflow:visible;padding-bottom:0!important;isolation:isolate}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(color-mix(in srgb,var(--cream) 5%,transparent) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,color-mix(in srgb,var(--cream) 5%,transparent) 1px,transparent 1px) 0 0/32px 32px;mask-image:linear-gradient(180deg,#000 40%,transparent)}
@@ -478,7 +483,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <div><label for="f-title">Task</label><input id="f-title" placeholder="What do you need to do?"></div>
   <div class="r3"><div><label for="f-date">Date</label><input id="f-date" type="date" min="2026-11-01" max="2027-12-31" required></div><div><label for="f-time">Start (optional)</label><input id="f-time" type="time"></div><div><label for="f-end">End (optional)</label><input id="f-end" type="time"></div></div>
   <div class="r2"><div><label for="f-cat">Category</label><select id="f-cat"></select></div><div><label for="f-pri">Priority</label><select id="f-pri"><option>High</option><option selected>Medium</option><option>Low</option></select></div></div>
-  <div class="r2"><div><label for="f-st">Status</label><select id="f-st"><option>To do</option><option>In progress</option><option>Pending</option><option>Rescheduled</option><option>Done</option><option>Cancelled</option></select></div><div id="repw"><label for="f-rep">Repeat</label><select id="f-rep"><option value="">Does not repeat</option><option value="w">Weekly until Dec 31</option><option value="m">Monthly until Dec</option></select></div></div>
+  <div class="r2"><div><label for="f-st">Status</label><select id="f-st"><option>To do</option><option>In progress</option><option>Pending</option><option>Rescheduled</option><option>Done</option><option>Cancelled</option></select></div><div id="repw"><label for="f-rep">Repeat</label><select id="f-rep"><option value="">Does not repeat</option><option value="w">Weekly until Dec 31</option><option value="m">Monthly until Dec</option><option value="y">Yearly</option></select></div></div>
   <fieldset id="ivw" class="ivw" hidden><legend>Interview details</legend>
    <div class="r2"><div><label for="iv-co">Company</label><input id="iv-co" placeholder="e.g. Bright Smile Dental"></div><div><label for="iv-role">Position</label><input id="iv-role" placeholder="e.g. Virtual Assistant"></div></div>
    <div class="r2"><div><label for="iv-type">Interview type</label><select id="iv-type"><option>Video call</option><option>Phone call</option><option>Recorded video</option><option>Chat / Slack</option><option>In person</option></select></div><div><label for="iv-stage">Stage</label><select id="iv-stage"><option>Applied</option><option>Screening</option><option selected>Interview</option><option>Final interview</option><option>Trial task</option><option>Offer</option><option>Hired</option><option>Not selected</option></select></div></div>
@@ -488,6 +493,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
    <div class="r2"><div><label for="iv-rate">Rate or salary</label><input id="iv-rate" placeholder="e.g. $6/hr, 40 hrs/week"></div><div><label for="iv-src">Where I applied</label><select id="iv-src"><option></option><option>OnlineJobs.ph</option><option>Upwork</option><option>LinkedIn</option><option>Indeed</option><option>Facebook group</option><option>Referral</option><option>Company website</option><option>Other</option></select></div></div>
    <div><label for="iv-post">Job post link</label><input id="iv-post" type="url" placeholder="https://"></div>
   </fieldset>
+  <div><label for="f-rem">Reminder</label><select id="f-rem"><option value="">Default: 10 min before a timed task, when Reminders is on</option><option value="0">At the start time (9 AM if no time)</option><option value="10">10 minutes before</option><option value="30">30 minutes before</option><option value="60">1 hour before</option><option value="1440">1 day before</option><option value="4320">3 days before</option><option value="10080">1 week before</option><option value="off">No reminder</option></select></div>
   <div><label for="f-link">Link: meeting, course or file (optional)</label><input id="f-link" type="url" placeholder="https://"></div>
   <div><label for="f-notes">Notes</label><textarea id="f-notes" rows="2"></textarea></div>
   <div class="acts"><button class="pri" value="save" id="fsave">Save task</button><button class="ghost" type="button" id="fws" hidden>Open workspace</button><a class="ghost lnk" id="fgcal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/u/0/r">Add to Google Calendar</a><button class="ghost" type="button" id="fdup">Duplicate</button><button class="ghost" type="button" id="fcancel">Cancel</button><span class="grow"></span><button class="ghost" type="button" id="fdel">Delete</button></div>
@@ -526,14 +532,17 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <script>
 {
 const Y=2027,MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const CATS={'Job Hunting':'#d77a61',Interview:'#8b5fc7',Deadline:'#a8324f',Training:'#4f7bab','Lead Gen':'#2f7d6d','General VA':'#c98a2e',Admin:'#6b6fb5',SMM:'#c75c8f','E-commerce':'#7a8f2f',Portfolio:'#c94545',Networking:'#2f8fbf','Client Pairing':'#5b6fd6',Personal:'#c4824f',Health:'#3f9a7f',Finance:'#b8902e',Family:'#c76a92',Other:'#8c8b78'};
+const CATS={'Job Hunting':'#d77a61',Interview:'#8b5fc7',Deadline:'#a8324f',Training:'#4f7bab','Lead Gen':'#2f7d6d','General VA':'#c98a2e',Admin:'#6b6fb5',SMM:'#c75c8f','E-commerce':'#7a8f2f',Portfolio:'#c94545',Networking:'#2f8fbf','Client Pairing':'#5b6fd6',Birthday:'#FBCFE8',Anniversary:'#FDA4AF','LDR Meetup':'#DDD6FE','Date Night':'#F5D0FE',Travel:'#BAE6FD',Personal:'#c4824f',Health:'#3f9a7f',Finance:'#b8902e',Family:'#c76a92',Other:'#8c8b78'};
+const SOFT=new Set(['Birthday','Anniversary','LDR Meetup','Date Night','Travel']);
+const PERS=new Set(['Personal','Family','Health','Finance',...SOFT]);
+const sc=t=>SOFT.has(t.cat)?' soft':'';
 const LEG={'Client Support':'#c98a2e',Work:'#4e6a36',Learning:'#4f7bab'};
 const PHH={'01-01':"New Year's Day",'02-06':'Chinese New Year','02-14':"Valentine's Day",'02-25':'EDSA Anniversary','03-10':"Eid'l Fitr (tentative)",'03-25':'Maundy Thursday','03-26':'Good Friday','03-27':'Black Saturday','03-28':'Easter Sunday','04-09':'Araw ng Kagitingan','05-01':'Labor Day','05-17':"Eid'l Adha (tentative)",'05-09':"Mother's Day",'06-12':'Independence Day','06-20':"Father's Day",'08-21':'Ninoy Aquino Day','08-30':'National Heroes Day','10-31':'Halloween','11-01':"All Saints' Day",'11-02':"All Souls' Day",'11-30':'Bonifacio Day','12-08':'Immaculate Conception','12-24':'Christmas Eve','12-25':'Christmas Day','12-30':'Rizal Day','12-31':"New Year's Eve"};
 const USH={'01-01':"New Year's Day",'01-18':'Martin Luther King Jr. Day','02-15':"Presidents' Day",'05-31':'Memorial Day','06-18':'Juneteenth (observed)','06-19':'Juneteenth','07-04':'Independence Day','07-05':'Independence Day (observed)','09-06':'Labor Day','10-11':'Columbus Day','11-11':'Veterans Day','11-25':'Thanksgiving Day','12-24':'Christmas Day (observed)','12-25':'Christmas Day'};
 const OCC=new Set(['02-14','03-28','05-09','06-20','10-31']),HOL={};
 for(const[o,c]of[[PHH,'ph'],[USH,'us']])for(const[d,n]of Object.entries(o))(HOL[d]||=[]).push({n,c:c==='ph'&&OCC.has(d)?'oc':c});
 const HOL26={'11-01':[{n:"All Saints' Day",c:'ph'}],'11-02':[{n:"All Souls' Day",c:'ph'}],'11-11':[{n:'Veterans Day',c:'us'}],'11-26':[{n:'Thanksgiving Day',c:'us'}],'11-27':[{n:'Black Friday',c:'oc'}],'11-30':[{n:'Bonifacio Day',c:'ph'}],'12-08':[{n:'Immaculate Conception',c:'ph'}],'12-24':[{n:'Christmas Eve',c:'ph'}],'12-25':[{n:'Christmas Day',c:'ph'},{n:'Christmas Day',c:'us'}],'12-30':[{n:'Rizal Day',c:'ph'}],'12-31':[{n:"New Year's Eve",c:'ph'}]};
-const HV={ph:true,us:true,oc:true,gc:true};try{Object.assign(HV,JSON.parse(localStorage.getItem('planner2027-hv')||'{}'))}catch{}
+const HV={ph:true,us:true,oc:true,gc:true,cd:true};try{Object.assign(HV,JSON.parse(localStorage.getItem('planner2027-hv')||'{}'))}catch{}
 const holOf=k=>((k.startsWith(String(Y-1))?HOL26:HOL)[k.slice(5)]||[]).filter(x=>HV[x.c]);
 const HT={ph:'PH',us:'US',oc:''};
 const FLAG={ph:'<svg class="flag" viewBox="0 0 18 12" role="img" aria-label="Philippines"><rect width="18" height="6" fill="#0038a8"/><rect y="6" width="18" height="6" fill="#ce1126"/><path d="M0 0L10.4 6 0 12z" fill="#fff"/><circle cx="3.4" cy="6" r="1.5" fill="#fcd116"/></svg>',
@@ -547,6 +556,7 @@ const TPL=[
 ['Tech and eCommerce support','E-commerce',[['Work the Zendesk ticket queue','High',''],['Shopify: track orders and update customers','High',''],['Process refunds and returns in Gorgias','Medium',''],['Update canned replies and macros','Low',''],['Log and escalate bugs','Medium','']]],
 ['Job applications and interviews','Interview',[['Interview','High','Research the company, reread the job post, test mic, camera and internet'],['Final interview','High',''],['Skills test or trial task','High',''],['Send a thank-you email after the interview','Medium',''],['Follow up on my application','Medium',''],['Apply to this job','Medium','']]],
 ['Client pairing and onboarding','Client Pairing',[['Client matching check-in with the coordinator','Medium',''],['Research the client: website, socials, niche, competitors','High',''],['Update profile for endorsement','High','Resume, intro video, portfolio links'],['Client interview','High','Reread the role, test mic, camera and internet'],['Client assessment','High',''],['Discovery call','Medium','Goals, tools, communication, working hours'],['Follow up on pairing status','Medium',''],['Review client feedback','Medium',''],['Review the contract','High','Rate, hours, time zone, scope, payment terms'],['Onboarding session','High',''],['Account setup: email, Slack, tools, password manager','High',''],['Client-specific training','Medium',''],['Deployment prep: SOPs, schedule, checklist','High','']]],
+['Personal and relationship','Birthday',[['My Birthday','High','','Birthday'],["Boyfriend's Birthday",'High','Gift idea, message, plan','Birthday'],['Anniversary','High','','Anniversary'],['Monthsary','Medium','Use Repeat: Monthly','Anniversary'],['Upcoming meetup','High','','LDR Meetup'],['Arrival','High','Flight or bus, time, pickup','LDR Meetup'],['Departure','High','','LDR Meetup'],['Virtual date night','Medium','Movie, game or dinner call','Date Night'],['Travel plans','Medium','Bookings, budget, packing list','Travel'],['Special occasion','Medium','','Anniversary']]],
 ['Growth and portfolio','Portfolio',[['Add a new sample project to the portfolio','Medium',''],['Apply to 5 VA jobs','High','OnlineJobs.ph, Upwork, LinkedIn'],['Write 3 tailored proposals','Medium',''],['Typing test practice','Low','Goal: beat 55 WPM'],['Learn a new tool for 30 minutes','Low',''],['Post on LinkedIn about your VA journey','Medium',''],['Update resume and cover letter','Medium','']]]];
 const RT=[['Social media week','SMM',['Plan the weekly content calendar','Design 5 posts in Canva','Schedule posts in Buffer or Meta Business Suite','Reply to comments and DMs','Weekly insights report']],
 ['Lead gen week','Lead Gen',['Boolean search: 30 USA business owners','Find decision-maker emails in Apollo.io or Snov.io','Verify emails and mark status','Clean and dedupe the lead sheet','Lead delivery summary and QA check']],
@@ -573,7 +583,8 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 let tt;function toast(msg,undo){$('tmsg').textContent=msg;$('tundo').hidden=!undo;$('tundo').onclick=()=>{undo();$('toast').hidden=true};$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,6000)}
 
 const tasks=()=>Object.entries(S.tasks).map(([id,t])=>({...t,id})).sort((a,b)=>(a.date+(a.time||'99')).localeCompare(b.date+(b.time||'99')));
-const byDate=()=>{const o={};for(const t of tasks())(o[t.date]||=[]).push(t);return o};
+const pfOk=t=>!S.pf||S.pf==='a'||PERS.has(t.cat)===(S.pf==='p');
+const byDate=f=>{const o={};for(const t of tasks())if(!f||f(t))(o[t.date]||=[]).push(t);return o};
 const cats=()=>{const o={...CATS};for(const[n,c]of(S.meta.cats?.list||[]))o[n]=c;for(const t of Object.values(S.tasks))if(LEG[t.cat]&&!o[t.cat])o[t.cat]=LEG[t.cat];return o};
 const col=t=>cats()[t.cat]||CATS.Other;
 const closed=t=>t.status==='Done'||t.status==='Cancelled';
@@ -601,7 +612,7 @@ async function gcPush(){const key=mkey(S.m),list=tasks().filter(t=>t.date.starts
  gcMsg='';toast(`Added ${ok} ${ok===1?'task':'tasks'} to Google Calendar`);gcLoad(S.m,true)}
 document.addEventListener('click',e=>{if(e.target.id==='gcsync')gcPush();else if(e.target.id==='gcref')gcLoad(S.m,true)});
 (async()=>{try{const u=window.claude?.use;if(!u)return;const mc=await u('mcp');if(!mc)return;GC=await mc.server('Google Calendar');if(!GC)return;render()}catch(e){GC=null}})();
-const chip=t=>`<button class="chip${t.status==='Done'?' done':t.status==='Cancelled'?' cx':''}" style="--c:${col(t)}" data-id="${esc(t.id)}" draggable="true" data-drag="${esc(t.id)}" title="${esc(t.title)}${t.time?' · '+trange(t):''}">${S.cv==='week'?`${esc(t.title)}${t.time?`<small>${trange(t)}</small>`:''}`:esc(t.title)}</button>`;
+const chip=t=>`<button class="chip${sc(t)}${t.status==='Done'?' done':t.status==='Cancelled'?' cx':''}" style="--c:${col(t)}" data-id="${esc(t.id)}" draggable="true" data-drag="${esc(t.id)}" title="${esc(t.title)}${t.time?' · '+trange(t):''}">${S.cv==='week'?`${esc(t.title)}${t.time?`<small>${trange(t)}</small>`:''}`:esc(t.title)}</button>`;
 const kOf=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const mOf=k=>k.startsWith(String(Y-1))?+k.slice(5,7)-13:+k.slice(5,7)-1;
 const dOf=k=>new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8));
@@ -609,12 +620,12 @@ try{S.cv=localStorage.getItem(LS+'-cv')||'month'}catch{S.cv='month'}
 function renderWeek(sel,bd){const d0=dOf(sel);d0.setDate(d0.getDate()-d0.getDay());const days=[];for(let i=0;i<7;i++){const d=new Date(d0);d.setDate(d0.getDate()+i);days.push(kOf(d))}
  const a=days[0],b=days[6];$('mtitle').textContent=`${fmt(a)} – ${a.slice(5,7)===b.slice(5,7)?+b.slice(8):fmt(b)}, ${b.slice(0,4)}`;
  return days.map(k=>{if(!inRange(k))return'<div class="day out"></div>';const ts=bd[k]||[],hs=holOf(k),wd=dOf(k).getDay();return `<div class="day${wd%6===0?' we':''}${k===TODAY?' today':''}${k===sel?' sel':''}" data-day="${k}" role="button" tabindex="0" aria-label="${fmt(k)}, ${ts.length} tasks"><b><span>${dOf(k).toLocaleDateString('en-US',{weekday:'short'})} ${+k.slice(8)}</span></b>${hs.map(holLine).join('')}<div class="cells">${gcOf(k).map(e=>`<a class="chip gce" style="--c:#4285f4" href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.n)}</a>`).join('')}${pairOf(k).map(pairChip).join('')}${trnOf(k).map(trnChip).join('')}${ts.map(chip).join('')}</div><button class="more" data-new="${k}" style="text-align:left">+ Add</button></div>`}).join('')}
-function renderUp(){const open=tasks().filter(t=>!closed(t)&&t.date>=TODAY).slice(0,6),late=tasks().filter(isLate).length,fu=apps().filter(fuDue),pd=prog().filter(p=>p.due&&(+p.pct||0)<100&&p.due<=kOf(new Date(nd.getTime()+14*864e5)));
+function renderUp(){const open=tasks().filter(t=>!closed(t)&&t.date>=TODAY&&pfOk(t)).slice(0,6),late=tasks().filter(isLate).length,fu=apps().filter(fuDue),pd=prog().filter(p=>p.due&&(+p.pct||0)<100&&p.due<=kOf(new Date(nd.getTime()+14*864e5)));
  $('upn').innerHTML=`<h3>Up next</h3>${late?`<p class="late" style="margin-bottom:6px">${late} overdue ${late===1?'task':'tasks'} · <a href="#tasks" data-late>see them</a></p>`:''}${open.length?`<ul class="tl">${open.map(t=>`<li style="--c:${col(t)}"><button class="tt" data-id="${esc(t.id)}">${esc(t.title)}<small>${[fmt(t.date),trange(t),t.cat].filter(Boolean).map(esc).join(' · ')}</small></button></li>`).join('')}</ul>`:'<p class="empty">No tasks coming up.</p>'}${fu.length?`<p class="lbl">Follow-ups due</p><ul class="tl">${fu.map(a=>`<li style="--c:${STC[a.stage]||'#8c8b78'}"><button class="tt" data-app="${esc(a.id)}">${esc(a.co)}<small>${[a.role,a.stage,'since '+fmt(a.fu)].filter(Boolean).map(esc).join(' · ')}</small></button></li>`).join('')}</ul>`:''}${pd.length?`<p class="lbl">Training deadlines</p><ul class="tl">${pd.map(p=>`<li style="--c:${PTC[p.type]||'#4f7bab'}"><a class="tt" href="#jobs" style="text-decoration:none;color:inherit">${esc(p.name)}<small>${esc(p.type)} · ${+p.pct||0}% · ends ${fmt(p.due)}</small></a></li>`).join('')}</ul>`:''}`}
 function renderCal(){gcBar();gcLoad(S.m);
- const m=S.m,bd=byDate();$('mtitle').textContent=`${MN[mo(m)]} ${yr(m)}`;
+ const m=S.m,bd=byDate(pfOk);$('mtitle').textContent=`${MN[mo(m)]} ${yr(m)}`;
  for(const b of document.querySelectorAll('[data-cv]'))b.setAttribute('aria-pressed',b.dataset.cv===S.cv);
- $('v-calendar').classList.toggle('wkmode',S.cv==='week');$('cal').classList.toggle('wkv',S.cv==='week');renderUp();upPair();
+ $('v-calendar').classList.toggle('wkmode',S.cv==='week');$('cal').classList.toggle('wkv',S.cv==='week');renderUp();if(S.pf!=='p')upPair();upCd();
  const cells=[];for(let i=0;i<first(m);i++)cells.push('<div class="day out"></div>');
  for(let d=1;d<=dim(m);d++){const k=ds(m,d),ts=bd[k]||[],hs=holOf(k),wd=(first(m)+d-1)%7;
   cells.push(`<div class="day${wd%6===0?' we':''}${k===TODAY?' today':''}${k===S.sel?' sel':''}" data-day="${k}" role="button" tabindex="0" aria-label="${fmt(k)}, ${ts.length} tasks"><b><span>${d}</span></b>${hs.map(holLine).join('')}<div class="cells">${gcOf(k).slice(0,2).map(e=>`<a class="chip gce" style="--c:#4285f4" href="${esc(e.link)}" target="_blank" rel="noopener" title="Google Calendar: ${esc(e.n)}">${esc(e.n)}</a>`).join('')}${pairOf(k).map(pairChip).join('')}${trnOf(k).map(trnChip).join('')}${ts.slice(0,3).map(chip).join('')}</div>${ts.length>3?`<span class="more">+${ts.length-3} more</span>`:''}</div>`)}
@@ -633,15 +644,15 @@ function renderCal(){gcBar();gcLoad(S.m);
   <div><label for="m-notes">Notes</label><textarea id="m-notes" data-mf="notes" rows="3">${esc(mx.notes)}</textarea></div>
   <div><label>Holidays and occasions</label>${hl.length?`<ul class="tl">${hl.map(([d,x])=>`<li class="hli ${x.c}"><span class="tt">${FLAG[x.c]}${esc(x.n)}<small>${fmt(yr(m)+'-'+d)}${HT[x.c]?' · '+HT[x.c]+' holiday':' · Occasion'}</small></span></li>`).join('')}</ul>`:'<p class="empty">None this month.</p>'}</div>`}
 }
-const li=t=>`<li class="${closed(t)?'done':''}" style="--c:${col(t)}" draggable="true" data-drag="${esc(t.id)}"><input type="checkbox" class="ck" data-tog="${esc(t.id)}" ${t.status==='Done'?'checked':''} aria-label="Mark done"><button class="tt" data-id="${esc(t.id)}">${esc(t.title)}<small>${[trange(t),t.iv?.company,t.iv?.stage||t.cat,t.pri,t.status!=='To do'&&t.status!=='Done'?t.status:''].filter(Boolean).map(esc).join(' · ')}</small></button>${tlink(t)?`<a class="x join" href="${esc(tlink(t))}" target="_blank" rel="noopener" title="Open link" aria-label="Open link">↗</a>`:''}</li>`;
+const li=t=>`<li class="${closed(t)?'done':''}${sc(t)}" style="--c:${col(t)}" draggable="true" data-drag="${esc(t.id)}"><input type="checkbox" class="ck" data-tog="${esc(t.id)}" ${t.status==='Done'?'checked':''} aria-label="Mark done"><button class="tt" data-id="${esc(t.id)}">${esc(t.title)}<small>${[trange(t),t.iv?.company,t.iv?.stage||t.cat,t.pri,t.status!=='To do'&&t.status!=='Done'?t.status:''].filter(Boolean).map(esc).join(' · ')}</small></button>${tlink(t)?`<a class="x join" href="${esc(tlink(t))}" target="_blank" rel="noopener" title="Open link" aria-label="Open link">↗</a>`:''}</li>`;
 
 function renderTasks(){
  const all=tasks(),q=$('q').value.trim().toLowerCase(),fm=$('fm').value,fc=$('fc').value,fs=$('fs').value;
  const wk=new Date(nd);wk.setDate(nd.getDate()+7);const wks=`${wk.getFullYear()}-${pad(wk.getMonth()+1)}-${pad(wk.getDate())}`;
  const st=[['Total tasks',all.length],['Done',all.filter(t=>t.status==='Done').length],['In progress',all.filter(t=>t.status==='In progress').length],['Next 7 days',all.filter(t=>!closed(t)&&t.date>=TODAY&&t.date<=wks).length],['Overdue',all.filter(isLate).length,1]];
  $('stats').innerHTML=st.map(([l,n,h])=>`<div class="stat${h&&n?' hot':''}"><b>${n}</b><span>${l}</span></div>`).join('');
- const f=all.filter(t=>(!q||(t.title+' '+(t.notes||'')).toLowerCase().includes(q))&&(!fm||t.date.startsWith(fm))&&(!fc||t.cat===fc)&&(!fs||(fs==='late'?isLate(t):t.status===fs)));
- $('tlist').innerHTML=all.length?(f.length?`<div class="scroll"><table class="stack"><thead><tr><th>Done</th><th>Task</th><th>Date</th><th>Category</th><th>Priority</th><th>Status</th><th></th></tr></thead><tbody>${f.map(t=>`<tr class="${closed(t)?'done':''}"><td><input type="checkbox" class="ck" data-tog="${esc(t.id)}" ${t.status==='Done'?'checked':''} aria-label="Mark done"></td><td><button class="tt" data-id="${esc(t.id)}">${esc(t.title)}${t.iv?.company?`<small>${esc(t.iv.company)}${t.iv.role?' · '+esc(t.iv.role):''}${t.iv.stage?' · '+esc(t.iv.stage):''}</small>`:''}${t.notes?`<small>${esc(t.notes)}</small>`:''}</button></td><td class="${isLate(t)?'late':''}">${fmt(t.date)}${t.time?' · '+trange(t):''}</td><td><span class="tag" style="--c:${col(t)}">${esc(t.cat)}</span></td><td><span class="tag pr-${esc(t.pri)}">${esc(t.pri)}</span></td><td><select data-st="${esc(t.id)}" aria-label="Status">${['To do','In progress','Pending','Rescheduled','Done','Cancelled'].map(s=>`<option${s===t.status?' selected':''}>${s}</option>`).join('')}</select></td><td><button class="x" data-del="${esc(t.id)}" aria-label="Delete task">✕</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No tasks match these filters.</p>')
+ const f=all.filter(t=>(!q||(t.title+' '+(t.notes||'')).toLowerCase().includes(q))&&(!fm||t.date.startsWith(fm))&&(!fc||(fc==='@p'?PERS.has(t.cat):fc==='@w'?!PERS.has(t.cat):t.cat===fc))&&(!fs||(fs==='late'?isLate(t):t.status===fs)));
+ $('tlist').innerHTML=all.length?(f.length?`<div class="scroll"><table class="stack"><thead><tr><th>Done</th><th>Task</th><th>Date</th><th>Category</th><th>Priority</th><th>Status</th><th></th></tr></thead><tbody>${f.map(t=>`<tr class="${closed(t)?'done':''}"><td><input type="checkbox" class="ck" data-tog="${esc(t.id)}" ${t.status==='Done'?'checked':''} aria-label="Mark done"></td><td><button class="tt" data-id="${esc(t.id)}">${esc(t.title)}${t.iv?.company?`<small>${esc(t.iv.company)}${t.iv.role?' · '+esc(t.iv.role):''}${t.iv.stage?' · '+esc(t.iv.stage):''}</small>`:''}${t.notes?`<small>${esc(t.notes)}</small>`:''}</button></td><td class="${isLate(t)?'late':''}">${fmt(t.date)}${t.time?' · '+trange(t):''}</td><td><span class="tag${sc(t)}" style="--c:${col(t)}">${esc(t.cat)}</span></td><td><span class="tag pr-${esc(t.pri)}">${esc(t.pri)}</span></td><td><select data-st="${esc(t.id)}" aria-label="Status">${['To do','In progress','Pending','Rescheduled','Done','Cancelled'].map(s=>`<option${s===t.status?' selected':''}>${s}</option>`).join('')}</select></td><td><button class="x" data-del="${esc(t.id)}" aria-label="Delete task">✕</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No tasks match these filters.</p>')
  :`<div class="card" style="text-align:center;padding:40px 18px"><h2>Your 2027 starts here</h2><p class="empty" style="margin:8px 0 16px">Add your first task. It shows up on the calendar right away.</p><button class="pri" data-new="">+ Add your first task</button></div>`;
 }
 
@@ -671,7 +682,7 @@ function renderHero(){
  <div class="kp"><div><b>${open.length}</b><span>Open</span></div><div><b>${week}</b><span>Next 7 days</span></div><div class="${late?'hot':''}"><b>${late}</b><span>Overdue</span></div></div>
  <div class="nx"><span>Next up</span>${nx?`<button data-id="${esc(nx.id)}">${esc(nx.title)} · ${fmt(nx.date)}</button>`:'<button data-new="">Nothing scheduled. Add a task</button>'}</div>`;
 }
-function renderKey(){const L=[['ph','PH holidays'],['us','US holidays'],['oc','Occasions'],...(GC?[['gc','Google Calendar']]:[])];for(const el of document.querySelectorAll('.hkey'))el.innerHTML=L.map(([c,l])=>`<button type="button" class="hk ${c}" data-hv="${c}" aria-pressed="${HV[c]}">${FLAG[c]||'<i></i>'}${l}</button>`).join('')}
+function renderKey(){const L=[['ph','PH holidays'],['us','US holidays'],['oc','Occasions'],...(GC?[['gc','Google Calendar']]:[]),['cd','Countdowns']];for(const el of document.querySelectorAll('.hkey'))el.innerHTML=L.map(([c,l])=>`<button type="button" class="hk ${c}" data-hv="${c}" aria-pressed="${HV[c]}">${FLAG[c]||'<i></i>'}${l}</button>`).join('')+`<span class="seg" role="group" aria-label="Show">${[['a','All'],['w','Work'],['p','Personal']].map(([v,l])=>`<button type="button" data-pf="${v}" aria-pressed="${(S.pf||'a')===v}">${l}</button>`).join('')}</span>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hv]');if(!b)return;HV[b.dataset.hv]=!HV[b.dataset.hv];try{localStorage.setItem('planner2027-hv',JSON.stringify(HV))}catch{}render()});
 function render(){renderKey();if(typeof SKP!=='undefined')applySkin();renderHero();
  for(const a of $('nav').children)a.toggleAttribute('aria-current',a.hash==='#'+S.view);
@@ -682,30 +693,31 @@ function render(){renderKey();if(typeof SKP!=='undefined')applySkin();renderHero
 function route(){const h=location.hash.slice(1);S.view=['calendar','tasks','jobs','pair','year','habits','clock','toolkit','gcal'].includes(h)?h:'calendar';render()}
 
 // dialog
-function fillCats(){const o=Object.keys(cats()).map(c=>`<option>${esc(c)}</option>`).join('');for(const[id,pre]of[['f-cat',''],['fc','<option value="">All categories</option>'],['ttc','']]){const el=$(id),v=el.value;el.innerHTML=pre+o;if(v)el.value=v}}
+function fillCats(){const o=Object.keys(cats()).map(c=>`<option>${esc(c)}</option>`).join('');for(const[id,pre]of[['f-cat',''],['fc','<option value="">All categories</option><option value="@w">All work and career</option><option value="@p">All personal</option>'],['ttc','']]){const el=$(id),v=el.value;el.innerHTML=pre+o;if(v)el.value=v}}
 fillCats();
 $('fm').innerHTML='<option value="">All months</option>'+MR.map(m=>`<option value="${mkey(m)}">${MN[mo(m)]} ${yr(m)}</option>`).join('');
 function openTask(id,date,tp){
  const t=id?S.tasks[id]:tp||null;S.edit=id||null;fillCats();fillTpl();$('tplw').hidden=!!id;
  $('dtitle').textContent=id?'Edit task':'New task';
  $('f-title').value=t?.title||'';$('f-date').value=t?.date||date||S.sel||(inRange(TODAY)?TODAY:ds(S.m,1));
- $('f-time').value=t?.time||'';$('f-end').value=t?.end||'';$('f-link').value=t?.link||'';$('f-cat').value=t?.cat||'General VA';$('f-pri').value=t?.pri||'Medium';$('f-st').value=t?.status||'To do';$('f-notes').value=t?.notes||'';$('f-rep').value='';ivSet(t?.iv||{});ivToggle();
+ $('f-time').value=t?.time||'';$('f-end').value=t?.end||'';$('f-link').value=t?.link||'';$('f-rem').value=t?.rem||'';$('f-cat').value=t?.cat||'General VA';$('f-pri').value=t?.pri||'Medium';$('f-st').value=t?.status||'To do';$('f-notes').value=t?.notes||'';$('f-rep').value='';ivSet(t?.iv||{});ivToggle();
  $('repw').hidden=!!id;$('fdel').hidden=!id;$('fdup').hidden=!id;$('fws').hidden=true;$('f-tpl').value='';$('dlg').showModal();$('f-title').focus();
 }
 $('tf').addEventListener('submit',e=>{
  e.preventDefault();const co=$('iv-co').value.trim(),title=$('f-title').value.trim()||($('f-cat').value==='Interview'&&co?'Interview · '+co:''),date=$('f-date').value;if(!title){toast('Add a task name first');$('f-title').focus();return}if(!date)return;
  const tm=$('f-time').value,en=$('f-end').value;if(tm&&en&&en<=tm){toast('End time must be after the start time');$('f-end').focus();return}
- const base={title,date,time:tm,end:tm?en:'',link:$('f-link').value.trim(),cat:$('f-cat').value,pri:$('f-pri').value,status:$('f-st').value,notes:$('f-notes').value.trim()};if(base.cat==='Interview')base.iv=ivGet();
+ const base={title,date,time:tm,end:tm?en:'',link:$('f-link').value.trim(),rem:$('f-rem').value,cat:$('f-cat').value,pri:$('f-pri').value,status:$('f-st').value,notes:$('f-notes').value.trim()};if(base.cat==='Interview')base.iv=ivGet();
  if(S.edit)put('tasks',S.edit,{...S.tasks[S.edit],...base});
  else{const rep=$('f-rep').value,dates=[date];
   if(rep){const[,mm,dd]=date.split('-').map(Number);
    if(rep==='w'){const d=new Date(+date.slice(0,4),mm-1,dd);for(;;){d.setDate(d.getDate()+7);if(d.getFullYear()>Y)break;dates.push(`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`)}}
+   else if(rep==='y'){if(date.startsWith(String(Y-1)))dates.push(Y+date.slice(4))}
    else for(let m=date.startsWith(String(Y-1))?mm-12:mm;m<12;m++)if(dd<=dim(m))dates.push(ds(m,dd))}
   for(const d of dates)put('tasks',uid(),{...base,date:d,made:Date.now()});
   if(dates.length>1)toast(`Added ${dates.length} tasks`)}
  S.sel=date;S.m=+date.slice(5,7)-1;$('dlg').close();
 });
-function allTpl(){return [...TPL.map(([g,c,it])=>[g,it.map(([title,pri,notes])=>({title,cat:c,pri,notes}))]),['My templates',Object.entries(S.tpl).sort((a,b)=>(a[1].made||0)-(b[1].made||0)).map(([id,x])=>({...x,id}))]]}
+function allTpl(){return [...TPL.map(([g,c,it])=>[g,it.map(([title,pri,notes,cc])=>({title,cat:cc||c,pri,notes}))]),['My templates',Object.entries(S.tpl).sort((a,b)=>(a[1].made||0)-(b[1].made||0)).map(([id,x])=>({...x,id}))]]}
 function fillTpl(){$('f-tpl').innerHTML='<option value="">None</option>'+allTpl().filter(g=>g[1].length).map(([g,it],gi)=>`<optgroup label="${esc(g)}">${it.map((x,i)=>`<option value="${gi}:${i}">${esc(x.title)}</option>`).join('')}</optgroup>`).join('')}
 const getTpl=v=>{const[g,i]=v.split(':').map(Number);return allTpl()[g]?.[1][i]};
 $('f-tpl').addEventListener('change',e=>{const x=getTpl(e.target.value);if(!x)return;$('f-title').value=x.title;$('f-cat').value=x.cat;$('f-pri').value=x.pri||'Medium';$('f-notes').value=x.notes||'';ivToggle()});
@@ -783,7 +795,7 @@ const prog=()=>Object.entries(S.prog).map(([id,a])=>({...a,id})).sort((a,b)=>(a.
 const WDN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const pses=p=>{if(!p.start||!p.due||p.due<p.start)return[];const out=[],d=dOf(p.start),w=p.days||[];for(let i=0;i<400;i++){const k=kOf(d);if(k>p.due)break;if(!w.length||w.includes(d.getDay()))out.push(k);d.setDate(d.getDate()+1)}return out};
 const pdays=p=>pses(p).length;
-const trnOf=k=>prog().filter(p=>p.start&&p.due&&k>=p.start&&k<=p.due&&(!(p.days||[]).length||p.days.includes(dOf(k).getDay())));
+const trnOf=k=>S.pf==='p'?[]:prog().filter(p=>p.start&&p.due&&k>=p.start&&k<=p.due&&(!(p.days||[]).length||p.days.includes(dOf(k).getDay())));
 const trnChip=p=>`<a class="chip trn" style="--c:${PTC[p.type]||'#4f7bab'}" href="#jobs" title="${esc(p.name)}${+p.hrs?' · '+p.hrs+' hrs':''}">${esc(p.name)}</a>`;
 const wdb=(sel,attr)=>WDN.map((n,i)=>`<button type="button" ${attr}="${i}" aria-pressed="${sel.includes(i)}" aria-label="${n}">${n.slice(0,2)}</button>`).join('');
 let PWD=[];$('pwd').innerHTML=wdb(PWD,'data-pwd');
@@ -837,8 +849,10 @@ let RM=false;try{RM=localStorage.getItem(LS+'-rm')==='1'}catch{}
 const fired=new Set();
 function rmBtn(){$('rmd').setAttribute('aria-pressed',RM);$('rmd').textContent=RM?'Reminders on':'Reminders off'}
 $('rmd').onclick=async()=>{RM=!RM;if(RM&&'Notification'in window&&Notification.permission==='default'){try{await Notification.requestPermission()}catch{}}try{localStorage.setItem(LS+'-rm',RM?'1':'0')}catch{}rmBtn();toast(RM?'Reminders on: 10 minutes before timed tasks, while this page is open':'Reminders off')};
-function rmTick(){if(!RM)return;const n=new Date(),k=kOf(n),mins=n.getHours()*60+n.getMinutes();
- for(const t of tasks()){if(t.date!==k||!t.time||closed(t))continue;const[h,mi]=t.time.split(':').map(Number),d=h*60+mi-mins,key=t.id+t.date+t.time;if(d<0||d>10||fired.has(key))continue;fired.add(key);const msg=`${t.title} at ${fmtTime(t.time)}`;toast('Reminder: '+msg);try{if('Notification'in window&&Notification.permission==='granted')new Notification('2027 planner',{body:msg})}catch{}}}
+function rmTick(){const n=Date.now();
+ for(const t of tasks()){if(closed(t)||t.rem==='off'||(!RM&&!t.rem)||(!t.time&&!t.rem))continue;
+  const at=dOf(t.date),[h,mi]=(t.time||'09:00').split(':').map(Number);at.setHours(h,mi,0,0);const due=at.getTime()-(t.rem?+t.rem:10)*6e4,key=t.id+t.date+(t.time||'')+(t.rem||'');
+  if(n<due||n-due>30*6e4||fired.has(key))continue;fired.add(key);const msg=`${t.title} · ${fmt(t.date)}${t.time?' at '+fmtTime(t.time):''}`;toast('Reminder: '+msg);try{if('Notification'in window&&Notification.permission==='granted')new Notification('2027 planner',{body:msg})}catch{}}}
 rmBtn();setInterval(rmTick,30000);setTimeout(rmTick,2000);
 
 // client pairing and onboarding
@@ -849,7 +863,7 @@ const pcol=st=>PSC[PSTG.indexOf(st)]||({'Not Selected':'#c94545','On Hold':'#b89
 const QF=['co','ind','role','stage','resp','skills','sched','tz','comp','endorsed','ivd','ivt','adl','fu','start','link','notes'];
 const pairs=()=>Object.entries(S.pairs).map(([id,p])=>({...p,id})).sort((a,b)=>(a.made||0)-(b.made||0));
 const pairEv=p=>p.stage==='Not Selected'||p.stage==='Withdrawn'?[]:[[p.ivd,'Interview',p.ivt],[p.adl,'Assessment due'],[p.fu,'Follow up'],[p.start,'Start date']].filter(e=>e[0]).map(([k,l,t])=>({k,l,t,p}));
-const pairOf=k=>pairs().flatMap(pairEv).filter(e=>e.k===k);
+const pairOf=k=>S.pf==='p'?[]:pairs().flatMap(pairEv).filter(e=>e.k===k);
 const pairChip=e=>`<button class="chip pr" style="--c:${CATS['Client Pairing']}" data-pair="${esc(e.p.id)}" title="${esc(e.l+' · '+e.p.co)}${e.t?' · '+fmtTime(e.t):''}">${esc(e.l)} · ${esc(e.p.co)}${S.cv==='week'&&e.t?`<small>${fmtTime(e.t)}</small>`:''}</button>`;
 const pnext=p=>pairEv(p).filter(e=>e.k>=TODAY).sort((a,b)=>(a.k+(a.t||'')).localeCompare(b.k+(b.t||'')))[0];
 $('q-stage').innerHTML=`<optgroup label="Pipeline">${PSTG.map(x=>`<option>${x}</option>`).join('')}</optgroup><optgroup label="Closed">${PXS.map(x=>`<option>${x}</option>`).join('')}</optgroup>`;
@@ -876,6 +890,16 @@ const pfired=new Set();
 function pmTick(){if(!RM)return;const n=new Date(),k=kOf(n),mins=n.getHours()*60+n.getMinutes();
  for(const p of pairs()){if(p.ivd!==k||!p.ivt||PXS.includes(p.stage))continue;const[h,mi]=p.ivt.split(':').map(Number),d=h*60+mi-mins,key=p.id+k+p.ivt;if(d<0||d>10||pfired.has(key))continue;pfired.add(key);const msg=`Client interview with ${p.co} at ${fmtTime(p.ivt)}`;toast('Reminder: '+msg);try{if('Notification'in window&&Notification.permission==='granted')new Notification('2027 planner',{body:msg})}catch{}}}
 setInterval(pmTick,30000);setTimeout(pmTick,2500);
+
+// countdowns: next meetup, anniversary, birthdays (in Up next)
+function upCd(){if(HV.cd===false||S.pf==='w')return;const fut=tasks().filter(t=>t.date>=TODAY&&!closed(t)),items=[];
+ const mt=fut.find(t=>t.cat==='LDR Meetup'&&!/depart/i.test(t.title));if(mt)items.push(['Next meetup',mt]);
+ const an=fut.find(t=>/anniversary/i.test(t.title));if(an)items.push(['Anniversary',an]);
+ const seen=new Set();for(const t of fut)if(/birthday/i.test(t.title)&&!seen.has(t.title.toLowerCase())){seen.add(t.title.toLowerCase());items.push([t.title,t])}
+ if(!items.length)return;const dd=k=>Math.round((dOf(k)-dOf(TODAY))/864e5);
+ $('upn').insertAdjacentHTML('beforeend',`<p class="lbl">Countdowns</p><ul class="tl">${items.map(([l,t])=>{const d=dd(t.date);return `<li class="soft" style="--c:${col(t)}"><button class="tt" data-id="${esc(t.id)}">${esc(l)}<small>${d===0?'Today':d===1?'Tomorrow':d+' days to go'} · ${fmt(t.date)}</small></button></li>`}).join('')}</ul>`)}
+try{S.pf=localStorage.getItem(LS+'-pf')||'a'}catch{S.pf='a'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pf]');if(!b)return;S.pf=b.dataset.pf;try{localStorage.setItem(LS+'-pf',S.pf)}catch{}render()});
 
 // world clock
 const TZS=Intl.supportedValuesOf?Intl.supportedValuesOf('timeZone'):['Asia/Manila','America/New_York','America/Chicago','America/Denver','America/Los_Angeles','Europe/London','Europe/Zurich','Europe/Paris','Asia/Tokyo','Asia/Singapore','Asia/Dubai','Australia/Sydney'];
