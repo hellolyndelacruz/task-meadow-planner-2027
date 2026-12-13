@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2027 Planner</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='4' y='8' width='56' height='52' rx='10' fill='%23fcf3e3' stroke='%234e6a36' stroke-width='4'/><path d='M4 18a10 10 0 0 1 10-10h36a10 10 0 0 1 10 10v6H4z' fill='%234e6a36'/><rect x='16' y='2' width='7' height='14' rx='3.5' fill='%232c3323'/><rect x='41' y='2' width='7' height='14' rx='3.5' fill='%232c3323'/><circle cx='45' cy='35' r='6' fill='%23e3a94f'/><path d='M9 56l15-20 8 10 7-7 16 17z' fill='%234e6a36'/></svg>">
-<meta name="claude:search" content="An editable 2027 year planner website with five switchable pastel Swiss alpine themes (sage meadow, baby-blue lake, pink Swiss blossom, peach alpenglow, lavender edelweiss) and a dashboard header over a mountain silhouette showing yearly progress, open and overdue tasks and what is next. Add tasks in a task list and they appear on a monthly calendar automatically; plan monthly focus, goals and notes, track habits by day, and see the whole year at a glance with holidays and progress. Philippine and US holidays are marked with small PH and US flags in different colours and can be toggled. On the claude.ai version, Google Calendar events show on the calendar and a button syncs the month's tasks into Google Calendar. A Google Calendar button opens the calendar, and each task has an Add to Google Calendar link. Interview tasks keep the company, position, stage, meeting link, interviewer, rate, source and their time zone, with the time converted. Each task can open a workspace: a built-in sheet (lead list, content calendar, checklist) with paste from Google Sheets, copy back out, a linked Google Sheet, and an Open Buffer button on social media sheets. A VA toolkit offers ready-made tasks for lead generation, social media, admin and support work, weekly routines, and custom templates and categories. It covers December 2026 to December 2027, and each month shows a real Swiss landscape photo with seasonal themes and falling petals, leaves, snow or fireflies. It also has an editable world clock with time zone codes such as EST and PST, quick-add presets, a time zone converter slider and work-hour strips, and a focus timer. Similar to a digital planner, bullet journal or agenda.">
+<meta name="claude:search" content="An editable 2027 year planner website with five switchable pastel Swiss alpine themes (sage meadow, baby-blue lake, pink Swiss blossom, peach alpenglow, lavender edelweiss) and a dashboard header over a mountain silhouette showing yearly progress, open and overdue tasks and what is next. Add tasks in a task list and they appear on a monthly calendar automatically; plan monthly focus, goals and notes, track habits by day, and see the whole year at a glance with holidays and progress. Philippine and US holidays are marked with small PH and US flags in different colours and can be toggled. On the claude.ai version, Google Calendar events show on the calendar and a button syncs the month's tasks into Google Calendar. A Google Calendar tab embeds the full calendar on the website version. A Google Calendar button opens the calendar, and each task has an Add to Google Calendar link. Interview tasks keep the company, position, stage, meeting link, interviewer, rate, source and their time zone, with the time converted. Each task can open a workspace: a built-in sheet (lead list, content calendar, checklist) with paste from Google Sheets, copy back out, a linked Google Sheet, and an Open Buffer button on social media sheets. A VA toolkit offers ready-made tasks for lead generation, social media, admin and support work, weekly routines, and custom templates and categories. It covers December 2026 to December 2027, and each month shows a real Swiss landscape photo with seasonal themes and falling petals, leaves, snow or fireflies. It also has an editable world clock with time zone codes such as EST and PST, quick-add presets, a time zone converter slider and work-hour strips, and a focus timer. Similar to a digital planner, bullet journal or agenda.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat&family=Inter+Tight:wght@300;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -49,6 +49,9 @@
 .gcbar[hidden]{display:none}.gcdot{width:10px;height:10px;border-radius:50%;background:#4285f4;flex:none}
 .gcbar .ghost{min-height:40px}.gcbar .ghost:disabled{opacity:.5;cursor:default}
 a.chip{text-decoration:none;color:inherit}.hk.gc i{background:#4285f4}
+.gemb-set{display:flex;flex-wrap:wrap;gap:16px;align-items:end;margin-bottom:14px}.gemb-set>.grow{flex:1 1 320px}
+.gmode{display:flex;gap:6px}
+.gframe{padding:0;overflow:hidden}.gframe iframe{display:block;width:100%;height:min(78vh,760px);border:0;background:#fff}
 #seasonFx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}
 .alps{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(90px,14vw,170px);z-index:-1;pointer-events:none}
 .alps .a1{fill:color-mix(in srgb,var(--cream) 5%,transparent)}.alps .a2{fill:color-mix(in srgb,var(--cream) 9%,transparent)}.alps .sn{fill:rgb(255 255 255/.85)}
@@ -306,7 +309,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
    </div>
    <div class="hud" id="hud"></div>
   </div>
-  <nav class="scroll" id="nav"><a href="#calendar">Calendar</a><a href="#tasks">Task list</a><a href="#year">Year at a glance</a><a href="#habits">Habits</a><a href="#clock">World clock</a><a href="#work">Workspace</a><a href="#toolkit">VA toolkit</a></nav>
+  <nav class="scroll" id="nav"><a href="#calendar">Calendar</a><a href="#tasks">Task list</a><a href="#year">Year at a glance</a><a href="#habits">Habits</a><a href="#clock">World clock</a><a href="#gcal">Google Calendar</a><a href="#work">Workspace</a><a href="#toolkit">VA toolkit</a></nav>
  </div>
 </header>
 <main class="band"><div class="in">
@@ -339,6 +342,14 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   </div>
   <div class="hkey" role="group" aria-label="Show holidays"></div>
   <div class="yg" id="ygrid"></div>
+ </section>
+ <section class="view" id="v-gcal" hidden>
+  <div class="card gemb-set">
+   <div class="grow"><label for="gid">Your Google Calendar ID or embed link</label><div class="add" style="margin:0;max-width:none"><input id="gid" placeholder="e.g. yourname@gmail.com" autocomplete="off"><button class="pri" type="button" id="gsave">Show</button></div>
+   <p class="empty" style="margin-top:8px">Find it in Google Calendar: Settings, click your calendar on the left, then "Integrate calendar". Copy the Calendar ID. It is saved only in this browser.</p></div>
+   <div class="gmode" role="group" aria-label="View"><button class="ghost" type="button" data-gm="MONTH">Month</button><button class="ghost" type="button" data-gm="WEEK">Week</button><button class="ghost" type="button" data-gm="AGENDA">Agenda</button></div>
+  </div>
+  <div id="gbody"></div>
  </section>
  <section class="view" id="v-work" hidden>
   <div class="card wbar">
@@ -556,11 +567,11 @@ function renderKey(){const L=[['ph','PH holidays'],['us','US holidays'],['oc','O
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hv]');if(!b)return;HV[b.dataset.hv]=!HV[b.dataset.hv];try{localStorage.setItem('planner2027-hv',JSON.stringify(HV))}catch{}render()});
 function render(){renderKey();if(typeof SKP!=='undefined')applySkin();renderHero();
  for(const a of $('nav').children)a.toggleAttribute('aria-current',a.hash==='#'+S.view);
- for(const v of ['calendar','tasks','year','habits','clock','toolkit','work'])$('v-'+v).hidden=v!==S.view;
- if(S.view==='calendar')renderCal();else if(S.view==='tasks')renderTasks();else if(S.view==='year')renderYear();else if(S.view==='clock')renderClock();else if(S.view==='toolkit')renderToolkit();else if(S.view==='work')renderWork();else renderHabits();
+ for(const v of ['calendar','tasks','year','habits','clock','toolkit','work','gcal'])$('v-'+v).hidden=v!==S.view;
+ if(S.view==='calendar')renderCal();else if(S.view==='tasks')renderTasks();else if(S.view==='year')renderYear();else if(S.view==='clock')renderClock();else if(S.view==='toolkit')renderToolkit();else if(S.view==='work')renderWork();else if(S.view==='gcal')renderGcal();else renderHabits();
 }
 
-function route(){const h=location.hash.slice(1);S.view=['calendar','tasks','year','habits','clock','toolkit','work'].includes(h)?h:'calendar';render()}
+function route(){const h=location.hash.slice(1);S.view=['calendar','tasks','year','habits','clock','toolkit','work','gcal'].includes(h)?h:'calendar';render()}
 
 // dialog
 function fillCats(){const o=Object.keys(cats()).map(c=>`<option>${esc(c)}</option>`).join('');for(const[id,pre]of[['f-cat',''],['fc','<option value="">All categories</option>'],['ttc','']]){const el=$(id),v=el.value;el.innerHTML=pre+o;if(v)el.value=v}}
@@ -785,6 +796,19 @@ document.addEventListener('paste',e=>{const t=e.target;if(t.dataset?.r===undefin
  lines.forEach((ln,i)=>{const r=r0+i;while(d.rows.length<=r)d.rows.push(d.cols.map(()=>''));ln.split('\t').forEach((v,j)=>{const c=c0+j;if(c>=d.cols.length){d.cols.push(['Column '+(d.cols.length+1)]);d.rows.forEach(x=>x.push(''))}d.rows[r][c]=d.cols[c][1]==='check'?/^(true|x|yes|1)$/i.test(v.trim()):v})});
  wsSave(S.work,d,1);$('wbody').dataset.wid='';t.blur();render();toast(`Pasted ${lines.length} rows`)});
 document.addEventListener('keydown',e=>{const t=e.target;if(e.key!=='Enter'||t.dataset?.r===undefined||!t.closest('#wbody'))return;e.preventDefault();const n=document.querySelector(`#wbody [data-r="${+t.dataset.r+1}"][data-c="${t.dataset.c}"]`);n?n.focus():$('wrow').click()});
+// Google Calendar embed (works on the website; claude.ai blocks embedded sites)
+const GK=LS+'-gcal';let GEMB={id:'',mode:'MONTH'};try{Object.assign(GEMB,JSON.parse(localStorage.getItem(GK)||'{}'))}catch{}
+function gembUrl(){const v=GEMB.id.trim();if(!v)return'';if(/^https:\/\/calendar\.google\.com\/calendar\/(u\/\d+\/)?embed\?/.test(v)){const u=new URL(v);u.searchParams.set('mode',GEMB.mode);return u.href}
+ const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Manila';return 'https://calendar.google.com/calendar/embed?'+new URLSearchParams({src:v,ctz:tz,mode:GEMB.mode,showPrint:'0',showTitle:'0'})}
+function renderGcal(){const inp=$('gid');if(document.activeElement!==inp)inp.value=GEMB.id;for(const b of document.querySelectorAll('[data-gm]'))b.setAttribute('aria-pressed',b.dataset.gm===GEMB.mode);
+ const gb=$('gbody'),u=gembUrl();
+ if(IN_CLAUDE){gb.innerHTML=`<div class="card"><h2>Open this on your website</h2><p class="empty" style="margin:8px 0 16px">claude.ai does not allow other sites inside a page, so your Google Calendar can't be shown here. Your events already appear on the Calendar tab of this version. To see the full Google Calendar inside the planner, use the website version.</p><div class="acts"><a class="pri lnk" style="color:var(--on)" href="https://hellolyndelacruz.github.io/task-meadow-planner-2027/#gcal" target="_blank" rel="noopener">Open website version</a><a class="ghost lnk" href="https://calendar.google.com/calendar/u/0/r" target="_blank" rel="noopener">Open Google Calendar</a></div></div>`;return}
+ if(!u){gb.innerHTML='<div class="card"><h2>Connect your Google Calendar</h2><p class="empty" style="margin-top:8px">Paste your Calendar ID above, usually your Gmail address, then click Show.</p></div>';return}
+ if(gb.dataset.u===u)return;gb.dataset.u=u;
+ gb.innerHTML=`<div class="card gframe"><iframe src="${esc(u)}" title="Google Calendar" loading="lazy"></iframe></div><p class="empty" style="margin-top:10px">Shows events while you are signed in to Google in this browser. If it says events are not visible, sign in to Google first, or allow third-party cookies for calendar.google.com. <a href="https://calendar.google.com/calendar/u/0/r" target="_blank" rel="noopener">Open Google Calendar</a></p>`}
+function gembSave(){GEMB.id=$('gid').value.trim();try{localStorage.setItem(GK,JSON.stringify(GEMB))}catch{}$('gbody').dataset.u='';renderGcal()}
+$('gsave').onclick=gembSave;$('gid').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();gembSave()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gm]');if(!b)return;GEMB.mode=b.dataset.gm;try{localStorage.setItem(GK,JSON.stringify(GEMB))}catch{}$('gbody').dataset.u='';renderGcal()});
 // themes
 const SK={auto:'Auto',spring:'Spring',summer:'Summer',autumn:'Autumn',winter:'Winter',dark:'Night'};
 const PH={'-1':'season-winter',0:'matterhorn',1:'season-night',2:'lauter',3:'season-spring',4:'bachalp',5:'oeschinen',6:'iseltwald',7:'season-summer',8:'lucerne',9:'season-autumn',10:'contact-brienz',11:'season-winter'};
