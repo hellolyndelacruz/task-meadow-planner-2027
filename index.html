@@ -655,8 +655,8 @@ function renderWork(){
  const t=S.tasks[id],d=wsDoc(id);
  if(!d){const sug=t.cat==='Lead Gen'?'lead':t.cat==='SMM'?'content':'check';
   wb.innerHTML=`<div class="card"><h2>${esc(t.title)}</h2><p class="empty" style="margin:8px 0 16px">Pick a sheet to work in for this task. Everything you type is saved with the task.</p><div class="wtp">${Object.entries(WT).map(([k,[n,c]])=>`<button class="tp${k===sug?' sug':''}" type="button" data-wnew="${k}" style="--c:${col(t)}">${n}${k===sug?' · suggested':''}<small>${c.map(x=>x[0]).slice(0,5).join(', ')}${c.length>5?'…':''}</small></button>`).join('')}</div></div>`;return}
- if(wb.dataset.id===id&&wb.contains(document.activeElement)&&document.activeElement.closest('.grid'))return wsStats();
- wb.dataset.id=id;
+ if(wb.dataset.wid===id&&wb.contains(document.activeElement)&&document.activeElement.closest('.grid'))return wsStats();
+ wb.dataset.wid=id;
  const emb=!IN_CLAUDE&&d.embed&&sheetUrl(d.link);
  wb.innerHTML=`<div class="card wtop">
   <div class="wl"><label for="wlink">Google Sheet link (optional)</label><div class="add" style="margin:0;max-width:none"><input id="wlink" type="url" placeholder="https://docs.google.com/spreadsheets/d/…" value="${esc(d.link||'')}">${/^https:\/\//.test(d.link||'')?`<a class="ghost lnk" href="${esc(d.link)}" target="_blank" rel="noopener">Open</a>`:''}</div>
@@ -682,12 +682,12 @@ $('wedit').onclick=()=>S.work&&openTask(S.work);
 $('fws').onclick=()=>{const id=S.edit;$('dlg').close();if(id)openWork(id)};
 document.addEventListener('click',e=>{let b;const id=S.work;
  if(b=e.target.closest('[data-wnew]')){const[,c,n]=WT[b.dataset.wnew];wsSave(id,{kind:b.dataset.wnew,cols:c.map(x=>[...x]),rows:Array.from({length:n},()=>c.map(()=>'')),link:'',made:Date.now()},1);render()}
- else if(b=e.target.closest('[data-wdel]')){const d=wsCur();d.rows.splice(+b.dataset.wdel,1);wsSave(id,d,1);$('wbody').dataset.id='';render()}
+ else if(b=e.target.closest('[data-wdel]')){const d=wsCur();d.rows.splice(+b.dataset.wdel,1);wsSave(id,d,1);$('wbody').dataset.wid='';render()}
  else if(b=e.target.closest('[data-wcopy]')){const d=wsDoc(id),q=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v},tsv=b.dataset.wcopy==='tsv';const rows=[d.cols.map(c=>c[0]),...d.rows.filter(r=>r.some(Boolean))].map(r=>r.map(v=>v===true?'TRUE':v===false?'':tsv?String(v??'').replace(/[\t\n]/g,' '):q(v)).join(tsv?'\t':','));
   navigator.clipboard.writeText(rows.join('\n')).then(()=>toast(tsv?'Copied. Paste into cell A1 of your Google Sheet.':'CSV copied'),()=>toast('Copy was blocked by the browser'))}
- else if(e.target.id==='wrow'||e.target.id==='wrow10'){const d=wsCur();for(let k=0;k<(e.target.id==='wrow'?1:10);k++)d.rows.push(d.cols.map(()=>''));wsSave(id,d,1);$('wbody').dataset.id='';render()}
- else if(e.target.id==='wcol'){const d=wsCur();d.cols.push(['Column '+(d.cols.length+1)]);d.rows.forEach(r=>r.push(''));wsSave(id,d,1);$('wbody').dataset.id='';render()}
- else if(e.target.id==='wemb'){const d=wsCur();d.embed=!d.embed;wsSave(id,d,1);$('wbody').dataset.id='';render()}
+ else if(e.target.id==='wrow'||e.target.id==='wrow10'){const d=wsCur();for(let k=0;k<(e.target.id==='wrow'?1:10);k++)d.rows.push(d.cols.map(()=>''));wsSave(id,d,1);$('wbody').dataset.wid='';render()}
+ else if(e.target.id==='wcol'){const d=wsCur();d.cols.push(['Column '+(d.cols.length+1)]);d.rows.forEach(r=>r.push(''));wsSave(id,d,1);$('wbody').dataset.wid='';render()}
+ else if(e.target.id==='wemb'){const d=wsCur();d.embed=!d.embed;wsSave(id,d,1);$('wbody').dataset.wid='';render()}
  else if(e.target.id==='wclear'){const d=wsDoc(id);del('sheets',id);toast('Sheet deleted',()=>put('sheets',id,d))}
  else if(b=e.target.closest('[data-ws]')){openWork(b.dataset.ws)}
 });
@@ -695,11 +695,11 @@ document.addEventListener('input',e=>{const t=e.target,id=S.work;if(!t.closest||
  if(t.dataset.hc!==undefined){d.cols[+t.dataset.hc][0]=t.value;wsSave(id,d)}
  else if(t.dataset.r!==undefined){d.rows[+t.dataset.r][+t.dataset.c]=t.type==='checkbox'?t.checked:t.value;wsSave(id,d,t.type==='checkbox');wsStats()}
  else if(t.id==='wlink'){d.link=t.value.trim();wsSave(id,d)}});
-document.addEventListener('change',e=>{if(e.target.id==='wlink'){$('wbody').dataset.id='';render()}});
+document.addEventListener('change',e=>{if(e.target.id==='wlink'){$('wbody').dataset.wid='';render()}});
 document.addEventListener('paste',e=>{const t=e.target;if(t.dataset?.r===undefined||!t.closest('#wbody'))return;const txt=e.clipboardData?.getData('text')||'';if(!/[\t\n]/.test(txt.trim()))return;e.preventDefault();
  const d=wsCur(),r0=+t.dataset.r,c0=+t.dataset.c,lines=txt.replace(/\r/g,'').replace(/\n$/,'').split('\n');
  lines.forEach((ln,i)=>{const r=r0+i;while(d.rows.length<=r)d.rows.push(d.cols.map(()=>''));ln.split('\t').forEach((v,j)=>{const c=c0+j;if(c>=d.cols.length){d.cols.push(['Column '+(d.cols.length+1)]);d.rows.forEach(x=>x.push(''))}d.rows[r][c]=d.cols[c][1]==='check'?/^(true|x|yes|1)$/i.test(v.trim()):v})});
- wsSave(S.work,d,1);$('wbody').dataset.id='';t.blur();render();toast(`Pasted ${lines.length} rows`)});
+ wsSave(S.work,d,1);$('wbody').dataset.wid='';t.blur();render();toast(`Pasted ${lines.length} rows`)});
 document.addEventListener('keydown',e=>{const t=e.target;if(e.key!=='Enter'||t.dataset?.r===undefined||!t.closest('#wbody'))return;e.preventDefault();const n=document.querySelector(`#wbody [data-r="${+t.dataset.r+1}"][data-c="${t.dataset.c}"]`);n?n.focus():$('wrow').click()});
 // themes
 const SK={meadow:'Meadow',lake:'Lake',snow:'Swiss blossom',glow:'Alpenglow',night:'Edelweiss'};
