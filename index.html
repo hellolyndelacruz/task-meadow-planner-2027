@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2027 Planner</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='4' y='8' width='56' height='52' rx='10' fill='%23fcf3e3' stroke='%234e6a36' stroke-width='4'/><path d='M4 18a10 10 0 0 1 10-10h36a10 10 0 0 1 10 10v6H4z' fill='%234e6a36'/><rect x='16' y='2' width='7' height='14' rx='3.5' fill='%232c3323'/><rect x='41' y='2' width='7' height='14' rx='3.5' fill='%232c3323'/><circle cx='45' cy='35' r='6' fill='%23e3a94f'/><path d='M9 56l15-20 8 10 7-7 16 17z' fill='%234e6a36'/></svg>">
-<meta name="claude:search" content="An editable 2027 year planner website with five switchable pastel Swiss alpine themes (sage meadow, baby-blue lake, pink Swiss blossom, peach alpenglow, lavender edelweiss) and a dashboard header over a mountain silhouette showing yearly progress, open and overdue tasks and what is next. Add tasks in a task list and they appear on a monthly calendar automatically; plan monthly focus, goals and notes, track habits by day, and see the whole year at a glance with holidays and progress. Philippine and US holidays are marked with small PH and US flags in different colours and can be toggled. A VA toolkit offers ready-made tasks for lead generation, social media, admin and support work, weekly routines, and custom templates and categories. It also has an editable world clock with time zone codes such as EST and PST, quick-add presets, a time zone converter slider and work-hour strips, and a focus timer. Similar to a digital planner, bullet journal or agenda.">
+<meta name="claude:search" content="An editable 2027 year planner website with five switchable pastel Swiss alpine themes (sage meadow, baby-blue lake, pink Swiss blossom, peach alpenglow, lavender edelweiss) and a dashboard header over a mountain silhouette showing yearly progress, open and overdue tasks and what is next. Add tasks in a task list and they appear on a monthly calendar automatically; plan monthly focus, goals and notes, track habits by day, and see the whole year at a glance with holidays and progress. Philippine and US holidays are marked with small PH and US flags in different colours and can be toggled. Each task can open a workspace: a built-in sheet (lead list, content calendar, checklist) with paste from Google Sheets, copy back out, and a linked Google Sheet. A VA toolkit offers ready-made tasks for lead generation, social media, admin and support work, weekly routines, and custom templates and categories. It also has an editable world clock with time zone codes such as EST and PST, quick-add presets, a time zone converter slider and work-hour strips, and a focus timer. Similar to a digital planner, bullet journal or agenda.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat&family=Inter+Tight:wght@300;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -205,6 +205,25 @@ input[type=range]{accent-color:var(--olive);padding:0;border:0;background:none}
 .key .w{background:color-mix(in srgb,var(--olive2) 60%,var(--card))}.key .n{background:color-mix(in srgb,var(--ink) 72%,var(--card))}
 #fdisp{font:600 64px/1 var(--hf);display:block;margin:6px 0 14px;font-variant-numeric:tabular-nums}
 #fdisp.on{color:var(--acc)}
+.wbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:14px}
+.wtp{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.tp.sug{box-shadow:0 0 0 2px var(--olive2)}
+.wtop{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:center;margin-bottom:14px}
+.lnk{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink);flex:none}
+.wst{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.wst div{background:var(--soft);border-radius:14px;padding:10px 14px}.wst b{display:block;font:600 30px/1.1 var(--hf)}.wst span{font-size:13px;color:var(--mute);font-weight:700}
+.wact{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grid{border-collapse:collapse;border-spacing:0;width:max-content;min-width:100%}
+.grid th,.grid td{border:1px solid var(--line);padding:0;background:var(--card);border-radius:0}
+.grid th{background:var(--soft)}
+.grid input{border:0;border-radius:0;min-height:38px;width:170px;font-size:15px;padding:6px 8px;background:transparent}
+.grid th input{font-weight:800;color:var(--ink)}
+.grid input:focus{outline:2px solid var(--olive);outline-offset:-2px;background:var(--card)}
+.grid .rn{width:40px;text-align:center;color:var(--mute);font-size:13px;font-weight:700;padding:0 6px}
+.grid .ckc{text-align:center;width:60px}.grid .ckc input{width:22px;min-height:22px}
+.grid td:last-child,.grid th:last-child{border:0;background:none}
+.x.ws{font-size:18px}.x.ws.on{color:var(--olive);background:color-mix(in srgb,var(--olive2) 25%,transparent)}
+@media(max-width:900px){.wtop{grid-template-columns:minmax(0,1fr)}}
 .tk{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
 .tkbar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin-bottom:20px}.tkbar>div{flex:0 1 200px}.tkbar p{flex:1 1 240px}
 .tg{margin-bottom:22px}
@@ -249,7 +268,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
    </div>
    <div class="hud" id="hud"></div>
   </div>
-  <nav class="scroll" id="nav"><a href="#calendar">Calendar</a><a href="#tasks">Task list</a><a href="#year">Year at a glance</a><a href="#habits">Habits</a><a href="#clock">World clock</a><a href="#toolkit">VA toolkit</a></nav>
+  <nav class="scroll" id="nav"><a href="#calendar">Calendar</a><a href="#tasks">Task list</a><a href="#year">Year at a glance</a><a href="#habits">Habits</a><a href="#clock">World clock</a><a href="#work">Workspace</a><a href="#toolkit">VA toolkit</a></nav>
  </div>
 </header>
 <main class="band"><div class="in">
@@ -281,6 +300,13 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   </div>
   <div class="hkey" role="group" aria-label="Show holidays"></div>
   <div class="yg" id="ygrid"></div>
+ </section>
+ <section class="view" id="v-work" hidden>
+  <div class="card wbar">
+   <div class="grow"><label for="wtask">Task</label><select id="wtask"></select></div>
+   <button class="ghost" type="button" id="wedit">Edit task</button>
+  </div>
+  <div id="wbody"></div>
  </section>
  <section class="view" id="v-toolkit" hidden>
   <div class="tk">
@@ -342,7 +368,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <div class="r2"><div><label for="f-cat">Category</label><select id="f-cat"></select></div><div><label for="f-pri">Priority</label><select id="f-pri"><option>High</option><option selected>Medium</option><option>Low</option></select></div></div>
   <div class="r2"><div><label for="f-st">Status</label><select id="f-st"><option>To do</option><option>In progress</option><option>Done</option></select></div><div id="repw"><label for="f-rep">Repeat</label><select id="f-rep"><option value="">Does not repeat</option><option value="w">Weekly until Dec 31</option><option value="m">Monthly until Dec</option></select></div></div>
   <div><label for="f-notes">Notes</label><textarea id="f-notes" rows="2"></textarea></div>
-  <div class="acts"><button class="pri" value="save" id="fsave">Save task</button><button class="ghost" type="button" id="fcancel">Cancel</button><span class="grow"></span><button class="ghost" type="button" id="fdel">Delete</button></div>
+  <div class="acts"><button class="pri" value="save" id="fsave">Save task</button><button class="ghost" type="button" id="fws">Open workspace</button><button class="ghost" type="button" id="fcancel">Cancel</button><span class="grow"></span><button class="ghost" type="button" id="fdel">Delete</button></div>
  </form>
 </dialog>
 <div id="toast" role="status" hidden><span id="tmsg"></span><button id="tundo" type="button">Undo</button></div>
@@ -379,9 +405,9 @@ const nd=new Date(),TODAY=`${nd.getFullYear()}-${pad(nd.getMonth()+1)}-${pad(nd.
 const dim=m=>new Date(Y,m+1,0).getDate(),first=m=>new Date(Y,m,1).getDay();
 const fmt=s=>{const[,m,d]=s.split('-').map(Number);return `${MN[m-1].slice(0,3)} ${d}`};
 const fmtTime=t=>{if(!t)return'';let[h,mi]=t.split(':').map(Number);const ap=h<12?'AM':'PM';h=h%12||12;return `${h}:${pad(mi)} ${ap}`};
-const S={tasks:{},months:{},habits:{},meta:{},tpl:{},view:'calendar',m:nd.getFullYear()===Y?nd.getMonth():0,sel:null,edit:null};
+const S={tasks:{},months:{},habits:{},meta:{},tpl:{},sheets:{},work:null,view:'calendar',m:nd.getFullYear()===Y?nd.getMonth():0,sel:null,edit:null};
 let db=null;const LS='planner2027';
-const COLS=['tasks','months','habits','meta','tpl'];
+const COLS=['tasks','months','habits','meta','tpl','sheets'];
 
 function setStatus(t){$('status').textContent=t}
 function loadLocal(){try{const o=JSON.parse(localStorage.getItem(LS)||'{}');for(const k of COLS)S[k]=o[k]||{}}catch{}}
@@ -418,7 +444,7 @@ function renderCal(){
   <div><label for="m-notes">Notes</label><textarea id="m-notes" data-mf="notes" rows="3">${esc(mo.notes)}</textarea></div>
   <div><label>Holidays and occasions</label>${hl.length?`<ul class="tl">${hl.map(([d,x])=>`<li class="hli ${x.c}"><span class="tt">${FLAG[x.c]}${esc(x.n)}<small>${fmt(Y+'-'+d)}${HT[x.c]?' · '+HT[x.c]+' holiday':' · Occasion'}</small></span></li>`).join('')}</ul>`:'<p class="empty">None this month.</p>'}</div>`}
 }
-const li=t=>`<li class="${t.status==='Done'?'done':''}" style="--c:${col(t)}"><input type="checkbox" class="ck" data-tog="${esc(t.id)}" ${t.status==='Done'?'checked':''} aria-label="Mark done"><button class="tt" data-id="${esc(t.id)}">${esc(t.title)}<small>${[fmtTime(t.time),t.cat,t.pri].filter(Boolean).map(esc).join(' · ')}</small></button></li>`;
+const li=t=>`<li class="${t.status==='Done'?'done':''}" style="--c:${col(t)}"><input type="checkbox" class="ck" data-tog="${esc(t.id)}" ${t.status==='Done'?'checked':''} aria-label="Mark done"><button class="tt" data-id="${esc(t.id)}">${esc(t.title)}<small>${[fmtTime(t.time),t.cat,t.pri].filter(Boolean).map(esc).join(' · ')}</small></button><button class="x ws${S.sheets[t.id]?' on':''}" type="button" data-ws="${esc(t.id)}" aria-label="Open workspace" title="Workspace">▦</button></li>`;
 
 function renderTasks(){
  const all=tasks(),q=$('q').value.trim().toLowerCase(),fm=$('fm').value,fc=$('fc').value,fs=$('fs').value;
@@ -426,7 +452,7 @@ function renderTasks(){
  const st=[['Total tasks',all.length],['Done',all.filter(t=>t.status==='Done').length],['In progress',all.filter(t=>t.status==='In progress').length],['Next 7 days',all.filter(t=>t.status!=='Done'&&t.date>=TODAY&&t.date<=wks).length],['Overdue',all.filter(isLate).length,1]];
  $('stats').innerHTML=st.map(([l,n,h])=>`<div class="stat${h&&n?' hot':''}"><b>${n}</b><span>${l}</span></div>`).join('');
  const f=all.filter(t=>(!q||(t.title+' '+(t.notes||'')).toLowerCase().includes(q))&&(!fm||t.date.slice(5,7)===fm)&&(!fc||t.cat===fc)&&(!fs||(fs==='late'?isLate(t):t.status===fs)));
- $('tlist').innerHTML=all.length?(f.length?`<div class="scroll"><table class="stack"><thead><tr><th>Done</th><th>Task</th><th>Date</th><th>Category</th><th>Priority</th><th>Status</th><th></th></tr></thead><tbody>${f.map(t=>`<tr class="${t.status==='Done'?'done':''}"><td><input type="checkbox" class="ck" data-tog="${esc(t.id)}" ${t.status==='Done'?'checked':''} aria-label="Mark done"></td><td><button class="tt" data-id="${esc(t.id)}">${esc(t.title)}${t.notes?`<small>${esc(t.notes)}</small>`:''}</button></td><td class="${isLate(t)?'late':''}">${fmt(t.date)}${t.time?' · '+fmtTime(t.time):''}</td><td><span class="tag" style="--c:${col(t)}">${esc(t.cat)}</span></td><td><span class="tag pr-${esc(t.pri)}">${esc(t.pri)}</span></td><td><select data-st="${esc(t.id)}" aria-label="Status">${['To do','In progress','Done'].map(s=>`<option${s===t.status?' selected':''}>${s}</option>`).join('')}</select></td><td><button class="x" data-del="${esc(t.id)}" aria-label="Delete task">✕</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No tasks match these filters.</p>')
+ $('tlist').innerHTML=all.length?(f.length?`<div class="scroll"><table class="stack"><thead><tr><th>Done</th><th>Task</th><th>Date</th><th>Category</th><th>Priority</th><th>Status</th><th></th></tr></thead><tbody>${f.map(t=>`<tr class="${t.status==='Done'?'done':''}"><td><input type="checkbox" class="ck" data-tog="${esc(t.id)}" ${t.status==='Done'?'checked':''} aria-label="Mark done"></td><td><button class="tt" data-id="${esc(t.id)}">${esc(t.title)}${t.notes?`<small>${esc(t.notes)}</small>`:''}</button></td><td class="${isLate(t)?'late':''}">${fmt(t.date)}${t.time?' · '+fmtTime(t.time):''}</td><td><span class="tag" style="--c:${col(t)}">${esc(t.cat)}</span></td><td><span class="tag pr-${esc(t.pri)}">${esc(t.pri)}</span></td><td><select data-st="${esc(t.id)}" aria-label="Status">${['To do','In progress','Done'].map(s=>`<option${s===t.status?' selected':''}>${s}</option>`).join('')}</select></td><td><button class="x ws${S.sheets[t.id]?' on':''}" type="button" data-ws="${esc(t.id)}" aria-label="Open workspace" title="Workspace">▦</button><button class="x" data-del="${esc(t.id)}" aria-label="Delete task">✕</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No tasks match these filters.</p>')
  :`<div class="card" style="text-align:center;padding:40px 18px"><h2>Your 2027 starts here</h2><p class="empty" style="margin:8px 0 16px">Add your first task. It shows up on the calendar right away.</p><button class="pri" data-new="">+ Add your first task</button></div>`;
 }
 
@@ -460,11 +486,11 @@ function renderKey(){const L=[['ph','PH holidays'],['us','US holidays'],['oc','O
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hv]');if(!b)return;HV[b.dataset.hv]=!HV[b.dataset.hv];try{localStorage.setItem('planner2027-hv',JSON.stringify(HV))}catch{}render()});
 function render(){renderKey();renderHero();
  for(const a of $('nav').children)a.toggleAttribute('aria-current',a.hash==='#'+S.view);
- for(const v of ['calendar','tasks','year','habits','clock','toolkit'])$('v-'+v).hidden=v!==S.view;
- if(S.view==='calendar')renderCal();else if(S.view==='tasks')renderTasks();else if(S.view==='year')renderYear();else if(S.view==='clock')renderClock();else if(S.view==='toolkit')renderToolkit();else renderHabits();
+ for(const v of ['calendar','tasks','year','habits','clock','toolkit','work'])$('v-'+v).hidden=v!==S.view;
+ if(S.view==='calendar')renderCal();else if(S.view==='tasks')renderTasks();else if(S.view==='year')renderYear();else if(S.view==='clock')renderClock();else if(S.view==='toolkit')renderToolkit();else if(S.view==='work')renderWork();else renderHabits();
 }
 
-function route(){const h=location.hash.slice(1);S.view=['calendar','tasks','year','habits','clock','toolkit'].includes(h)?h:'calendar';render()}
+function route(){const h=location.hash.slice(1);S.view=['calendar','tasks','year','habits','clock','toolkit','work'].includes(h)?h:'calendar';render()}
 
 // dialog
 function fillCats(){const o=Object.keys(cats()).map(c=>`<option>${esc(c)}</option>`).join('');for(const[id,pre]of[['f-cat',''],['fc','<option value="">All categories</option>'],['ttc','']]){const el=$(id),v=el.value;el.innerHTML=pre+o;if(v)el.value=v}}
@@ -475,7 +501,7 @@ function openTask(id,date,tp){
  $('dtitle').textContent=id?'Edit task':'New task';
  $('f-title').value=t?.title||'';$('f-date').value=t?.date||date||S.sel||(TODAY.startsWith(String(Y))?TODAY:ds(S.m,1));
  $('f-time').value=t?.time||'';$('f-cat').value=t?.cat||'Work';$('f-pri').value=t?.pri||'Medium';$('f-st').value=t?.status||'To do';$('f-notes').value=t?.notes||'';$('f-rep').value='';
- $('repw').hidden=!!id;$('fdel').hidden=!id;$('f-tpl').value='';$('dlg').showModal();$('f-title').focus();
+ $('repw').hidden=!!id;$('fdel').hidden=!id;$('fws').hidden=!id;$('f-tpl').value='';$('dlg').showModal();$('f-title').focus();
 }
 $('tf').addEventListener('submit',e=>{
  e.preventDefault();const title=$('f-title').value.trim(),date=$('f-date').value;if(!title||!date)return;
@@ -608,6 +634,73 @@ $('fgo').onclick=()=>{if(F.run){F.run=false}else{if(!F.left)F.left=F.len;F.run=t
 $('frs').onclick=()=>{F.run=false;F.left=F.len;tickFocus()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fp]');if(b){F.len=F.left=+b.dataset.fp*60;F.run=false;tickFocus()}});
 setInterval(()=>tick(),1000);
+// workspace
+const WT={lead:['Lead list',[['Full Name'],['Job Title'],['Company'],['Industry'],['Website'],['City'],['State'],['LinkedIn URL'],['Email'],['Email Status'],['Phone'],['Boolean String Used'],['Source'],['Notes']],10],
+ content:['Content calendar',[['Date'],['Platform'],['Pillar'],['Format'],['Caption'],['Hashtags'],['Visual link'],['Status']],8],
+ check:['Checklist',[['Done','check'],['Item'],['Notes']],8],
+ blank:['Blank sheet',[['Column A'],['Column B'],['Column C'],['Column D']],10]};
+const IN_CLAUDE=!!window.claude?.use;
+const wsDoc=id=>S.sheets[id];
+let wsT={};
+function wsSave(id,doc,now){S.sheets={...S.sheets,[id]:doc};clearTimeout(wsT[id]);const go=()=>{if(db)db.doc('sheets/'+id).set(doc).catch(e=>setStatus('Could not save: '+(e.message||e)));else saveLocal()};now?go():wsT[id]=setTimeout(go,700)}
+function sheetUrl(u){const m=/docs\.google\.com\/spreadsheets\/d\/([\w-]+)/.exec(u||'');return m?`https://docs.google.com/spreadsheets/d/${m[1]}/edit?rm=minimal`:null}
+function openWork(id){S.work=id;if(location.hash==='#work')render();else location.hash='work'}
+function renderWork(){
+ const all=tasks(),sel=$('wtask');
+ if(!S.work||!S.tasks[S.work])S.work=(all.find(t=>wsDoc(t.id))||all.find(t=>t.status!=='Done'&&t.date>=TODAY)||all[0])?.id||null;
+ if(document.activeElement!==sel)sel.innerHTML=all.length?all.map(t=>`<option value="${esc(t.id)}"${t.id===S.work?' selected':''}>${wsDoc(t.id)?'▦ ':''}${esc(fmt(t.date))} · ${esc(t.title)}</option>`).join(''):'<option value="">No tasks yet</option>';
+ $('wedit').hidden=!S.work;
+ const wb=$('wbody'),id=S.work;
+ if(!id){wb.innerHTML='<div class="card"><h2>No tasks yet</h2><p class="empty" style="margin:8px 0 16px">Add a task first, then open its workspace here.</p><button class="pri" data-new="">+ Add a task</button></div>';return}
+ const t=S.tasks[id],d=wsDoc(id);
+ if(!d){const sug=t.cat==='Lead Gen'?'lead':t.cat==='SMM'?'content':'check';
+  wb.innerHTML=`<div class="card"><h2>${esc(t.title)}</h2><p class="empty" style="margin:8px 0 16px">Pick a sheet to work in for this task. Everything you type is saved with the task.</p><div class="wtp">${Object.entries(WT).map(([k,[n,c]])=>`<button class="tp${k===sug?' sug':''}" type="button" data-wnew="${k}" style="--c:${col(t)}">${n}${k===sug?' · suggested':''}<small>${c.map(x=>x[0]).slice(0,5).join(', ')}${c.length>5?'…':''}</small></button>`).join('')}</div></div>`;return}
+ if(wb.dataset.id===id&&wb.contains(document.activeElement)&&document.activeElement.closest('.grid'))return wsStats();
+ wb.dataset.id=id;
+ const emb=!IN_CLAUDE&&d.embed&&sheetUrl(d.link);
+ wb.innerHTML=`<div class="card wtop">
+  <div class="wl"><label for="wlink">Google Sheet link (optional)</label><div class="add" style="margin:0;max-width:none"><input id="wlink" type="url" placeholder="https://docs.google.com/spreadsheets/d/…" value="${esc(d.link||'')}">${/^https:\/\//.test(d.link||'')?`<a class="ghost lnk" href="${esc(d.link)}" target="_blank" rel="noopener">Open</a>`:''}</div>
+  ${sheetUrl(d.link)?(IN_CLAUDE?'<p class="empty">To see the Google Sheet inside the planner, use the GitHub version of this planner. Here, click Open.</p>':`<button class="ghost" type="button" id="wemb" aria-pressed="${!!d.embed}" style="margin-top:8px">${d.embed?'Hide':'Show'} Google Sheet here</button>`):''}</div>
+  <div class="wst" id="wst"></div>
+ </div>
+ ${emb?`<div class="card" style="padding:0;overflow:hidden;margin-bottom:14px"><iframe src="${esc(emb)}" title="Google Sheet" style="width:100%;height:560px;border:0;display:block"></iframe></div>`:''}
+ <div class="card">
+  <div class="wact"><h3 style="margin:0" class="grow">${esc(WT[d.kind]?.[0]||'Sheet')}</h3><button class="ghost" type="button" data-wcopy="tsv">Copy for Google Sheets</button><button class="ghost" type="button" data-wcopy="csv">Copy CSV</button><button class="ghost" type="button" id="wcol">+ Column</button><button class="ghost" type="button" id="wclear">Delete sheet</button></div>
+  <p class="empty" style="margin:4px 0 12px">Tip: copy cells in Google Sheets and paste into any cell here, or click "Copy for Google Sheets" and paste into a sheet.</p>
+  <div class="scroll"><table class="grid"><thead><tr><th class="rn">#</th>${d.cols.map((c,j)=>`<th><input data-hc="${j}" value="${esc(c[0])}" aria-label="Column name"></th>`).join('')}<th></th></tr></thead><tbody>${d.rows.map((row,i)=>`<tr><td class="rn">${i+1}</td>${d.cols.map((c,j)=>c[1]==='check'?`<td class="ckc"><input type="checkbox" class="ck" data-r="${i}" data-c="${j}" ${row[j]?'checked':''} aria-label="Done row ${i+1}"></td>`:`<td><input data-r="${i}" data-c="${j}" value="${esc(row[j]||'')}" aria-label="${esc(c[0])} row ${i+1}"></td>`).join('')}<td><button class="x" type="button" data-wdel="${i}" aria-label="Delete row ${i+1}">✕</button></td></tr>`).join('')}</tbody></table></div>
+  <div class="acts"><button class="ghost" type="button" id="wrow">+ Row</button><button class="ghost" type="button" id="wrow10">+ 10 rows</button></div>
+ </div>`;
+ wsStats();
+}
+function wsStats(){const d=wsDoc(S.work),el=$('wst');if(!d||!el)return;const filled=d.rows.filter(r=>r.some(Boolean)).length;let x=`<div><b>${filled}</b><span>rows filled</span></div>`;
+ if(d.kind==='lead'){const ei=d.cols.findIndex(c=>/status/i.test(c[0])),mi=d.cols.findIndex(c=>/^email$/i.test(c[0]));const v=ei<0?0:d.rows.filter(r=>/valid/i.test(r[ei]||'')&&!/invalid/i.test(r[ei]||'')).length,m=mi<0?0:d.rows.filter(r=>r[mi]).length;x+=`<div><b>${m}</b><span>emails found</span></div><div><b>${v}</b><span>verified valid</span></div>`}
+ if(d.kind==='check'){const n=d.rows.filter(r=>r[0]).length;x+=`<div><b>${n}</b><span>done</span></div>`}
+ el.innerHTML=x}
+const wsCur=()=>{const d=wsDoc(S.work);return d?{...d,cols:d.cols.map(c=>[...c]),rows:d.rows.map(r=>[...r])}:null};
+$('wtask').addEventListener('change',e=>{S.work=e.target.value;render()});
+$('wedit').onclick=()=>S.work&&openTask(S.work);
+$('fws').onclick=()=>{const id=S.edit;$('dlg').close();if(id)openWork(id)};
+document.addEventListener('click',e=>{let b;const id=S.work;
+ if(b=e.target.closest('[data-wnew]')){const[,c,n]=WT[b.dataset.wnew];wsSave(id,{kind:b.dataset.wnew,cols:c.map(x=>[...x]),rows:Array.from({length:n},()=>c.map(()=>'')),link:'',made:Date.now()},1);render()}
+ else if(b=e.target.closest('[data-wdel]')){const d=wsCur();d.rows.splice(+b.dataset.wdel,1);wsSave(id,d,1);$('wbody').dataset.id='';render()}
+ else if(b=e.target.closest('[data-wcopy]')){const d=wsDoc(id),q=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v},tsv=b.dataset.wcopy==='tsv';const rows=[d.cols.map(c=>c[0]),...d.rows.filter(r=>r.some(Boolean))].map(r=>r.map(v=>v===true?'TRUE':v===false?'':tsv?String(v??'').replace(/[\t\n]/g,' '):q(v)).join(tsv?'\t':','));
+  navigator.clipboard.writeText(rows.join('\n')).then(()=>toast(tsv?'Copied. Paste into cell A1 of your Google Sheet.':'CSV copied'),()=>toast('Copy was blocked by the browser'))}
+ else if(e.target.id==='wrow'||e.target.id==='wrow10'){const d=wsCur();for(let k=0;k<(e.target.id==='wrow'?1:10);k++)d.rows.push(d.cols.map(()=>''));wsSave(id,d,1);$('wbody').dataset.id='';render()}
+ else if(e.target.id==='wcol'){const d=wsCur();d.cols.push(['Column '+(d.cols.length+1)]);d.rows.forEach(r=>r.push(''));wsSave(id,d,1);$('wbody').dataset.id='';render()}
+ else if(e.target.id==='wemb'){const d=wsCur();d.embed=!d.embed;wsSave(id,d,1);$('wbody').dataset.id='';render()}
+ else if(e.target.id==='wclear'){const d=wsDoc(id);del('sheets',id);toast('Sheet deleted',()=>put('sheets',id,d))}
+ else if(b=e.target.closest('[data-ws]')){openWork(b.dataset.ws)}
+});
+document.addEventListener('input',e=>{const t=e.target,id=S.work;if(!t.closest||!t.closest('#wbody'))return;const d=wsCur();if(!d)return;
+ if(t.dataset.hc!==undefined){d.cols[+t.dataset.hc][0]=t.value;wsSave(id,d)}
+ else if(t.dataset.r!==undefined){d.rows[+t.dataset.r][+t.dataset.c]=t.type==='checkbox'?t.checked:t.value;wsSave(id,d,t.type==='checkbox');wsStats()}
+ else if(t.id==='wlink'){d.link=t.value.trim();wsSave(id,d)}});
+document.addEventListener('change',e=>{if(e.target.id==='wlink'){$('wbody').dataset.id='';render()}});
+document.addEventListener('paste',e=>{const t=e.target;if(t.dataset?.r===undefined||!t.closest('#wbody'))return;const txt=e.clipboardData?.getData('text')||'';if(!/[\t\n]/.test(txt.trim()))return;e.preventDefault();
+ const d=wsCur(),r0=+t.dataset.r,c0=+t.dataset.c,lines=txt.replace(/\r/g,'').replace(/\n$/,'').split('\n');
+ lines.forEach((ln,i)=>{const r=r0+i;while(d.rows.length<=r)d.rows.push(d.cols.map(()=>''));ln.split('\t').forEach((v,j)=>{const c=c0+j;if(c>=d.cols.length){d.cols.push(['Column '+(d.cols.length+1)]);d.rows.forEach(x=>x.push(''))}d.rows[r][c]=d.cols[c][1]==='check'?/^(true|x|yes|1)$/i.test(v.trim()):v})});
+ wsSave(S.work,d,1);$('wbody').dataset.id='';t.blur();render();toast(`Pasted ${lines.length} rows`)});
+document.addEventListener('keydown',e=>{const t=e.target;if(e.key!=='Enter'||t.dataset?.r===undefined||!t.closest('#wbody'))return;e.preventDefault();const n=document.querySelector(`#wbody [data-r="${+t.dataset.r+1}"][data-c="${t.dataset.c}"]`);n?n.focus():$('wrow').click()});
 // themes
 const SK={meadow:'Meadow',lake:'Lake',snow:'Swiss blossom',glow:'Alpenglow',night:'Edelweiss'};
 function skin(k){if(!SK[k])k='meadow';document.documentElement.dataset.skin=k;$('skn').textContent=SK[k];for(const b of document.querySelectorAll('[data-skin]'))if(b.tagName==='BUTTON')b.setAttribute('aria-pressed',b.dataset.skin===k);try{localStorage.setItem(LS+'-skin',k)}catch{}}
