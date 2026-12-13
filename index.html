@@ -21,6 +21,19 @@
 :root[data-skin=snow] h1 em{font-style:normal;font-weight:300;color:var(--acc)}
 .alps{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(90px,14vw,170px);z-index:-1;pointer-events:none}
 .alps .a1{fill:color-mix(in srgb,var(--cream) 5%,transparent)}.alps .a2{fill:color-mix(in srgb,var(--cream) 9%,transparent)}.alps .sn{fill:rgb(255 255 255/.85)}
+.st{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:color-mix(in srgb,var(--cream) 70%,transparent)}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.thm{position:relative}
+.thb{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 14px 6px 6px;border-radius:99px;background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.06),0 6px 18px -8px rgb(0 0 0/.25);text-align:left}
+.thb small{display:block;font-size:13px;color:var(--mute);font-weight:700;line-height:1.1}.thb b{font-weight:800;line-height:1.2}
+.sw{display:block;width:34px;height:34px;border-radius:50%;flex:none;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%);box-shadow:inset 0 0 0 1px rgb(0 0 0/.1)}
+.thp{position:absolute;right:0;top:calc(100% + 8px);z-index:20;background:var(--card);border-radius:18px;padding:6px;min-width:210px;box-shadow:0 20px 50px -12px rgb(0 0 0/.3);border:1px solid var(--line)}
+.thp[hidden]{display:none}
+.thp button{display:flex;align-items:center;gap:12px;width:100%;padding:8px 10px;border-radius:12px;font-weight:700;color:var(--ink);min-height:44px}
+.thp button:hover{background:var(--soft)}
+.thp button[aria-pressed=true]{background:var(--blush)}
+.thp button[aria-pressed=true]::after{content:"✓";margin-left:auto;color:var(--acc);font-weight:800}
+.thp .sw{width:26px;height:26px}
 .skins{display:flex;gap:6px;padding:4px;border-radius:99px;background:color-mix(in srgb,var(--cream) 8%,transparent);border:1px solid color-mix(in srgb,var(--cream) 15%,transparent)}
 .skins button{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%);border:2px solid transparent;position:relative}
 .skins button{box-shadow:0 0 0 1px rgb(0 0 0/.08)}.skins button[aria-pressed=true]{border-color:var(--cream)}
@@ -50,13 +63,13 @@ h1 em{font-style:italic;font-weight:400;color:var(--acc)}
 .hg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .lede{color:color-mix(in srgb,var(--cream) 75%,transparent);font-size:17px;margin:12px 0 22px;max-width:44ch}
 .lede b{color:var(--cream)}
-.hud{background:color-mix(in srgb,var(--cream) 6%,transparent);border:1px solid color-mix(in srgb,var(--cream) 14.000000000000002%,transparent);border-radius:24px;padding:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;backdrop-filter:blur(8px)}
+.hud{background:var(--card);border:1px solid color-mix(in srgb,var(--cream) 8%,transparent);box-shadow:0 1px 2px rgb(0 0 0/.05),0 18px 40px -20px rgb(0 0 0/.35);border-radius:24px;padding:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;backdrop-filter:blur(8px)}
 .ring{width:128px;height:128px;position:relative}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:600 30px/1 var(--hf)}
 .ring b small{font:700 13px Nunito,sans-serif;color:color-mix(in srgb,var(--cream) 65%,transparent);margin-top:4px}
 .kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.kp div{background:color-mix(in srgb,var(--cream) 6%,transparent);border-radius:14px;padding:10px 12px}
+.kp div{background:var(--soft);border-radius:14px;padding:10px 12px}
 .kp b{display:block;font:600 26px/1.1 var(--hf)}
 .kp span{font-size:13px;color:color-mix(in srgb,var(--cream) 70%,transparent);font-weight:700}
 .kp .hot b{color:var(--red)}
@@ -256,8 +269,9 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
  <div class="in">
   <div class="top">
    <a class="brand" href="https://hellolyndelacruz.github.io/task-meadow-portfolio-v2/"><i><svg viewBox="0 0 120 104" aria-hidden="true"><circle cx="95" cy="19" r="12" fill="#e3a94f"/><g fill="#4e6a36"><rect x="6" y="14" width="52" height="11" rx="1.5"/><rect x="6" y="14" width="4.5" height="18" rx="1"/><rect x="53.5" y="14" width="4.5" height="18" rx="1"/><rect x="26" y="14" width="12" height="80"/><rect x="18" y="89" width="28" height="5.5" rx="1"/><polygon points="42,94 42,40 63,68 84,30 113,94 100,94 84,58 64,86 55,73 55,94"/><rect x="39" y="89" width="22" height="5.5" rx="1"/><rect x="95" y="89" width="22" height="5.5" rx="1"/></g><polygon points="84,32 75.9,46 80,43.6 84,48 87.4,43.8 90.3,46" fill="#fcf3e3"/></svg></i><span>Task Meadow<small>by Lyn</small></span></a>
-   <div class="skins" role="group" aria-label="Theme"><span class="skn" id="skn">Meadow</span><button data-skin="meadow" style="--a:#dfe9d3;--b:#f4cf8e" aria-label="Meadow theme"></button><button data-skin="lake" style="--a:#d6e9f5;--b:#f9d98b" aria-label="Lake theme"></button><button data-skin="snow" style="--a:#fadde4;--b:#d52b1e" aria-label="Swiss blossom theme"></button><button data-skin="glow" style="--a:#fde3d3;--b:#cdbdf4" aria-label="Alpenglow theme"></button><button data-skin="night" style="--a:#e6defa;--b:#f7c6d9" aria-label="Edelweiss theme"></button></div>
-   <span class="pill" id="status">Loading your planner…</span>
+   <span class="st" id="status">Loading your planner…</span>
+   <div class="thm"><button class="thb" id="thb" type="button" aria-expanded="false" aria-controls="thp"><i class="sw" id="thsw"></i><span><small>Theme</small><b id="skn">Meadow</b></span><svg viewBox="0 0 12 8" width="12" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <div class="thp" id="thp" hidden><button data-skin="meadow" type="button" style="--a:#dfe9d3;--b:#f4cf8e"><i class="sw"></i>Meadow</button><button data-skin="lake" type="button" style="--a:#d6e9f5;--b:#f9d98b"><i class="sw"></i>Lake</button><button data-skin="snow" type="button" style="--a:#fadde4;--b:#d52b1e"><i class="sw"></i>Swiss blossom</button><button data-skin="glow" type="button" style="--a:#fde3d3;--b:#cdbdf4"><i class="sw"></i>Alpenglow</button><button data-skin="night" type="button" style="--a:#e6defa;--b:#f7c6d9"><i class="sw"></i>Edelweiss</button></div></div>
   </div>
   <div class="hg">
    <div>
@@ -703,8 +717,11 @@ document.addEventListener('paste',e=>{const t=e.target;if(t.dataset?.r===undefin
 document.addEventListener('keydown',e=>{const t=e.target;if(e.key!=='Enter'||t.dataset?.r===undefined||!t.closest('#wbody'))return;e.preventDefault();const n=document.querySelector(`#wbody [data-r="${+t.dataset.r+1}"][data-c="${t.dataset.c}"]`);n?n.focus():$('wrow').click()});
 // themes
 const SK={meadow:'Meadow',lake:'Lake',snow:'Swiss blossom',glow:'Alpenglow',night:'Edelweiss'};
-function skin(k){if(!SK[k])k='meadow';document.documentElement.dataset.skin=k;$('skn').textContent=SK[k];for(const b of document.querySelectorAll('[data-skin]'))if(b.tagName==='BUTTON')b.setAttribute('aria-pressed',b.dataset.skin===k);try{localStorage.setItem(LS+'-skin',k)}catch{}}
-document.addEventListener('click',e=>{const b=e.target.closest('button[data-skin]');if(b)skin(b.dataset.skin)});
+function skin(k){if(!SK[k])k='meadow';document.documentElement.dataset.skin=k;$('skn').textContent=SK[k];const sb=document.querySelector(`#thp [data-skin="${k}"]`);if(sb)$('thsw').setAttribute('style',sb.getAttribute('style'));for(const b of document.querySelectorAll('[data-skin]'))if(b.tagName==='BUTTON')b.setAttribute('aria-pressed',b.dataset.skin===k);try{localStorage.setItem(LS+'-skin',k)}catch{}}
+const thClose=()=>{$('thp').hidden=true;$('thb').setAttribute('aria-expanded','false')};
+$('thb').onclick=e=>{e.stopPropagation();const o=$('thp').hidden;$('thp').hidden=!o;$('thb').setAttribute('aria-expanded',o)};
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-skin]');if(b){skin(b.dataset.skin);thClose();$('thb').focus()}else if(!e.target.closest('#thp'))thClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('thp').hidden){thClose();$('thb').focus()}});
 let sk0='meadow';try{sk0=localStorage.getItem(LS+'-skin')||sk0}catch{}skin(sk0);
 // boot
 loadLocal();route();tick(true);
