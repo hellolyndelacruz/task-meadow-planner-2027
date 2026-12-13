@@ -356,7 +356,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
    </div>
    <div class="hud" id="hud"></div>
   </div>
-  <nav class="scroll" id="nav"><a href="#calendar">Calendar</a><a href="#tasks">Task list</a><a href="#jobs">Job hunt</a><a href="#pair">Client pairing</a><a href="#year">Year</a><a href="#habits">Habits</a><a href="#clock">World clock</a><a href="#gcal">Google Calendar</a><a href="#work">Workspace</a><a href="#toolkit">VA toolkit</a></nav>
+  <nav class="scroll" id="nav"><a href="#calendar">Calendar</a><a href="#tasks">Task list</a><a href="#jobs">Job hunt</a><a href="#pair">Client pairing</a><a href="#year">Year</a><a href="#habits">Habits</a><a href="#clock">World clock</a><a href="#gcal">Google Calendar</a><a href="#toolkit">VA toolkit</a></nav>
  </div>
 </header>
 <main class="band"><div class="in">
@@ -490,7 +490,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   </fieldset>
   <div><label for="f-link">Link: meeting, course or file (optional)</label><input id="f-link" type="url" placeholder="https://"></div>
   <div><label for="f-notes">Notes</label><textarea id="f-notes" rows="2"></textarea></div>
-  <div class="acts"><button class="pri" value="save" id="fsave">Save task</button><button class="ghost" type="button" id="fws">Open workspace</button><a class="ghost lnk" id="fgcal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/u/0/r">Add to Google Calendar</a><button class="ghost" type="button" id="fdup">Duplicate</button><button class="ghost" type="button" id="fcancel">Cancel</button><span class="grow"></span><button class="ghost" type="button" id="fdel">Delete</button></div>
+  <div class="acts"><button class="pri" value="save" id="fsave">Save task</button><button class="ghost" type="button" id="fws" hidden>Open workspace</button><a class="ghost lnk" id="fgcal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/u/0/r">Add to Google Calendar</a><button class="ghost" type="button" id="fdup">Duplicate</button><button class="ghost" type="button" id="fcancel">Cancel</button><span class="grow"></span><button class="ghost" type="button" id="fdel">Delete</button></div>
  </form>
 </dialog>
 <dialog id="pdlg">
@@ -633,7 +633,7 @@ function renderCal(){gcBar();gcLoad(S.m);
   <div><label for="m-notes">Notes</label><textarea id="m-notes" data-mf="notes" rows="3">${esc(mx.notes)}</textarea></div>
   <div><label>Holidays and occasions</label>${hl.length?`<ul class="tl">${hl.map(([d,x])=>`<li class="hli ${x.c}"><span class="tt">${FLAG[x.c]}${esc(x.n)}<small>${fmt(yr(m)+'-'+d)}${HT[x.c]?' · '+HT[x.c]+' holiday':' · Occasion'}</small></span></li>`).join('')}</ul>`:'<p class="empty">None this month.</p>'}</div>`}
 }
-const li=t=>`<li class="${closed(t)?'done':''}" style="--c:${col(t)}" draggable="true" data-drag="${esc(t.id)}"><input type="checkbox" class="ck" data-tog="${esc(t.id)}" ${t.status==='Done'?'checked':''} aria-label="Mark done"><button class="tt" data-id="${esc(t.id)}">${esc(t.title)}<small>${[trange(t),t.iv?.company,t.iv?.stage||t.cat,t.pri,t.status!=='To do'&&t.status!=='Done'?t.status:''].filter(Boolean).map(esc).join(' · ')}</small></button>${tlink(t)?`<a class="x join" href="${esc(tlink(t))}" target="_blank" rel="noopener" title="Open link" aria-label="Open link">↗</a>`:''}<button class="x ws${S.sheets[t.id]?' on':''}" type="button" data-ws="${esc(t.id)}" aria-label="Open workspace" title="Workspace">▦</button></li>`;
+const li=t=>`<li class="${closed(t)?'done':''}" style="--c:${col(t)}" draggable="true" data-drag="${esc(t.id)}"><input type="checkbox" class="ck" data-tog="${esc(t.id)}" ${t.status==='Done'?'checked':''} aria-label="Mark done"><button class="tt" data-id="${esc(t.id)}">${esc(t.title)}<small>${[trange(t),t.iv?.company,t.iv?.stage||t.cat,t.pri,t.status!=='To do'&&t.status!=='Done'?t.status:''].filter(Boolean).map(esc).join(' · ')}</small></button>${tlink(t)?`<a class="x join" href="${esc(tlink(t))}" target="_blank" rel="noopener" title="Open link" aria-label="Open link">↗</a>`:''}</li>`;
 
 function renderTasks(){
  const all=tasks(),q=$('q').value.trim().toLowerCase(),fm=$('fm').value,fc=$('fc').value,fs=$('fs').value;
@@ -641,7 +641,7 @@ function renderTasks(){
  const st=[['Total tasks',all.length],['Done',all.filter(t=>t.status==='Done').length],['In progress',all.filter(t=>t.status==='In progress').length],['Next 7 days',all.filter(t=>!closed(t)&&t.date>=TODAY&&t.date<=wks).length],['Overdue',all.filter(isLate).length,1]];
  $('stats').innerHTML=st.map(([l,n,h])=>`<div class="stat${h&&n?' hot':''}"><b>${n}</b><span>${l}</span></div>`).join('');
  const f=all.filter(t=>(!q||(t.title+' '+(t.notes||'')).toLowerCase().includes(q))&&(!fm||t.date.startsWith(fm))&&(!fc||t.cat===fc)&&(!fs||(fs==='late'?isLate(t):t.status===fs)));
- $('tlist').innerHTML=all.length?(f.length?`<div class="scroll"><table class="stack"><thead><tr><th>Done</th><th>Task</th><th>Date</th><th>Category</th><th>Priority</th><th>Status</th><th></th></tr></thead><tbody>${f.map(t=>`<tr class="${closed(t)?'done':''}"><td><input type="checkbox" class="ck" data-tog="${esc(t.id)}" ${t.status==='Done'?'checked':''} aria-label="Mark done"></td><td><button class="tt" data-id="${esc(t.id)}">${esc(t.title)}${t.iv?.company?`<small>${esc(t.iv.company)}${t.iv.role?' · '+esc(t.iv.role):''}${t.iv.stage?' · '+esc(t.iv.stage):''}</small>`:''}${t.notes?`<small>${esc(t.notes)}</small>`:''}</button></td><td class="${isLate(t)?'late':''}">${fmt(t.date)}${t.time?' · '+trange(t):''}</td><td><span class="tag" style="--c:${col(t)}">${esc(t.cat)}</span></td><td><span class="tag pr-${esc(t.pri)}">${esc(t.pri)}</span></td><td><select data-st="${esc(t.id)}" aria-label="Status">${['To do','In progress','Pending','Rescheduled','Done','Cancelled'].map(s=>`<option${s===t.status?' selected':''}>${s}</option>`).join('')}</select></td><td><button class="x ws${S.sheets[t.id]?' on':''}" type="button" data-ws="${esc(t.id)}" aria-label="Open workspace" title="Workspace">▦</button><button class="x" data-del="${esc(t.id)}" aria-label="Delete task">✕</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No tasks match these filters.</p>')
+ $('tlist').innerHTML=all.length?(f.length?`<div class="scroll"><table class="stack"><thead><tr><th>Done</th><th>Task</th><th>Date</th><th>Category</th><th>Priority</th><th>Status</th><th></th></tr></thead><tbody>${f.map(t=>`<tr class="${closed(t)?'done':''}"><td><input type="checkbox" class="ck" data-tog="${esc(t.id)}" ${t.status==='Done'?'checked':''} aria-label="Mark done"></td><td><button class="tt" data-id="${esc(t.id)}">${esc(t.title)}${t.iv?.company?`<small>${esc(t.iv.company)}${t.iv.role?' · '+esc(t.iv.role):''}${t.iv.stage?' · '+esc(t.iv.stage):''}</small>`:''}${t.notes?`<small>${esc(t.notes)}</small>`:''}</button></td><td class="${isLate(t)?'late':''}">${fmt(t.date)}${t.time?' · '+trange(t):''}</td><td><span class="tag" style="--c:${col(t)}">${esc(t.cat)}</span></td><td><span class="tag pr-${esc(t.pri)}">${esc(t.pri)}</span></td><td><select data-st="${esc(t.id)}" aria-label="Status">${['To do','In progress','Pending','Rescheduled','Done','Cancelled'].map(s=>`<option${s===t.status?' selected':''}>${s}</option>`).join('')}</select></td><td><button class="x" data-del="${esc(t.id)}" aria-label="Delete task">✕</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No tasks match these filters.</p>')
  :`<div class="card" style="text-align:center;padding:40px 18px"><h2>Your 2027 starts here</h2><p class="empty" style="margin:8px 0 16px">Add your first task. It shows up on the calendar right away.</p><button class="pri" data-new="">+ Add your first task</button></div>`;
 }
 
@@ -679,7 +679,7 @@ function render(){renderKey();if(typeof SKP!=='undefined')applySkin();renderHero
  if(S.view==='calendar')renderCal();else if(S.view==='tasks')renderTasks();else if(S.view==='year')renderYear();else if(S.view==='clock')renderClock();else if(S.view==='toolkit')renderToolkit();else if(S.view==='work')renderWork();else if(S.view==='gcal')renderGcal();else if(S.view==='jobs')renderJobs();else if(S.view==='pair')renderPair();else renderHabits();
 }
 
-function route(){const h=location.hash.slice(1);S.view=['calendar','tasks','jobs','pair','year','habits','clock','toolkit','work','gcal'].includes(h)?h:'calendar';render()}
+function route(){const h=location.hash.slice(1);S.view=['calendar','tasks','jobs','pair','year','habits','clock','toolkit','gcal'].includes(h)?h:'calendar';render()}
 
 // dialog
 function fillCats(){const o=Object.keys(cats()).map(c=>`<option>${esc(c)}</option>`).join('');for(const[id,pre]of[['f-cat',''],['fc','<option value="">All categories</option>'],['ttc','']]){const el=$(id),v=el.value;el.innerHTML=pre+o;if(v)el.value=v}}
@@ -690,7 +690,7 @@ function openTask(id,date,tp){
  $('dtitle').textContent=id?'Edit task':'New task';
  $('f-title').value=t?.title||'';$('f-date').value=t?.date||date||S.sel||(inRange(TODAY)?TODAY:ds(S.m,1));
  $('f-time').value=t?.time||'';$('f-end').value=t?.end||'';$('f-link').value=t?.link||'';$('f-cat').value=t?.cat||'General VA';$('f-pri').value=t?.pri||'Medium';$('f-st').value=t?.status||'To do';$('f-notes').value=t?.notes||'';$('f-rep').value='';ivSet(t?.iv||{});ivToggle();
- $('repw').hidden=!!id;$('fdel').hidden=!id;$('fdup').hidden=!id;$('fws').hidden=!id;$('f-tpl').value='';$('dlg').showModal();$('f-title').focus();
+ $('repw').hidden=!!id;$('fdel').hidden=!id;$('fdup').hidden=!id;$('fws').hidden=true;$('f-tpl').value='';$('dlg').showModal();$('f-title').focus();
 }
 $('tf').addEventListener('submit',e=>{
  e.preventDefault();const co=$('iv-co').value.trim(),title=$('f-title').value.trim()||($('f-cat').value==='Interview'&&co?'Interview · '+co:''),date=$('f-date').value;if(!title){toast('Add a task name first');$('f-title').focus();return}if(!date)return;
