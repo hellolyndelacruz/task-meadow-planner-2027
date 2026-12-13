@@ -5,20 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2027 Planner</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='4' y='8' width='56' height='52' rx='10' fill='%23fcf3e3' stroke='%234e6a36' stroke-width='4'/><path d='M4 18a10 10 0 0 1 10-10h36a10 10 0 0 1 10 10v6H4z' fill='%234e6a36'/><rect x='16' y='2' width='7' height='14' rx='3.5' fill='%232c3323'/><rect x='41' y='2' width='7' height='14' rx='3.5' fill='%232c3323'/><circle cx='45' cy='35' r='6' fill='%23e3a94f'/><path d='M9 56l15-20 8 10 7-7 16 17z' fill='%234e6a36'/></svg>">
-<meta name="claude:search" content="An editable 2027 year planner website with five switchable pastel Swiss alpine themes (sage meadow, baby-blue lake, pink Swiss blossom, peach alpenglow, lavender edelweiss) and a dashboard header over a mountain silhouette showing yearly progress, open and overdue tasks and what is next. Add tasks in a task list and they appear on a monthly calendar automatically; plan monthly focus, goals and notes, track habits by day, and see the whole year at a glance with holidays and progress. Philippine and US holidays are marked with small PH and US flags in different colours and can be toggled. Each task can open a workspace: a built-in sheet (lead list, content calendar, checklist) with paste from Google Sheets, copy back out, and a linked Google Sheet. A VA toolkit offers ready-made tasks for lead generation, social media, admin and support work, weekly routines, and custom templates and categories. It also has an editable world clock with time zone codes such as EST and PST, quick-add presets, a time zone converter slider and work-hour strips, and a focus timer. Similar to a digital planner, bullet journal or agenda.">
+<meta name="claude:search" content="An editable 2027 year planner website with five switchable pastel Swiss alpine themes (sage meadow, baby-blue lake, pink Swiss blossom, peach alpenglow, lavender edelweiss) and a dashboard header over a mountain silhouette showing yearly progress, open and overdue tasks and what is next. Add tasks in a task list and they appear on a monthly calendar automatically; plan monthly focus, goals and notes, track habits by day, and see the whole year at a glance with holidays and progress. Philippine and US holidays are marked with small PH and US flags in different colours and can be toggled. Each task can open a workspace: a built-in sheet (lead list, content calendar, checklist) with paste from Google Sheets, copy back out, and a linked Google Sheet. A VA toolkit offers ready-made tasks for lead generation, social media, admin and support work, weekly routines, and custom templates and categories. It covers December 2026 to December 2027, and each month shows a real Swiss landscape photo with seasonal themes and falling petals, leaves, snow or fireflies. It also has an editable world clock with time zone codes such as EST and PST, quick-add presets, a time zone converter slider and work-hour strips, and a focus timer. Similar to a digital planner, bullet journal or agenda.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat&family=Inter+Tight:wght@300;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root,:root[data-theme]{color-scheme:light;
 --bg:#fffaf1;--card:#fff;--ink:#2c3323;--mute:#5d6650;--olive:#4e6a36;--olive2:#6b8a4e;--deep:#232b1b;--gold:#e3a94f;--red:#c94545;--cream:#fcf3e3;
 --rose:#4e6a36;--pop:#e3a94f;--blush:#eef1e4;--plum:#2c3323;--line:#ebe3d2;--soft:#fdf7ec;--on:#fcf3e3;--hf:Fraunces,Georgia,serif;--sh:0 1px 2px color-mix(in srgb,var(--deep) 5%,transparent),0 8px 24px -12px color-mix(in srgb,var(--deep) 18%,transparent)}
-:root[data-skin=meadow]{--deep:#dfe9d3;--cream:#2c3323;--gold:#f4cf8e;--acc:#4e6a36;--olive:#5a7a40;--olive2:#a9c48f;--bg:#fbfaf4;--card:#fff;--ink:#2c3323;--mute:#5d6650;--line:#e8e6d8;--soft:#f6f8ef;--blush:#eef3e6;--red:#c94545;--on:#fff}
-:root[data-skin=lake]{--deep:#d6e9f5;--cream:#1f3a4d;--gold:#f9d98b;--acc:#2f6f8f;--olive:#3a7a9e;--olive2:#9cc8e2;--bg:#f7fbfd;--card:#fff;--ink:#1f3a4d;--mute:#557080;--line:#dfeaf1;--soft:#f0f7fb;--blush:#e3f0f8;--red:#c94545;--on:#fff}
-:root[data-skin=snow]{--deep:#fadde4;--cream:#3a1f2a;--gold:#f49ab0;--acc:#d52b1e;--olive:#c8445f;--olive2:#f4a6b7;--bg:#fffafb;--card:#fff;--ink:#3a1f2a;--mute:#7a5c66;--line:#f3e1e6;--soft:#fff4f7;--blush:#fde8ee;--red:#d52b1e;--on:#fff;--hf:"Inter Tight",Arial,sans-serif}
-:root[data-skin=glow]{--deep:#fde3d3;--cream:#3a2533;--gold:#cdbdf4;--acc:#b4536a;--olive:#a95468;--olive2:#e8a7b5;--bg:#fffaf6;--card:#fff;--ink:#3a2533;--mute:#7a5c66;--line:#f3e4da;--soft:#fff5ef;--blush:#fbeae2;--red:#c43c3c;--on:#fff}
-:root[data-skin=night]{--deep:#e6defa;--cream:#2e2a4f;--gold:#f7c6d9;--acc:#6a55b0;--olive:#6d5bb8;--olive2:#b9acec;--bg:#fbfaff;--card:#fff;--ink:#2e2a4f;--mute:#6a6690;--line:#e7e3f5;--soft:#f6f4fe;--blush:#eeeafd;--red:#c94545;--on:#fff}
-:root[data-skin=snow] h1,:root[data-skin=snow] h2,:root[data-skin=snow] h3{font-weight:800;letter-spacing:-.035em}
-:root[data-skin=snow] h1 em{font-style:normal;font-weight:300;color:var(--acc)}
+:root[data-skin=spring]{--bg:#fffaf1;--card:#fffbf3;--ink:#2c3323;--mute:#5d6650;--olive:#5a7a40;--olive2:#a9c48f;--deep:#2a3a22;--gold:#e3a94f;--pop:#ffc4d6;--acc:#c9557a;--red:#c94545;--cream:#fff;--line:#ece5d3;--soft:#fbf3e4;--blush:#f1ecd9;--on:#fff}
+:root[data-skin=summer]{--bg:#fbfdfb;--card:#fff;--ink:#273b39;--mute:#546a67;--olive:#3a6b5f;--olive2:#8fbfb4;--deep:#1d3833;--gold:#f2b632;--pop:#ffd66b;--acc:#d36f32;--red:#c94545;--cream:#fff;--line:#dde8e5;--soft:#f3f8f5;--blush:#e6f0ee;--on:#fff}
+:root[data-skin=autumn]{--bg:#fffcf5;--card:#fffdf8;--ink:#382e28;--mute:#6e5f53;--olive:#536344;--olive2:#a7b48c;--deep:#3a2e22;--gold:#e0a03a;--pop:#ffad5c;--acc:#b5531f;--red:#c94545;--cream:#fff;--line:#ede2d1;--soft:#f9f1e3;--blush:#f3e8d6;--on:#fff}
+:root[data-skin=winter]{--bg:#fbfdff;--card:#fff;--ink:#1f2d3a;--mute:#556677;--olive:#3f6b8a;--olive2:#9cc0da;--deep:#1d2f40;--gold:#c9a94e;--pop:#bfe4ff;--acc:#4a7fb5;--red:#c94545;--cream:#fff;--line:#dfe7ef;--soft:#f3f7fb;--blush:#e3edf6;--on:#fff}
+:root[data-skin=dark]{color-scheme:dark;--bg:#121c17;--card:#1a2620;--ink:#e8efe9;--mute:#9fb1a6;--olive:#5e9a6c;--olive2:#8cc49a;--deep:#0e1a13;--gold:#e8c25a;--pop:#f4e3a1;--acc:#e8c25a;--red:#ff8a8a;--cream:#fff;--line:#2b3a32;--soft:#16211b;--blush:#22302a;--on:#0e1a13}
+.hero{background-color:var(--deep);background-image:linear-gradient(90deg,rgb(8 14 20/.6),rgb(8 14 20/.15) 55%,transparent),linear-gradient(180deg,rgb(8 14 20/.5),rgb(8 14 20/.1) 45%,rgb(8 14 20/.5)),var(--ph,none);background-size:cover;background-position:center 55%}
+:root[data-skin=dark] .hero{background-image:linear-gradient(180deg,rgb(4 10 8/.78),rgb(4 10 8/.6) 42%,rgb(4 10 8/.82)),var(--ph,none)}
+.hero .alps{display:none}
+.hero h1 em,.hero .brand small{color:var(--pop)}
+.hero h1,.hero .lede,.hclk{text-shadow:0 2px 18px rgb(0 0 0/.35)}
+.hud{color:var(--ink)}.ring circle:first-of-type{stroke:var(--blush)}
+.phc{font-size:13px;margin:10px 0 0;color:var(--mute)}.phc a{font-weight:700}
+.tp-fx{justify-content:space-between;border-top:1px solid var(--line);margin-top:4px;border-radius:0 0 12px 12px!important}
+.tp-sw2{width:38px;height:22px;border-radius:99px;background:var(--line);position:relative;flex:none}
+.tp-sw2::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--card);box-shadow:0 1px 3px rgb(0 0 0/.3);transition:left .2s}
+.tp-fx[aria-checked=true] .tp-sw2{background:var(--olive)}.tp-fx[aria-checked=true] .tp-sw2::after{left:19px}
+#seasonFx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}
 .alps{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(90px,14vw,170px);z-index:-1;pointer-events:none}
 .alps .a1{fill:color-mix(in srgb,var(--cream) 5%,transparent)}.alps .a2{fill:color-mix(in srgb,var(--cream) 9%,transparent)}.alps .sn{fill:rgb(255 255 255/.85)}
 .st{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:color-mix(in srgb,var(--cream) 70%,transparent)}
@@ -49,7 +59,7 @@ h1{font-size:clamp(40px,6vw,64px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size
 h1 em{font-style:italic;font-weight:400;color:var(--acc)}
 .grow{flex:1}
 /* hero */
-.hero{background:var(--deep);color:var(--cream);position:relative;overflow:hidden;padding-bottom:0!important;isolation:isolate}
+.hero{color:var(--cream);position:relative;overflow:hidden;padding-bottom:0!important;isolation:isolate}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(color-mix(in srgb,var(--cream) 5%,transparent) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,color-mix(in srgb,var(--cream) 5%,transparent) 1px,transparent 1px) 0 0/32px 32px;mask-image:linear-gradient(180deg,#000 40%,transparent)}
 .hero::after{content:"";position:absolute;z-index:-1;width:620px;height:620px;right:-160px;top:-260px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--gold) 28.000000000000004%,transparent),transparent 65%)}
 .hero h1{color:var(--cream)}
@@ -67,15 +77,15 @@ h1 em{font-style:italic;font-weight:400;color:var(--acc)}
 .ring{width:128px;height:128px;position:relative}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:600 30px/1 var(--hf)}
-.ring b small{font:700 13px Nunito,sans-serif;color:color-mix(in srgb,var(--cream) 65%,transparent);margin-top:4px}
+.ring b small{font:700 13px Nunito,sans-serif;color:var(--mute);margin-top:4px}
 .kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .kp div{background:var(--soft);border-radius:14px;padding:10px 12px}
 .kp b{display:block;font:600 26px/1.1 var(--hf)}
-.kp span{font-size:13px;color:color-mix(in srgb,var(--cream) 70%,transparent);font-weight:700}
+.kp span{font-size:13px;color:var(--mute);font-weight:700}
 .kp .hot b{color:var(--red)}
-.nx{grid-column:1/-1;display:flex;gap:12px;align-items:center;border-top:1px solid color-mix(in srgb,var(--cream) 12%,transparent);padding-top:14px;font-size:15px}
+.nx{grid-column:1/-1;display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:14px;font-size:15px}
 .nx span{font-size:13px;font-weight:800;color:var(--acc);flex:none}
-.nx button{color:var(--cream);font-weight:700;text-align:left;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:32px}
+.nx button{color:var(--ink);font-weight:700;text-align:left;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:32px}
 nav{display:flex;gap:4px;margin-top:clamp(24px,4vw,44px)}
 nav a{flex:none;padding:14px 20px;border-radius:16px 16px 0 0;color:color-mix(in srgb,var(--cream) 75%,transparent);text-decoration:none;font-weight:800}
 nav a:hover{color:var(--cream)}
@@ -83,7 +93,7 @@ nav a[aria-current]{background:var(--bg);color:var(--olive)}
 .scroll{overflow-x:auto}
 button,select,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
-.pri{background:var(--gold);color:var(--ink);border-radius:999px;padding:0 24px;min-height:48px;font-weight:800;box-shadow:0 8px 24px -10px color-mix(in srgb,var(--gold) 90%,transparent)}
+.pri{background:var(--gold);color:var(--deep);border-radius:999px;padding:0 24px;min-height:48px;font-weight:800;box-shadow:0 8px 24px -10px color-mix(in srgb,var(--gold) 90%,transparent)}
 .pri:hover{filter:brightness(1.06)}
 main .pri,dialog .pri{background:var(--olive);color:var(--on);box-shadow:none}
 main .pri:hover,dialog .pri:hover{filter:brightness(.92)}
@@ -264,14 +274,14 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header class="band hero">
+<header class="band hero" id="hero">
  <svg class="alps" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true"><path class="a1" d="M0 170V96l120-52 90 38 150-74 120 70 80-30 170 82 130-90 140 64 110-40 160 66 170-80v126z"/><path class="a2" d="M0 170v-40l170-58 110 46 190-92 150 88 100-26 200 64 160-76 150 58 210-50v86z"/><path class="sn" d="M470 26L408 56 430 52 448 58 470 50 492 58 521 56zM1080 76L1038 96 1055 93 1068 99 1082 92 1098 99 1132 96z"/></svg>
  <div class="in">
   <div class="top">
    <a class="brand" href="https://hellolyndelacruz.github.io/task-meadow-portfolio-v2/"><i><svg viewBox="0 0 120 104" aria-hidden="true"><circle cx="95" cy="19" r="12" fill="#e3a94f"/><g fill="#4e6a36"><rect x="6" y="14" width="52" height="11" rx="1.5"/><rect x="6" y="14" width="4.5" height="18" rx="1"/><rect x="53.5" y="14" width="4.5" height="18" rx="1"/><rect x="26" y="14" width="12" height="80"/><rect x="18" y="89" width="28" height="5.5" rx="1"/><polygon points="42,94 42,40 63,68 84,30 113,94 100,94 84,58 64,86 55,73 55,94"/><rect x="39" y="89" width="22" height="5.5" rx="1"/><rect x="95" y="89" width="22" height="5.5" rx="1"/></g><polygon points="84,32 75.9,46 80,43.6 84,48 87.4,43.8 90.3,46" fill="#fcf3e3"/></svg></i><span>Task Meadow<small>by Lyn</small></span></a>
    <span class="st" id="status">Loading your planner…</span>
    <div class="thm"><button class="thb" id="thb" type="button" aria-expanded="false" aria-controls="thp"><i class="sw" id="thsw"></i><span><small>Theme</small><b id="skn">Meadow</b></span><svg viewBox="0 0 12 8" width="12" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
-    <div class="thp" id="thp" hidden><button data-skin="meadow" type="button" style="--a:#dfe9d3;--b:#f4cf8e"><i class="sw"></i>Meadow</button><button data-skin="lake" type="button" style="--a:#d6e9f5;--b:#f9d98b"><i class="sw"></i>Lake</button><button data-skin="snow" type="button" style="--a:#fadde4;--b:#d52b1e"><i class="sw"></i>Swiss blossom</button><button data-skin="glow" type="button" style="--a:#fde3d3;--b:#cdbdf4"><i class="sw"></i>Alpenglow</button><button data-skin="night" type="button" style="--a:#e6defa;--b:#f7c6d9"><i class="sw"></i>Edelweiss</button></div></div>
+    <div class="thp" id="thp" hidden><button data-skin="auto" type="button" style="--a:#6b8a4e;--b:#4f86c0"><i class="sw"></i>Auto (by month)</button><button data-skin="spring" type="button" style="--a:#6b8a4e;--b:#ffc4d6"><i class="sw"></i>Spring</button><button data-skin="summer" type="button" style="--a:#264f46;--b:#f2b632"><i class="sw"></i>Summer</button><button data-skin="autumn" type="button" style="--a:#536344;--b:#e0a03a"><i class="sw"></i>Autumn</button><button data-skin="winter" type="button" style="--a:#2f4f6b;--b:#d6e4f0"><i class="sw"></i>Winter</button><button data-skin="dark" type="button" style="--a:#0e1a13;--b:#e8c25a"><i class="sw"></i>Night</button></div></div>
   </div>
   <div class="hg">
    <div>
@@ -325,7 +335,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
  <section class="view" id="v-toolkit" hidden>
   <div class="tk">
    <div>
-    <div class="card tkbar"><div><label for="tkd">Add tasks to</label><input type="date" id="tkd" min="2027-01-01" max="2027-12-31"></div><p class="empty">Click a task to open it with the details filled in. Change anything, then save.</p></div>
+    <div class="card tkbar"><div><label for="tkd">Add tasks to</label><input type="date" id="tkd" min="2026-12-01" max="2027-12-31"></div><p class="empty">Click a task to open it with the details filled in. Change anything, then save.</p></div>
     <div id="tklib"></div>
    </div>
    <aside>
@@ -371,14 +381,14 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   </div>
  </section>
 </div></main>
-<footer class="band"><div class="in"><span>PH holidays follow the usual schedule; check the official proclamation for changes. US dates are federal holidays, with observed days when they fall on a weekend.</span><a href="https://hellolyndelacruz.github.io/task-meadow-portfolio-v2/">Task Meadow portfolio</a></div></footer>
+<footer class="band"><div class="in"><span>PH holidays follow the usual schedule; check the official proclamation for changes. US dates are federal holidays, with observed days when they fall on a weekend.</span><a href="https://hellolyndelacruz.github.io/task-meadow-portfolio-v2/">Task Meadow portfolio</a><p class="phc">Monthly Swiss photos from Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Matterhorn_Riffelsee_Spiegelung.jpg" target="_blank" rel="noopener">Matterhorn</a> by Robertuswiki (CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:Lauterbrunnental_from_M%C3%A4nnlichen,_Bern,_Switzerland,_2012_August.jpg" target="_blank" rel="noopener">Lauterbrunnen</a> by Ximonic (Simo Räsänen) (CC BY-SA 3.0) · <a href="https://commons.wikimedia.org/wiki/File:5506_-_Iseltwald_-_Brienzersee.JPG" target="_blank" rel="noopener">Iseltwald</a> by Andrew Bossi (CC BY-SA 2.5) · <a href="https://commons.wikimedia.org/wiki/File:Oeschinensee_Kandersteg_(7765347494).jpg" target="_blank" rel="noopener">Oeschinensee</a> by M M from Switzerland (CC BY-SA 2.0) · <a href="https://commons.wikimedia.org/wiki/File:Bachalpsee_bei_Grindelwald.jpg" target="_blank" rel="noopener">Bachalpsee</a> by Uwelino (CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:Lucerne_and_Pilatus_from_Rigi_20210905.jpg" target="_blank" rel="noopener">Lucerne from Rigi</a> by Daniel Kraft (CC BY-SA 3.0) · <a href="https://commons.wikimedia.org/wiki/File:Wengen_village_view_towards_Lauterbrunnen_valley.jpg" target="_blank" rel="noopener">Wengen</a> by Armineaghayan (CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:Schwanden_bei_Brienz_-_Brienzer_Seepromenade_2016-08-11_16-30-13.JPG" target="_blank" rel="noopener">Lake Brienz</a> by Roland zh (CC BY-SA 3.0) · <a href="https://commons.wikimedia.org/wiki/File:043_Lauterbrunnen_Photo_by_Giles_Laurent.jpg" target="_blank" rel="noopener">Lauterbrunnen in spring</a> by Giles Laurent (CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:Oeschinensee_0437.jpg" target="_blank" rel="noopener">Oeschinensee</a> by Martin Thurnherr (CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:Autumn_in_the_vineyards_(44914504795).jpg" target="_blank" rel="noopener">Lavaux in autumn</a> by visamatti (CC BY-SA 2.0) · <a href="https://commons.wikimedia.org/wiki/File:Snow_in_Grindelwald.jpg" target="_blank" rel="noopener">Snow in Grindelwald</a> by Robert Campbell (CC BY 2.0) · <a href="https://commons.wikimedia.org/wiki/File:Lucerne_at_night.jpg" target="_blank" rel="noopener">Lucerne at night</a> by Marcin Piotrowski (CC BY-SA 4.0). Resized.</p></div></footer>
 
 <dialog id="dlg">
  <form id="tf" method="dialog">
   <h2 id="dtitle">New task</h2>
   <div id="tplw"><label for="f-tpl">Start from a template</label><select id="f-tpl"></select></div>
   <div><label for="f-title">Task</label><input id="f-title" required placeholder="What do you need to do?"></div>
-  <div class="r2"><div><label for="f-date">Date</label><input id="f-date" type="date" min="2027-01-01" max="2027-12-31" required></div><div><label for="f-time">Time (optional)</label><input id="f-time" type="time"></div></div>
+  <div class="r2"><div><label for="f-date">Date</label><input id="f-date" type="date" min="2026-12-01" max="2027-12-31" required></div><div><label for="f-time">Time (optional)</label><input id="f-time" type="time"></div></div>
   <div class="r2"><div><label for="f-cat">Category</label><select id="f-cat"></select></div><div><label for="f-pri">Priority</label><select id="f-pri"><option>High</option><option selected>Medium</option><option>Low</option></select></div></div>
   <div class="r2"><div><label for="f-st">Status</label><select id="f-st"><option>To do</option><option>In progress</option><option>Done</option></select></div><div id="repw"><label for="f-rep">Repeat</label><select id="f-rep"><option value="">Does not repeat</option><option value="w">Weekly until Dec 31</option><option value="m">Monthly until Dec</option></select></div></div>
   <div><label for="f-notes">Notes</label><textarea id="f-notes" rows="2"></textarea></div>
@@ -395,8 +405,9 @@ const PHH={'01-01':"New Year's Day",'02-06':'Chinese New Year','02-14':"Valentin
 const USH={'01-01':"New Year's Day",'01-18':'Martin Luther King Jr. Day','02-15':"Presidents' Day",'05-31':'Memorial Day','06-18':'Juneteenth (observed)','06-19':'Juneteenth','07-04':'Independence Day','07-05':'Independence Day (observed)','09-06':'Labor Day','10-11':'Columbus Day','11-11':'Veterans Day','11-25':'Thanksgiving Day','12-24':'Christmas Day (observed)','12-25':'Christmas Day'};
 const OCC=new Set(['02-14','03-28','05-09','06-20','10-31']),HOL={};
 for(const[o,c]of[[PHH,'ph'],[USH,'us']])for(const[d,n]of Object.entries(o))(HOL[d]||=[]).push({n,c:c==='ph'&&OCC.has(d)?'oc':c});
+const HOL26={'12-08':[{n:'Immaculate Conception',c:'ph'}],'12-24':[{n:'Christmas Eve',c:'ph'}],'12-25':[{n:'Christmas Day',c:'ph'},{n:'Christmas Day',c:'us'}],'12-30':[{n:'Rizal Day',c:'ph'}],'12-31':[{n:"New Year's Eve",c:'ph'}]};
 const HV={ph:true,us:true,oc:true};try{Object.assign(HV,JSON.parse(localStorage.getItem('planner2027-hv')||'{}'))}catch{}
-const holOf=k=>(HOL[k.slice(5)]||[]).filter(x=>HV[x.c]);
+const holOf=k=>((k.startsWith(String(Y-1))?HOL26:HOL)[k.slice(5)]||[]).filter(x=>HV[x.c]);
 const HT={ph:'PH',us:'US',oc:''};
 const FLAG={ph:'<svg class="flag" viewBox="0 0 18 12" role="img" aria-label="Philippines"><rect width="18" height="6" fill="#0038a8"/><rect y="6" width="18" height="6" fill="#ce1126"/><path d="M0 0L10.4 6 0 12z" fill="#fff"/><circle cx="3.4" cy="6" r="1.5" fill="#fcd116"/></svg>',
  us:'<svg class="flag" viewBox="0 0 19 10" role="img" aria-label="United States"><rect width="19" height="10" fill="#fff"/>'+[0,2,4,6,8,10,12].map(i=>`<rect y="${(i*10/13).toFixed(2)}" width="19" height="0.77" fill="#b22234"/>`).join('')+'<rect width="7.6" height="5.38" fill="#3c3b6e"/></svg>',oc:''};
@@ -412,14 +423,14 @@ const RT=[['Social media week','SMM',['Plan the weekly content calendar','Design
 ['Lead gen week','Lead Gen',['Boolean search: 30 USA business owners','Find decision-maker emails in Apollo.io or Snov.io','Verify emails and mark status','Clean and dedupe the lead sheet','Lead delivery summary and QA check']],
 ['Admin week','Admin',['Inbox triage: label, archive, flag','Manage calendar and book meetings','Update the records spreadsheet','Organize Google Drive folders','Weekly status report']],
 ['Job hunt week','Portfolio',['Update the portfolio','Apply to 5 VA jobs','Write 3 tailored proposals','Typing test practice','Learn a new tool for 30 minutes']]];
-const pad=n=>String(n).padStart(2,'0'),ds=(m,d)=>`${Y}-${pad(m+1)}-${pad(d)}`;
+const pad=n=>String(n).padStart(2,'0'),yr=m=>m<0?Y-1:Y,mo=m=>(m+12)%12,mkey=m=>`${yr(m)}-${pad(mo(m)+1)}`,ds=(m,d)=>`${mkey(m)}-${pad(d)}`,MR=[-1,0,1,2,3,4,5,6,7,8,9,10,11],inRange=k=>k>=`${Y-1}-12-01`&&k<=`${Y}-12-31`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const nd=new Date(),TODAY=`${nd.getFullYear()}-${pad(nd.getMonth()+1)}-${pad(nd.getDate())}`;
-const dim=m=>new Date(Y,m+1,0).getDate(),first=m=>new Date(Y,m,1).getDay();
+const dim=m=>new Date(yr(m),mo(m)+1,0).getDate(),first=m=>new Date(yr(m),mo(m),1).getDay();
 const fmt=s=>{const[,m,d]=s.split('-').map(Number);return `${MN[m-1].slice(0,3)} ${d}`};
 const fmtTime=t=>{if(!t)return'';let[h,mi]=t.split(':').map(Number);const ap=h<12?'AM':'PM';h=h%12||12;return `${h}:${pad(mi)} ${ap}`};
-const S={tasks:{},months:{},habits:{},meta:{},tpl:{},sheets:{},work:null,view:'calendar',m:nd.getFullYear()===Y?nd.getMonth():0,sel:null,edit:null};
+const S={tasks:{},months:{},habits:{},meta:{},tpl:{},sheets:{},work:null,view:'calendar',m:nd.getFullYear()===Y?nd.getMonth():(nd.getFullYear()===Y-1&&nd.getMonth()===11?-1:0),sel:null,edit:null};
 let db=null;const LS='planner2027';
 const COLS=['tasks','months','habits','meta','tpl','sheets'];
 
@@ -439,24 +450,24 @@ const col=t=>cats()[t.cat]||CATS.Other;
 const isLate=t=>t.status!=='Done'&&t.date<TODAY;
 
 function renderCal(){
- const m=S.m,bd=byDate();$('mtitle').textContent=`${MN[m]} ${Y}`;
+ const m=S.m,bd=byDate();$('mtitle').textContent=`${MN[mo(m)]} ${yr(m)}`;
  const cells=[];for(let i=0;i<first(m);i++)cells.push('<div class="day out"></div>');
  for(let d=1;d<=dim(m);d++){const k=ds(m,d),ts=bd[k]||[],hs=holOf(k),wd=(first(m)+d-1)%7;
   cells.push(`<div class="day${wd%6===0?' we':''}${k===TODAY?' today':''}${k===S.sel?' sel':''}" data-day="${k}" role="button" tabindex="0" aria-label="${fmt(k)}, ${ts.length} tasks"><b><span>${d}</span></b>${hs.map(holLine).join('')}<div class="cells">${ts.slice(0,3).map(t=>`<button class="chip${t.status==='Done'?' done':''}" style="--c:${col(t)}" data-id="${esc(t.id)}" title="${esc(t.title)}">${esc(t.title)}</button>`).join('')}</div>${ts.length>3?`<span class="more">+${ts.length-3} more</span>`:''}</div>`)}
  $('cal').innerHTML=cells.join('');
- const sel=S.sel&&+S.sel.slice(5,7)-1===m?S.sel:(TODAY.startsWith(`${Y}-${pad(m+1)}`)?TODAY:ds(m,1));
+ const sel=S.sel&&S.sel.startsWith(mkey(m))?S.sel:(TODAY.startsWith(mkey(m))?TODAY:ds(m,1));
  const ts=bd[sel]||[],hs=holOf(sel);
- $('dayp').innerHTML=`<h3>${new Date(Y,+sel.slice(5,7)-1,+sel.slice(8)).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</h3>${hs.length?`<div style="display:grid;gap:4px;margin-bottom:10px">${hs.map(holLine).join('')}</div>`:''}${ts.length?`<ul class="tl">${ts.map(li).join('')}</ul>`:'<p class="empty">Nothing planned yet.</p>'}<button class="ghost" style="margin-top:12px;width:100%" data-new="${sel}">+ Add task on ${fmt(sel)}</button>`;
+ $('dayp').innerHTML=`<h3>${new Date(+sel.slice(0,4),+sel.slice(5,7)-1,+sel.slice(8)).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</h3>${hs.length?`<div style="display:grid;gap:4px;margin-bottom:10px">${hs.map(holLine).join('')}</div>`:''}${ts.length?`<ul class="tl">${ts.map(li).join('')}</ul>`:'<p class="empty">Nothing planned yet.</p>'}<button class="ghost" style="margin-top:12px;width:100%" data-new="${sel}">+ Add task on ${fmt(sel)}</button>`;
  const mp=$('mplan');
  if(!mp.contains(document.activeElement)||mp.dataset.m!=m){
-  const k='m'+pad(m+1),mo=S.months[k]||{},mt=tasks().filter(t=>t.date.startsWith(`${Y}-${pad(m+1)}`)),dn=mt.filter(t=>t.status==='Done').length,hl=Object.keys(HOL).filter(d=>d.startsWith(pad(m+1))).sort().flatMap(d=>holOf(Y+'-'+d).map(x=>[d,x]));
+  const k='m'+pad(m+1),mx=S.months[k]||{},mt=tasks().filter(t=>t.date.startsWith(mkey(m))),dn=mt.filter(t=>t.status==='Done').length,hl=Array.from({length:dim(m)},(_,i)=>ds(m,i+1)).flatMap(k=>holOf(k).map(x=>[k.slice(5),x]));
   mp.dataset.m=m;
-  mp.innerHTML=`<h3>${MN[m]} plan</h3>
+  mp.innerHTML=`<h3>${MN[mo(m)]}${m<0?' '+yr(m):''} plan</h3>
   <div><label>Progress: ${dn} of ${mt.length} done</label><div class="bar"><i style="width:${mt.length?dn/mt.length*100:0}%"></i></div></div>
-  <div><label for="m-focus">Monthly focus</label><input id="m-focus" data-mf="focus" value="${esc(mo.focus)}" placeholder="One thing that matters most"></div>
-  <div><label for="m-goals">Goals</label><textarea id="m-goals" data-mf="goals" rows="3" placeholder="One per line">${esc(mo.goals)}</textarea></div>
-  <div><label for="m-notes">Notes</label><textarea id="m-notes" data-mf="notes" rows="3">${esc(mo.notes)}</textarea></div>
-  <div><label>Holidays and occasions</label>${hl.length?`<ul class="tl">${hl.map(([d,x])=>`<li class="hli ${x.c}"><span class="tt">${FLAG[x.c]}${esc(x.n)}<small>${fmt(Y+'-'+d)}${HT[x.c]?' · '+HT[x.c]+' holiday':' · Occasion'}</small></span></li>`).join('')}</ul>`:'<p class="empty">None this month.</p>'}</div>`}
+  <div><label for="m-focus">Monthly focus</label><input id="m-focus" data-mf="focus" value="${esc(mx.focus)}" placeholder="One thing that matters most"></div>
+  <div><label for="m-goals">Goals</label><textarea id="m-goals" data-mf="goals" rows="3" placeholder="One per line">${esc(mx.goals)}</textarea></div>
+  <div><label for="m-notes">Notes</label><textarea id="m-notes" data-mf="notes" rows="3">${esc(mx.notes)}</textarea></div>
+  <div><label>Holidays and occasions</label>${hl.length?`<ul class="tl">${hl.map(([d,x])=>`<li class="hli ${x.c}"><span class="tt">${FLAG[x.c]}${esc(x.n)}<small>${fmt(yr(m)+'-'+d)}${HT[x.c]?' · '+HT[x.c]+' holiday':' · Occasion'}</small></span></li>`).join('')}</ul>`:'<p class="empty">None this month.</p>'}</div>`}
 }
 const li=t=>`<li class="${t.status==='Done'?'done':''}" style="--c:${col(t)}"><input type="checkbox" class="ck" data-tog="${esc(t.id)}" ${t.status==='Done'?'checked':''} aria-label="Mark done"><button class="tt" data-id="${esc(t.id)}">${esc(t.title)}<small>${[fmtTime(t.time),t.cat,t.pri].filter(Boolean).map(esc).join(' · ')}</small></button><button class="x ws${S.sheets[t.id]?' on':''}" type="button" data-ws="${esc(t.id)}" aria-label="Open workspace" title="Workspace">▦</button></li>`;
 
@@ -465,7 +476,7 @@ function renderTasks(){
  const wk=new Date(nd);wk.setDate(nd.getDate()+7);const wks=`${wk.getFullYear()}-${pad(wk.getMonth()+1)}-${pad(wk.getDate())}`;
  const st=[['Total tasks',all.length],['Done',all.filter(t=>t.status==='Done').length],['In progress',all.filter(t=>t.status==='In progress').length],['Next 7 days',all.filter(t=>t.status!=='Done'&&t.date>=TODAY&&t.date<=wks).length],['Overdue',all.filter(isLate).length,1]];
  $('stats').innerHTML=st.map(([l,n,h])=>`<div class="stat${h&&n?' hot':''}"><b>${n}</b><span>${l}</span></div>`).join('');
- const f=all.filter(t=>(!q||(t.title+' '+(t.notes||'')).toLowerCase().includes(q))&&(!fm||t.date.slice(5,7)===fm)&&(!fc||t.cat===fc)&&(!fs||(fs==='late'?isLate(t):t.status===fs)));
+ const f=all.filter(t=>(!q||(t.title+' '+(t.notes||'')).toLowerCase().includes(q))&&(!fm||t.date.startsWith(fm))&&(!fc||t.cat===fc)&&(!fs||(fs==='late'?isLate(t):t.status===fs)));
  $('tlist').innerHTML=all.length?(f.length?`<div class="scroll"><table class="stack"><thead><tr><th>Done</th><th>Task</th><th>Date</th><th>Category</th><th>Priority</th><th>Status</th><th></th></tr></thead><tbody>${f.map(t=>`<tr class="${t.status==='Done'?'done':''}"><td><input type="checkbox" class="ck" data-tog="${esc(t.id)}" ${t.status==='Done'?'checked':''} aria-label="Mark done"></td><td><button class="tt" data-id="${esc(t.id)}">${esc(t.title)}${t.notes?`<small>${esc(t.notes)}</small>`:''}</button></td><td class="${isLate(t)?'late':''}">${fmt(t.date)}${t.time?' · '+fmtTime(t.time):''}</td><td><span class="tag" style="--c:${col(t)}">${esc(t.cat)}</span></td><td><span class="tag pr-${esc(t.pri)}">${esc(t.pri)}</span></td><td><select data-st="${esc(t.id)}" aria-label="Status">${['To do','In progress','Done'].map(s=>`<option${s===t.status?' selected':''}>${s}</option>`).join('')}</select></td><td><button class="x ws${S.sheets[t.id]?' on':''}" type="button" data-ws="${esc(t.id)}" aria-label="Open workspace" title="Workspace">▦</button><button class="x" data-del="${esc(t.id)}" aria-label="Delete task">✕</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No tasks match these filters.</p>')
  :`<div class="card" style="text-align:center;padding:40px 18px"><h2>Your 2027 starts here</h2><p class="empty" style="margin:8px 0 16px">Add your first task. It shows up on the calendar right away.</p><button class="pri" data-new="">+ Add your first task</button></div>`;
 }
@@ -473,7 +484,7 @@ function renderTasks(){
 function renderYear(){
  const bd=byDate(),ae=document.activeElement;
  for(const el of document.querySelectorAll('[data-meta]'))if(el!==ae)el.value=(S.meta.year||{})[el.dataset.meta]||'';
- $('ygrid').innerHTML=MN.map((n,m)=>{const mt=tasks().filter(t=>t.date.slice(5,7)===pad(m+1)),dn=mt.filter(t=>t.status==='Done').length,fo=(S.months['m'+pad(m+1)]||{}).focus;
+ $('ygrid').innerHTML=MR.map(m=>{const n=MN[mo(m)]+(m<0?' '+yr(m):'');const mt=tasks().filter(t=>t.date.startsWith(mkey(m))),dn=mt.filter(t=>t.status==='Done').length,fo=(S.months['m'+pad(m+1)]||{}).focus;
   let c='';for(let i=0;i<first(m);i++)c+='<span></span>';
   for(let d=1;d<=dim(m);d++){const k=ds(m,d);c+=`<span class="${bd[k]?'has ':''}${(x=>x.length?(x.some(y=>y.c==='ph')&&x.some(y=>y.c==='us')?'hboth ':x.some(y=>y.c==='ph')?'hph ':x.some(y=>y.c==='us')?'hus ':'hoc '):'')(holOf(k))}${k===TODAY?'td':''}" ${holOf(k).length?`title="${esc(holOf(k).map(x=>(HT[x.c]?HT[x.c]+': ':'')+x.n).join(' / '))}"`:''}>${d}</span>`}
   return `<button class="card mini" data-go="${m}"><h3>${n}<small>${dn}/${mt.length} done</small></h3><div class="g7">${'SMTWTFS'.split('').map(x=>`<span style="color:var(--mute);font-weight:700">${x}</span>`).join('')}${c}</div><div class="bar"><i style="width:${mt.length?dn/mt.length*100:0}%"></i></div>${fo?`<p class="empty" style="margin-top:8px">Focus: ${esc(fo)}</p>`:''}</button>`}).join('');
@@ -481,7 +492,7 @@ function renderYear(){
 
 function renderHabits(){
  const m=S.m,n=dim(m),hs=Object.entries(S.habits).sort((a,b)=>(a[1].made||0)-(b[1].made||0));
- $('htitle').textContent=`${MN[m]} habits`;
+ $('htitle').textContent=`${MN[mo(m)]}${m<0?' '+yr(m):''} habits`;
  $('hgrid').innerHTML=hs.length?`<table class="hb"><thead><tr><th>Habit</th>${Array.from({length:n},(_,i)=>`<th>${i+1}</th>`).join('')}<th>Total</th><th></th></tr></thead><tbody>${hs.map(([id,h])=>{const ch=h.checks||{};let c=0;const cells=Array.from({length:n},(_,i)=>{const k=ds(m,i+1),on=!!ch[k];if(on)c++;return `<td><button class="hx" data-hb="${esc(id)}" data-k="${k}" aria-pressed="${on}" aria-label="${esc(h.name)} on ${fmt(k)}"></button></td>`}).join('');return `<tr><td>${esc(h.name)}</td>${cells}<td><b>${c}</b>/${n}</td><td><button class="x" data-hdel="${esc(id)}" aria-label="Delete habit">✕</button></td></tr>`}).join('')}</tbody></table>`:'<p class="empty">No habits yet. Add one below, then tick a box each day you do it.</p>';
 }
 
@@ -498,7 +509,7 @@ function renderHero(){
 }
 function renderKey(){const L=[['ph','PH holidays'],['us','US holidays'],['oc','Occasions']];for(const el of document.querySelectorAll('.hkey'))el.innerHTML=L.map(([c,l])=>`<button type="button" class="hk ${c}" data-hv="${c}" aria-pressed="${HV[c]}">${FLAG[c]||'<i></i>'}${l}</button>`).join('')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hv]');if(!b)return;HV[b.dataset.hv]=!HV[b.dataset.hv];try{localStorage.setItem('planner2027-hv',JSON.stringify(HV))}catch{}render()});
-function render(){renderKey();renderHero();
+function render(){renderKey();if(typeof SKP!=='undefined')applySkin();renderHero();
  for(const a of $('nav').children)a.toggleAttribute('aria-current',a.hash==='#'+S.view);
  for(const v of ['calendar','tasks','year','habits','clock','toolkit','work'])$('v-'+v).hidden=v!==S.view;
  if(S.view==='calendar')renderCal();else if(S.view==='tasks')renderTasks();else if(S.view==='year')renderYear();else if(S.view==='clock')renderClock();else if(S.view==='toolkit')renderToolkit();else if(S.view==='work')renderWork();else renderHabits();
@@ -509,11 +520,11 @@ function route(){const h=location.hash.slice(1);S.view=['calendar','tasks','year
 // dialog
 function fillCats(){const o=Object.keys(cats()).map(c=>`<option>${esc(c)}</option>`).join('');for(const[id,pre]of[['f-cat',''],['fc','<option value="">All categories</option>'],['ttc','']]){const el=$(id),v=el.value;el.innerHTML=pre+o;if(v)el.value=v}}
 fillCats();
-$('fm').innerHTML='<option value="">All months</option>'+MN.map((n,i)=>`<option value="${pad(i+1)}">${n}</option>`).join('');
+$('fm').innerHTML='<option value="">All months</option>'+MR.map(m=>`<option value="${mkey(m)}">${MN[mo(m)]} ${yr(m)}</option>`).join('');
 function openTask(id,date,tp){
  const t=id?S.tasks[id]:tp||null;S.edit=id||null;fillCats();fillTpl();$('tplw').hidden=!!id;
  $('dtitle').textContent=id?'Edit task':'New task';
- $('f-title').value=t?.title||'';$('f-date').value=t?.date||date||S.sel||(TODAY.startsWith(String(Y))?TODAY:ds(S.m,1));
+ $('f-title').value=t?.title||'';$('f-date').value=t?.date||date||S.sel||(inRange(TODAY)?TODAY:ds(S.m,1));
  $('f-time').value=t?.time||'';$('f-cat').value=t?.cat||'Work';$('f-pri').value=t?.pri||'Medium';$('f-st').value=t?.status||'To do';$('f-notes').value=t?.notes||'';$('f-rep').value='';
  $('repw').hidden=!!id;$('fdel').hidden=!id;$('fws').hidden=!id;$('f-tpl').value='';$('dlg').showModal();$('f-title').focus();
 }
@@ -523,8 +534,8 @@ $('tf').addEventListener('submit',e=>{
  if(S.edit)put('tasks',S.edit,{...S.tasks[S.edit],...base});
  else{const rep=$('f-rep').value,dates=[date];
   if(rep){const[,mm,dd]=date.split('-').map(Number);
-   if(rep==='w'){const d=new Date(Y,mm-1,dd);for(;;){d.setDate(d.getDate()+7);if(d.getFullYear()!==Y)break;dates.push(`${Y}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`)}}
-   else for(let m=mm;m<12;m++)if(dd<=dim(m))dates.push(ds(m,dd))}
+   if(rep==='w'){const d=new Date(+date.slice(0,4),mm-1,dd);for(;;){d.setDate(d.getDate()+7);if(d.getFullYear()>Y)break;dates.push(`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`)}}
+   else for(let m=date.startsWith(String(Y-1))?0:mm;m<12;m++)if(dd<=dim(m))dates.push(ds(m,dd))}
   for(const d of dates)put('tasks',uid(),{...base,date:d,made:Date.now()});
   if(dates.length>1)toast(`Added ${dates.length} tasks`)}
  S.sel=date;S.m=+date.slice(5,7)-1;$('dlg').close();
@@ -534,7 +545,7 @@ function fillTpl(){$('f-tpl').innerHTML='<option value="">None</option>'+allTpl(
 const getTpl=v=>{const[g,i]=v.split(':').map(Number);return allTpl()[g]?.[1][i]};
 $('f-tpl').addEventListener('change',e=>{const x=getTpl(e.target.value);if(!x)return;$('f-title').value=x.title;$('f-cat').value=x.cat;$('f-pri').value=x.pri||'Medium';$('f-notes').value=x.notes||''});
 function renderToolkit(){
- const tkd=$('tkd');if(!tkd.value)tkd.value=S.sel||(TODAY.startsWith(String(Y))?TODAY:ds(S.m,1));
+ const tkd=$('tkd');if(!tkd.value)tkd.value=S.sel||(inRange(TODAY)?TODAY:ds(S.m,1));
  $('tklib').innerHTML=allTpl().map(([g,it],gi)=>`<div class="tg"><h3>${esc(g)}</h3>${it.length?`<div class="tps">${it.map((x,i)=>`<div class="tpw"><button class="tp" type="button" data-tp="${gi}:${i}" style="--c:${col(x)}">${esc(x.title)}<small>${esc(x.cat)} · ${esc(x.pri||'Medium')}</small></button>${x.id?`<button class="x" type="button" data-tpdel="${esc(x.id)}" aria-label="Delete template">✕</button>`:''}</div>`).join('')}</div>`:'<p class="empty">Templates you save on the right show up here.</p>'}</div>`).join('');
  $('tkrt').innerHTML=RT.map(([n,c,d],i)=>`<button class="tp" type="button" data-rt="${i}" style="--c:${col({cat:c})}">${esc(n)}<small>${d.length} tasks · ${esc(c)}</small></button>`).join('');
  const cl=S.meta.cats?.list||[];$('tcl').innerHTML=cl.length?cl.map(([n,c],i)=>`<span class="tag" style="--c:${esc(c)}">${esc(n)} <button class="x" type="button" data-cdel="${i}" aria-label="Delete category ${esc(n)}" style="width:28px;height:28px">✕</button></span>`).join(''):'<p class="empty">Your own categories show up here and in every category list.</p>';
@@ -544,7 +555,7 @@ document.addEventListener('click',e=>{let b;
  if(b=e.target.closest('[data-tp]')){const x=getTpl(b.dataset.tp);if(x)openTask(null,$('tkd').value,{...x,status:'To do'})}
  else if(b=e.target.closest('[data-tpdel]')){const id=b.dataset.tpdel,x=S.tpl[id];del('tpl',id);toast('Template deleted',()=>put('tpl',id,x))}
  else if(b=e.target.closest('[data-rt]')){const[n,c,d]=RT[+b.dataset.rt],v=$('tkd').value;if(!v)return;const[yy,mm,dd]=v.split('-').map(Number),base=new Date(yy,mm-1,dd);base.setDate(base.getDate()-((base.getDay()+6)%7));const ids=[];
-  d.forEach((title,i)=>{const x=new Date(base);x.setDate(base.getDate()+i);if(x.getFullYear()!==Y)return;const id=uid();ids.push(id);put('tasks',id,{title,date:`${Y}-${pad(x.getMonth()+1)}-${pad(x.getDate())}`,time:'',cat:c,pri:'Medium',status:'To do',notes:'',made:Date.now()})});
+  d.forEach((title,i)=>{const x=new Date(base);x.setDate(base.getDate()+i);const xs=`${x.getFullYear()}-${pad(x.getMonth()+1)}-${pad(x.getDate())}`;if(!inRange(xs))return;const id=uid();ids.push(id);put('tasks',id,{title,date:xs,time:'',cat:c,pri:'Medium',status:'To do',notes:'',made:Date.now()})});
   toast(`Added ${ids.length} tasks: ${n}`,()=>ids.forEach(id=>del('tasks',id)))}
  else if(b=e.target.closest('[data-cdel]')){const l=(S.meta.cats?.list||[]).slice(),old=l.slice();l.splice(+b.dataset.cdel,1);put('meta','cats',{list:l});toast('Category deleted',()=>put('meta','cats',{list:old}))}
 });
@@ -556,7 +567,7 @@ $('fdel').onclick=()=>{const id=S.edit,t=S.tasks[id];$('dlg').close();del('tasks
 // events
 document.addEventListener('click',e=>{
  const g=s=>e.target.closest(s);let el;
- if(el=g('[data-act]')){S.m=(S.m+(el.dataset.act==='next'?1:11))%12;S.sel=null;render();return}
+ if(el=g('[data-act]')){S.m=el.dataset.act==='next'?(S.m>=11?-1:S.m+1):(S.m<=-1?11:S.m-1);S.sel=null;render();return}
  if(el=g('[data-id]')){e.stopPropagation();openTask(el.dataset.id);return}
  if(el=g('[data-new]')){openTask(null,el.dataset.new);return}
  if(el=g('[data-day]')){S.sel=el.dataset.day;render();return}
@@ -716,13 +727,17 @@ document.addEventListener('paste',e=>{const t=e.target;if(t.dataset?.r===undefin
  wsSave(S.work,d,1);$('wbody').dataset.wid='';t.blur();render();toast(`Pasted ${lines.length} rows`)});
 document.addEventListener('keydown',e=>{const t=e.target;if(e.key!=='Enter'||t.dataset?.r===undefined||!t.closest('#wbody'))return;e.preventDefault();const n=document.querySelector(`#wbody [data-r="${+t.dataset.r+1}"][data-c="${t.dataset.c}"]`);n?n.focus():$('wrow').click()});
 // themes
-const SK={meadow:'Meadow',lake:'Lake',snow:'Swiss blossom',glow:'Alpenglow',night:'Edelweiss'};
-function skin(k){if(!SK[k])k='meadow';document.documentElement.dataset.skin=k;$('skn').textContent=SK[k];const sb=document.querySelector(`#thp [data-skin="${k}"]`);if(sb)$('thsw').setAttribute('style',sb.getAttribute('style'));for(const b of document.querySelectorAll('[data-skin]'))if(b.tagName==='BUTTON')b.setAttribute('aria-pressed',b.dataset.skin===k);try{localStorage.setItem(LS+'-skin',k)}catch{}}
+const SK={auto:'Auto',spring:'Spring',summer:'Summer',autumn:'Autumn',winter:'Winter',dark:'Night'};
+const PH={'-1':'season-winter',0:'matterhorn',1:'season-night',2:'lauter',3:'season-spring',4:'bachalp',5:'oeschinen',6:'iseltwald',7:'season-summer',8:'lucerne',9:'season-autumn',10:'contact-brienz',11:'season-winter'};
+const seasonOf=m=>{const x=mo(m);return x<2||x===11?'winter':x<5?'spring':x<8?'summer':'autumn'};
+let SKP='auto';
+function applySkin(){const k=SKP==='auto'?seasonOf(S.m):SKP,R=document.documentElement;if(R.dataset.skin!==k)R.dataset.skin=k;$('skn').textContent=SKP==='auto'?'Auto · '+SK[k]:SK[k];const sb=document.querySelector(`#thp [data-skin="${k}"]`);if(sb)$('thsw').setAttribute('style',sb.getAttribute('style'));$('hero').style.setProperty('--ph',`url("img/${PH[S.m]}.jpg")`)}
+function skin(k){if(!SK[k])k='auto';SKP=k;for(const b of document.querySelectorAll('#thp [data-skin]'))b.setAttribute('aria-pressed',b.dataset.skin===k);try{localStorage.setItem(LS+'-skin',k)}catch{}applySkin()}
 const thClose=()=>{$('thp').hidden=true;$('thb').setAttribute('aria-expanded','false')};
 $('thb').onclick=e=>{e.stopPropagation();const o=$('thp').hidden;$('thp').hidden=!o;$('thb').setAttribute('aria-expanded',o)};
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-skin]');if(b){skin(b.dataset.skin);thClose();$('thb').focus()}else if(!e.target.closest('#thp'))thClose()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('thp').hidden){thClose();$('thb').focus()}});
-let sk0='meadow';try{sk0=localStorage.getItem(LS+'-skin')||sk0}catch{}skin(sk0);
+let sk0='auto';try{sk0=localStorage.getItem(LS+'-skin')||sk0}catch{}skin(sk0);
 // boot
 loadLocal();route();tick(true);
 const lt=setTimeout(()=>{if(!db)setStatus('Saved in this browser only')},10000);
@@ -734,6 +749,181 @@ else cu('db').then(d=>{
  for(const c of COLS)db.collection(c).onSnapshot(snap=>{const o={};for(const x of snap.docs)o[x.id]=x.data();S[c]=o;if(++got>=COLS.length){clearTimeout(lt);setStatus('Synced · saves automatically')}render()},err=>setStatus('Sync problem: '+(err?.message||err)));
 }).catch(()=>{clearTimeout(lt);setStatus('Saved in this browser only')});
 }
+</script>
+<script>
+/* The Task Meadow · seasonal falling effects, site-wide
+   spring: blossom petals · summer: floating sun motes · autumn: leaves · winter: snow · night: fireflies.
+   Like the hero, the cursor is the wind: nearby particles are pushed and swirled, a quick flick throws
+   a gust, a click on an empty spot tosses a handful, and at night the fireflies drift toward it.
+   Light on purpose: one canvas, a few dozen particles, paused when the tab is hidden.
+   Off by default for prefers-reduced-motion; visitors can switch it in the theme picker. */
+(function () {
+  "use strict";
+  var root = document.documentElement, KEY = "planner-fx";
+  var reduce = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  function enabled() { var v = null; try { v = localStorage.getItem(KEY); } catch (e) {} return v ? v === "on" : !reduce; }
+
+  var cv = document.createElement("canvas"); cv.id = "seasonFx"; cv.setAttribute("aria-hidden", "true");
+  document.body.appendChild(cv);
+  var ctx = cv.getContext("2d"), W = 0, H = 0, dpr = 1, parts = [], mode = "", raf = 0, last = 0;
+
+  var CFG = {
+    spring: { n: 26, colors: ["#f7b6c8", "#fbd3de", "#f39ab4", "#fff0f4"] },
+    summer: { n: 28, colors: ["#ffd75e", "#ffe9a3", "#ffc23d"] },
+    autumn: { n: 20, colors: ["#d2691e", "#c0392b", "#e0a03a", "#a0522d", "#b5651d"] },
+    winter: { n: 70, colors: ["#ffffff"] },
+    dark: { n: 26, colors: ["#ffe98a", "#fff2b0", "#d8ff9a"] }
+  };
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+
+  function resize() {
+    dpr = 1;
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function make(top) {
+    var c = CFG[mode], p = { c: c.colors[(Math.random() * c.colors.length) | 0], x: rnd(0, W), ph: rnd(0, 6.28), rot: rnd(0, 6.28), wx: 0, wy: 0, life: Infinity };
+    if (mode === "spring") { p.s = rnd(5, 9); p.vy = rnd(22, 42); p.vx = rnd(8, 22); p.sw = rnd(14, 30); p.vr = rnd(-1.4, 1.4); }
+    else if (mode === "autumn") { p.s = rnd(8, 14); p.vy = rnd(30, 55); p.vx = rnd(-6, 14); p.sw = rnd(20, 45); p.vr = rnd(-2, 2); }
+    else if (mode === "winter") { p.s = rnd(1.2, 3.6); p.vy = rnd(18, 48); p.vx = rnd(-6, 6); p.sw = rnd(6, 18); p.vr = 0;
+      if (Math.random() < .4) { p.cr = true; p.s = rnd(4.5, 9); p.vy = rnd(16, 34); p.vr = rnd(-.9, .9); } }
+    else if (mode === "dark") { p.s = rnd(1.6, 2.8); p.vy = rnd(-6, 6); p.vx = rnd(-6, 6); p.sw = rnd(10, 22); p.vr = 0; p.tw = rnd(2, 4); }
+    else { p.s = rnd(1.5, 3.2); p.vy = -rnd(6, 16); p.vx = rnd(-4, 4); p.sw = rnd(8, 20); p.vr = 0; p.tw = rnd(1, 3); }
+    p.y = top ? (p.vy > 0 ? -20 : H + 20) : rnd(0, H);
+    if (mode === "dark" && top) { p.y = rnd(0, H); p.x = Math.random() < .5 ? -10 : W + 10; }
+    return p;
+  }
+
+  function petal(p) {
+    ctx.fillStyle = p.c; ctx.beginPath();
+    ctx.ellipse(0, 0, p.s, p.s * .55, 0, 0, 6.283); ctx.fill();
+  }
+  function leaf(p) {
+    var s = p.s; ctx.fillStyle = p.c; ctx.beginPath();
+    ctx.moveTo(0, -s); ctx.quadraticCurveTo(s * .9, -s * .2, 0, s); ctx.quadraticCurveTo(-s * .9, -s * .2, 0, -s); ctx.fill();
+    ctx.strokeStyle = "rgba(80,40,10,.35)"; ctx.lineWidth = .8; ctx.beginPath(); ctx.moveTo(0, -s * .8); ctx.lineTo(0, s * 1.15); ctx.stroke();
+  }
+  function crystal(c, r) { // six-armed snowflake with little side branches
+    c.beginPath();
+    for (var a = 0; a < 6; a++) {
+      var ca = Math.cos(a * 1.0472), sa = Math.sin(a * 1.0472), bx = ca * r * .55, by = sa * r * .55, b = r * .3;
+      c.moveTo(0, 0); c.lineTo(ca * r, sa * r);
+      c.moveTo(bx, by); c.lineTo(bx + Math.cos(a * 1.0472 + .7) * b, by + Math.sin(a * 1.0472 + .7) * b);
+      c.moveTo(bx, by); c.lineTo(bx + Math.cos(a * 1.0472 - .7) * b, by + Math.sin(a * 1.0472 - .7) * b);
+    }
+    c.stroke();
+  }
+  function flake(p) {
+    if (p.cr) { ctx.strokeStyle = "rgba(255,255,255,.95)"; ctx.lineWidth = 1.4; ctx.lineCap = "round"; crystal(ctx, p.s); ctx.strokeStyle = "rgba(120,160,200,.35)"; ctx.lineWidth = .6; crystal(ctx, p.s * .98); return; }
+    ctx.fillStyle = "rgba(255,255,255,.95)"; ctx.strokeStyle = "rgba(100,140,180,.35)"; ctx.lineWidth = .8;
+    ctx.beginPath(); ctx.arc(0, 0, p.s, 0, 6.283); ctx.fill(); ctx.stroke();
+  }
+  function mote(p, t) {
+    var a = .45 + .45 * Math.sin(t * p.tw + p.ph);
+    ctx.globalAlpha = a; ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(0, 0, p.s, 0, 6.283); ctx.fill();
+    ctx.globalAlpha = a * .25; ctx.beginPath(); ctx.arc(0, 0, p.s * 2.6, 0, 6.283); ctx.fill(); ctx.globalAlpha = 1;
+  }
+
+  var heroOn = false, hero = document.getElementById("seasonStage");
+  if (hero && "IntersectionObserver" in window) new IntersectionObserver(function (es) { heroOn = es[0].isIntersecting; if (heroOn) ctx.clearRect(0, 0, W, H); }).observe(hero);
+  function frame(now) {
+    raf = requestAnimationFrame(frame);
+    if (heroOn) { last = 0; return; }
+    var dt = Math.min((now - (last || now)) / 1000, .05); last = now;
+    var t = now / 1000;
+    ctx.clearRect(0, 0, W, H);
+    var k = dt * 60, R = 160, fly = mode === "dark";
+    ptr.vx *= Math.pow(.9, k); ptr.vy *= Math.pow(.9, k);
+    for (var i = parts.length - 1; i >= 0; i--) {
+      var p = parts[i];
+      // the cursor is the wind
+      if (ptr.on) {
+        var dx = p.x - ptr.x, dy = p.y - ptr.y, d2 = dx * dx + dy * dy;
+        if (d2 < R * R) {
+          var d = Math.sqrt(d2) || 1, f = 1 - d / R;
+          if (fly) { p.wx -= dx / d * f * 7 * k; p.wy -= dy / d * f * 7 * k; }
+          else { p.wx += (dx / d * f * 66 + ptr.vx * f * 5.4) * k; p.wy += (dy / d * f * 66 + ptr.vy * f * 5.4) * k; p.vr += (Math.random() - .5) * f * 3 * k; }
+        }
+      }
+      var damp = Math.pow(fly ? .96 : .975, k); p.wx *= damp; p.wy *= damp;
+      p.y += (p.vy + p.wy) * dt; p.x += (p.vx + p.wx + Math.sin(t + p.ph) * p.sw) * dt; p.rot += p.vr * dt;
+      if (p.life !== Infinity && (p.life -= dt) <= 0) { parts.splice(i, 1); continue; }
+      if (p.y > H + 30 || p.y < -60 || p.x > W + 40 || p.x < -40) {
+        if (fly) { p.x = (p.x + W) % W; p.y = (p.y + H) % H; }
+        else if (p.life === Infinity) { parts[i] = make(true); continue; } else { parts.splice(i, 1); continue; }
+      }
+      ctx.save(); ctx.translate(p.x, p.y);
+      if (p.life !== Infinity && p.life < 1) ctx.globalAlpha = p.life;
+      if (mode === "summer" || fly) mote(p, t);
+      else {
+        ctx.rotate(p.rot);
+        if (mode === "spring") { ctx.scale(1, .6 + .4 * Math.abs(Math.sin(t * 1.6 + p.ph))); petal(p); }
+        else if (mode === "autumn") { ctx.scale(.55 + .45 * Math.abs(Math.cos(t * 1.2 + p.ph)), 1); leaf(p); }
+        else flake(p);
+      }
+      ctx.restore(); ctx.globalAlpha = 1;
+    }
+  }
+
+  // ---------- wind from the cursor, gusts and handfuls ----------
+  var ptr = { x: -9999, y: -9999, vx: 0, vy: 0, on: false, t: 0 };
+  function toss(x, y, n, vx, vy) {
+    if (!mode || parts.length > 260) return;
+    for (var j = 0; j < n; j++) {
+      var p = make(false); p.x = x + rnd(-14, 14); p.y = y + rnd(-14, 14); p.life = rnd(2.6, 4.2);
+      p.wx = (vx || 0) * rnd(15, 33) + rnd(-260, 260); p.wy = (vy || 0) * rnd(15, 33) + rnd(-300, 80);
+      parts.push(p);
+    }
+  }
+  document.addEventListener("pointermove", function (e) {
+    var now = performance.now();
+    if (ptr.on) { var sp = Math.max(1, now - ptr.t) / 16.7; ptr.vx = (e.clientX - ptr.x) / sp; ptr.vy = (e.clientY - ptr.y) / sp; }
+    ptr.x = e.clientX; ptr.y = e.clientY; ptr.on = true; ptr.t = now;
+    var speed = Math.abs(ptr.vx) + Math.abs(ptr.vy);
+    if (speed > 16 && !heroOn && mode !== "dark") toss(ptr.x, ptr.y, Math.min(3, Math.floor(speed / 14)), ptr.vx * .03, ptr.vy * .03);
+  }, { passive: true });
+  document.documentElement.addEventListener("mouseleave", function () { ptr.on = false; ptr.x = ptr.y = -9999; });
+  document.addEventListener("pointerdown", function (e) {
+    if (heroOn || !mode || e.button > 0) return;
+    if (e.target.closest && e.target.closest("a, button, input, textarea, select, label, [role='button'], .iac-p, .tg-stage, #seasonStage, .ks-tile")) return;
+    toss(e.clientX, e.clientY, 16, 0, 0);
+  }, { passive: true });
+
+  function stop() { cancelAnimationFrame(raf); raf = 0; last = 0; ctx.clearRect(0, 0, W, H); }
+  function start() {
+    var t = root.getAttribute("data-skin");
+    stop(); parts = [];
+    mode = CFG[t] && enabled() ? t : "";
+    cv.style.display = mode ? "" : "none";
+    if (!mode) return;
+    var n = Math.round(CFG[mode].n * (W < 760 ? .5 : 1));
+    for (var i = 0; i < n; i++) parts.push(make(false));
+    if (!document.hidden) raf = requestAnimationFrame(frame);
+  }
+
+  resize(); start();
+  window.addEventListener("resize", function () { resize(); });
+  document.addEventListener("visibilitychange", function () { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else if (mode && !raf) { last = 0; raf = requestAnimationFrame(frame); } });
+  new MutationObserver(start).observe(root, { attributes: true, attributeFilter: ["data-skin"] });
+
+  // on/off switch at the bottom of the theme picker
+  var pick = document.getElementById("thp");
+  if (pick) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "tp-fx"; b.setAttribute("role", "switch");
+    b.innerHTML = '<span>Seasonal effects</span><span class="tp-sw2" aria-hidden="true"></span>';
+    var sync = function () { b.setAttribute("aria-checked", enabled() ? "true" : "false"); };
+    b.addEventListener("click", function (e) {
+      e.stopPropagation();
+      try { localStorage.setItem(KEY, enabled() ? "off" : "on"); } catch (er) {}
+      sync(); start();
+    });
+    pick.appendChild(b); sync();
+  }
+})();
+
 </script>
 </body>
 </html>
