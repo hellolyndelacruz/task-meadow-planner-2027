@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2027 Planner</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='4' y='8' width='56' height='52' rx='10' fill='%23fcf3e3' stroke='%234e6a36' stroke-width='4'/><path d='M4 18a10 10 0 0 1 10-10h36a10 10 0 0 1 10 10v6H4z' fill='%234e6a36'/><rect x='16' y='2' width='7' height='14' rx='3.5' fill='%232c3323'/><rect x='41' y='2' width='7' height='14' rx='3.5' fill='%232c3323'/><circle cx='45' cy='35' r='6' fill='%23e3a94f'/><path d='M9 56l15-20 8 10 7-7 16 17z' fill='%234e6a36'/></svg>">
-<meta name="claude:search" content="An editable 2027 year planner website with five switchable pastel Swiss alpine themes (sage meadow, baby-blue lake, pink Swiss blossom, peach alpenglow, lavender edelweiss) and a dashboard header over a mountain silhouette showing yearly progress, open and overdue tasks and what is next. Add tasks in a task list and they appear on a monthly calendar automatically; plan monthly focus, goals and notes, track habits by day, and see the whole year at a glance with holidays and progress. Philippine and US holidays are marked with small PH and US flags in different colours and can be toggled. On the claude.ai version, Google Calendar events show on the calendar and a button syncs the month's tasks into Google Calendar. A Google Calendar tab embeds the full calendar on the website version. A Google Calendar button opens the calendar, and each task has an Add to Google Calendar link. Interview tasks keep the company, position, stage, meeting link, interviewer, rate, source and their time zone, with the time converted. Each task can open a workspace: a built-in sheet (lead list, content calendar, checklist) with paste from Google Sheets, copy back out, a linked Google Sheet, and an Open Buffer button on social media sheets. A VA toolkit offers ready-made tasks for lead generation, social media, admin and support work, weekly routines, and custom templates and categories. It covers December 2026 to December 2027, and each month shows a real Swiss landscape photo with seasonal themes and falling petals, leaves, snow or fireflies. It also has an editable world clock with time zone codes such as EST and PST, quick-add presets, a time zone converter slider and work-hour strips, and a focus timer. Similar to a digital planner, bullet journal or agenda.">
+<meta name="claude:search" content="An editable 2027 year planner website with five switchable pastel Swiss alpine themes (sage meadow, baby-blue lake, pink Swiss blossom, peach alpenglow, lavender edelweiss) and a dashboard header over a mountain silhouette showing yearly progress, open and overdue tasks and what is next. Add tasks in a task list and they appear on a monthly calendar automatically; plan monthly focus, goals and notes, track habits by day, and see the whole year at a glance with holidays and progress. Philippine and US holidays are marked with small PH and US flags in different colours and can be toggled. On the claude.ai version, Google Calendar events show on the calendar and a button syncs the month's tasks into Google Calendar. A Google Calendar tab embeds the full calendar on the website version. A Google Calendar button opens the calendar, and each task has an Add to Google Calendar link. Interview tasks keep the company, position, stage, meeting link, interviewer, rate, source and their time zone, with the time converted. Each task can open a workspace: a built-in sheet (lead list, content calendar, checklist) with paste from Google Sheets, copy back out, a linked Google Sheet, and an Open Buffer button on social media sheets. A VA toolkit offers ready-made tasks for lead generation, social media, admin and support work, weekly routines, and custom templates and categories. It covers November 2026 to December 2027, and each month shows a real Swiss landscape photo with seasonal themes and falling petals, leaves, snow or fireflies. It also has an editable world clock with time zone codes such as EST and PST, quick-add presets, a time zone converter slider and work-hour strips, and a focus timer. Similar to a digital planner, bullet journal or agenda.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat&family=Inter+Tight:wght@300;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -374,7 +374,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <div class="filters"><input id="jq" type="search" placeholder="Search company, role or notes" aria-label="Search applications"><select id="jst" aria-label="Stage"></select><span></span><button class="pri" type="button" data-app="">+ Add application</button></div>
   <div id="jlist"></div>
   <h2 class="h2s">Training and portfolio progress</h2>
-  <form id="padd" class="filters"><input id="pname" required placeholder="e.g. HubSpot Inbound certification" aria-label="Course or project name"><select id="ptype" aria-label="Type"></select><input id="plink" type="url" placeholder="Link (optional)" aria-label="Link"><label class="pdl">Start<input id="pstart" type="date" min="2026-12-01" max="2027-12-31"></label><label class="pdl">End<input id="pdue" type="date" min="2026-12-01" max="2027-12-31"></label><button class="pri">Add</button><div class="psch">Training days<span class="wdb" id="pwd"></span><span>Hours per session</span><input id="phr" type="number" min="0.5" max="24" step="0.5" placeholder="3" aria-label="Hours per session"><span>Leave days empty if it runs every day.</span></div></form>
+  <form id="padd" class="filters"><input id="pname" required placeholder="e.g. HubSpot Inbound certification" aria-label="Course or project name"><select id="ptype" aria-label="Type"></select><input id="plink" type="url" placeholder="Link (optional)" aria-label="Link"><label class="pdl">Start<input id="pstart" type="date" min="2026-11-01" max="2027-12-31"></label><label class="pdl">End<input id="pdue" type="date" min="2026-11-01" max="2027-12-31"></label><button class="pri">Add</button><div class="psch">Training days<span class="wdb" id="pwd"></span><span>Hours per session</span><input id="phr" type="number" min="0.5" max="24" step="0.5" placeholder="3" aria-label="Hours per session"><span>Leave days empty if it runs every day.</span></div></form>
   <div class="card" id="plist"></div>
  </section>
  <section class="view" id="v-year" hidden>
@@ -403,7 +403,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
  <section class="view" id="v-toolkit" hidden>
   <div class="tk">
    <div>
-    <div class="card tkbar"><div><label for="tkd">Add tasks to</label><input type="date" id="tkd" min="2026-12-01" max="2027-12-31"></div><p class="empty">Click a task to open it with the details filled in. Change anything, then save.</p></div>
+    <div class="card tkbar"><div><label for="tkd">Add tasks to</label><input type="date" id="tkd" min="2026-11-01" max="2027-12-31"></div><p class="empty">Click a task to open it with the details filled in. Change anything, then save.</p></div>
     <div id="tklib"></div>
    </div>
    <aside>
@@ -456,7 +456,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <h2 id="dtitle">New task</h2>
   <div id="tplw"><label for="f-tpl">Start from a template</label><select id="f-tpl"></select></div>
   <div><label for="f-title">Task</label><input id="f-title" placeholder="What do you need to do?"></div>
-  <div class="r3"><div><label for="f-date">Date</label><input id="f-date" type="date" min="2026-12-01" max="2027-12-31" required></div><div><label for="f-time">Start (optional)</label><input id="f-time" type="time"></div><div><label for="f-end">End (optional)</label><input id="f-end" type="time"></div></div>
+  <div class="r3"><div><label for="f-date">Date</label><input id="f-date" type="date" min="2026-11-01" max="2027-12-31" required></div><div><label for="f-time">Start (optional)</label><input id="f-time" type="time"></div><div><label for="f-end">End (optional)</label><input id="f-end" type="time"></div></div>
   <div class="r2"><div><label for="f-cat">Category</label><select id="f-cat"></select></div><div><label for="f-pri">Priority</label><select id="f-pri"><option>High</option><option selected>Medium</option><option>Low</option></select></div></div>
   <div class="r2"><div><label for="f-st">Status</label><select id="f-st"><option>To do</option><option>In progress</option><option>Pending</option><option>Rescheduled</option><option>Done</option><option>Cancelled</option></select></div><div id="repw"><label for="f-rep">Repeat</label><select id="f-rep"><option value="">Does not repeat</option><option value="w">Weekly until Dec 31</option><option value="m">Monthly until Dec</option></select></div></div>
   <fieldset id="ivw" class="ivw" hidden><legend>Interview details</legend>
@@ -496,7 +496,7 @@ const PHH={'01-01':"New Year's Day",'02-06':'Chinese New Year','02-14':"Valentin
 const USH={'01-01':"New Year's Day",'01-18':'Martin Luther King Jr. Day','02-15':"Presidents' Day",'05-31':'Memorial Day','06-18':'Juneteenth (observed)','06-19':'Juneteenth','07-04':'Independence Day','07-05':'Independence Day (observed)','09-06':'Labor Day','10-11':'Columbus Day','11-11':'Veterans Day','11-25':'Thanksgiving Day','12-24':'Christmas Day (observed)','12-25':'Christmas Day'};
 const OCC=new Set(['02-14','03-28','05-09','06-20','10-31']),HOL={};
 for(const[o,c]of[[PHH,'ph'],[USH,'us']])for(const[d,n]of Object.entries(o))(HOL[d]||=[]).push({n,c:c==='ph'&&OCC.has(d)?'oc':c});
-const HOL26={'12-08':[{n:'Immaculate Conception',c:'ph'}],'12-24':[{n:'Christmas Eve',c:'ph'}],'12-25':[{n:'Christmas Day',c:'ph'},{n:'Christmas Day',c:'us'}],'12-30':[{n:'Rizal Day',c:'ph'}],'12-31':[{n:"New Year's Eve",c:'ph'}]};
+const HOL26={'11-01':[{n:"All Saints' Day",c:'ph'}],'11-02':[{n:"All Souls' Day",c:'ph'}],'11-11':[{n:'Veterans Day',c:'us'}],'11-26':[{n:'Thanksgiving Day',c:'us'}],'11-27':[{n:'Black Friday',c:'oc'}],'11-30':[{n:'Bonifacio Day',c:'ph'}],'12-08':[{n:'Immaculate Conception',c:'ph'}],'12-24':[{n:'Christmas Eve',c:'ph'}],'12-25':[{n:'Christmas Day',c:'ph'},{n:'Christmas Day',c:'us'}],'12-30':[{n:'Rizal Day',c:'ph'}],'12-31':[{n:"New Year's Eve",c:'ph'}]};
 const HV={ph:true,us:true,oc:true,gc:true};try{Object.assign(HV,JSON.parse(localStorage.getItem('planner2027-hv')||'{}'))}catch{}
 const holOf=k=>((k.startsWith(String(Y-1))?HOL26:HOL)[k.slice(5)]||[]).filter(x=>HV[x.c]);
 const HT={ph:'PH',us:'US',oc:''};
@@ -515,14 +515,14 @@ const RT=[['Social media week','SMM',['Plan the weekly content calendar','Design
 ['Lead gen week','Lead Gen',['Boolean search: 30 USA business owners','Find decision-maker emails in Apollo.io or Snov.io','Verify emails and mark status','Clean and dedupe the lead sheet','Lead delivery summary and QA check']],
 ['Admin week','Admin',['Inbox triage: label, archive, flag','Manage calendar and book meetings','Update the records spreadsheet','Organize Google Drive folders','Weekly status report']],
 ['Job hunt week','Job Hunting',['Update the portfolio','Apply to 5 VA jobs','Write 3 tailored proposals','Typing test practice','Learn a new tool for 30 minutes']]];
-const pad=n=>String(n).padStart(2,'0'),yr=m=>m<0?Y-1:Y,mo=m=>(m+12)%12,mkey=m=>`${yr(m)}-${pad(mo(m)+1)}`,ds=(m,d)=>`${mkey(m)}-${pad(d)}`,MR=[-1,0,1,2,3,4,5,6,7,8,9,10,11],inRange=k=>k>=`${Y-1}-12-01`&&k<=`${Y}-12-31`;
+const pad=n=>String(n).padStart(2,'0'),yr=m=>m<0?Y-1:Y,mo=m=>(m+12)%12,mkey=m=>`${yr(m)}-${pad(mo(m)+1)}`,ds=(m,d)=>`${mkey(m)}-${pad(d)}`,MR=[-2,-1,0,1,2,3,4,5,6,7,8,9,10,11],inRange=k=>k>=`${Y-1}-11-01`&&k<=`${Y}-12-31`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const nd=new Date(),TODAY=`${nd.getFullYear()}-${pad(nd.getMonth()+1)}-${pad(nd.getDate())}`;
 const dim=m=>new Date(yr(m),mo(m)+1,0).getDate(),first=m=>new Date(yr(m),mo(m),1).getDay();
 const fmt=s=>{const[,m,d]=s.split('-').map(Number);return `${MN[m-1].slice(0,3)} ${d}`};
 const fmtTime=t=>{if(!t)return'';let[h,mi]=t.split(':').map(Number);const ap=h<12?'AM':'PM';h=h%12||12;return `${h}:${pad(mi)} ${ap}`};
-const S={apps:{},prog:{},tasks:{},months:{},habits:{},meta:{},tpl:{},sheets:{},work:null,view:'calendar',m:nd.getFullYear()===Y?nd.getMonth():(nd.getFullYear()===Y-1&&nd.getMonth()===11?-1:0),sel:null,edit:null};
+const S={apps:{},prog:{},tasks:{},months:{},habits:{},meta:{},tpl:{},sheets:{},work:null,view:'calendar',m:nd.getFullYear()===Y?nd.getMonth():(nd.getFullYear()===Y-1&&nd.getMonth()>=10?nd.getMonth()-12:0),sel:null,edit:null};
 let db=null;const LS='planner2027';
 const COLS=['tasks','months','habits','meta','tpl','sheets','apps','prog'];
 
@@ -566,7 +566,7 @@ document.addEventListener('click',e=>{if(e.target.id==='gcsync')gcPush();else if
 (async()=>{try{const u=window.claude?.use;if(!u)return;const mc=await u('mcp');if(!mc)return;GC=await mc.server('Google Calendar');if(!GC)return;render()}catch(e){GC=null}})();
 const chip=t=>`<button class="chip${t.status==='Done'?' done':t.status==='Cancelled'?' cx':''}" style="--c:${col(t)}" data-id="${esc(t.id)}" draggable="true" data-drag="${esc(t.id)}" title="${esc(t.title)}${t.time?' · '+trange(t):''}">${S.cv==='week'?`${esc(t.title)}${t.time?`<small>${trange(t)}</small>`:''}`:esc(t.title)}</button>`;
 const kOf=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
-const mOf=k=>k.startsWith(String(Y-1))?-1:+k.slice(5,7)-1;
+const mOf=k=>k.startsWith(String(Y-1))?+k.slice(5,7)-13:+k.slice(5,7)-1;
 const dOf=k=>new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8));
 try{S.cv=localStorage.getItem(LS+'-cv')||'month'}catch{S.cv='month'}
 function renderWeek(sel,bd){const d0=dOf(sel);d0.setDate(d0.getDate()-d0.getDay());const days=[];for(let i=0;i<7;i++){const d=new Date(d0);d.setDate(d0.getDate()+i);days.push(kOf(d))}
@@ -663,7 +663,7 @@ $('tf').addEventListener('submit',e=>{
  else{const rep=$('f-rep').value,dates=[date];
   if(rep){const[,mm,dd]=date.split('-').map(Number);
    if(rep==='w'){const d=new Date(+date.slice(0,4),mm-1,dd);for(;;){d.setDate(d.getDate()+7);if(d.getFullYear()>Y)break;dates.push(`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`)}}
-   else for(let m=date.startsWith(String(Y-1))?0:mm;m<12;m++)if(dd<=dim(m))dates.push(ds(m,dd))}
+   else for(let m=date.startsWith(String(Y-1))?mm-12:mm;m<12;m++)if(dd<=dim(m))dates.push(ds(m,dd))}
   for(const d of dates)put('tasks',uid(),{...base,date:d,made:Date.now()});
   if(dates.length>1)toast(`Added ${dates.length} tasks`)}
  S.sel=date;S.m=+date.slice(5,7)-1;$('dlg').close();
@@ -710,7 +710,7 @@ $('fdel').onclick=()=>{const id=S.edit,t=S.tasks[id];$('dlg').close();del('tasks
 // events
 document.addEventListener('click',e=>{
  const g=s=>e.target.closest(s);let el;
- if(el=g('[data-act]')){if(S.cv==='week'&&S.view==='calendar'){const cur=S.sel&&S.sel.startsWith(mkey(S.m))?S.sel:(TODAY.startsWith(mkey(S.m))?TODAY:ds(S.m,1)),d=dOf(cur);d.setDate(d.getDate()+(el.dataset.act==='next'?7:-7));let k=kOf(d);if(!inRange(k))k=el.dataset.act==='next'?`${Y}-12-31`:`${Y-1}-12-01`;S.sel=k;S.m=mOf(k);render();return}S.m=el.dataset.act==='next'?(S.m>=11?-1:S.m+1):(S.m<=-1?11:S.m-1);S.sel=null;render();return}
+ if(el=g('[data-act]')){if(S.cv==='week'&&S.view==='calendar'){const cur=S.sel&&S.sel.startsWith(mkey(S.m))?S.sel:(TODAY.startsWith(mkey(S.m))?TODAY:ds(S.m,1)),d=dOf(cur);d.setDate(d.getDate()+(el.dataset.act==='next'?7:-7));let k=kOf(d);if(!inRange(k))k=el.dataset.act==='next'?`${Y}-12-31`:`${Y-1}-11-01`;S.sel=k;S.m=mOf(k);render();return}S.m=el.dataset.act==='next'?(S.m>=11?-2:S.m+1):(S.m<=-2?11:S.m-1);S.sel=null;render();return}
  if(el=g('[data-id]')){e.stopPropagation();openTask(el.dataset.id);return}
  if(el=g('[data-new]')){openTask(null,el.dataset.new);return}
  if(el=g('[data-day]')){S.sel=el.dataset.day;render();return}
@@ -952,7 +952,7 @@ $('gsave').onclick=gembSave;$('gid').addEventListener('keydown',e=>{if(e.key==='
 document.addEventListener('click',e=>{const b=e.target.closest('[data-gm]');if(!b)return;GEMB.mode=b.dataset.gm;try{localStorage.setItem(GK,JSON.stringify(GEMB))}catch{}$('gbody').dataset.u='';renderGcal()});
 // themes
 const SK={auto:'Auto',spring:'Spring',summer:'Summer',autumn:'Autumn',winter:'Winter',dark:'Night'};
-const PH={'-1':'season-winter',0:'matterhorn',1:'season-night',2:'lauter',3:'season-spring',4:'bachalp',5:'oeschinen',6:'iseltwald',7:'season-summer',8:'lucerne',9:'season-autumn',10:'contact-brienz',11:'season-winter'};
+const PH={'-2':'contact-brienz','-1':'season-winter',0:'matterhorn',1:'season-night',2:'lauter',3:'season-spring',4:'bachalp',5:'oeschinen',6:'iseltwald',7:'season-summer',8:'lucerne',9:'season-autumn',10:'contact-brienz',11:'season-winter'};
 const seasonOf=m=>{const x=mo(m);return x<2||x===11?'winter':x<5?'spring':x<8?'summer':'autumn'};
 let SKP='auto';
 function applySkin(){const k=SKP==='auto'?seasonOf(S.m):SKP,R=document.documentElement;if(R.dataset.skin!==k)R.dataset.skin=k;$('skn').textContent=SKP==='auto'?'Auto · '+SK[k]:SK[k];const sb=document.querySelector(`#thp [data-skin="${k}"]`);if(sb)$('thsw').setAttribute('style',sb.getAttribute('style'));$('hero').style.setProperty('--ph',`url("img/${PH[S.m]}.jpg")`)}
