@@ -106,6 +106,19 @@ select[data-stg]{border-left:4px solid var(--c)}
 .upn h3{margin-bottom:8px}.upn .tl li{padding:6px 10px}
 .upn .lbl{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:10px 0 4px}
 .h2s{margin:30px 0 12px}
+.phd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}.phd p{margin-top:4px}
+.pipe{display:flex;gap:10px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x proximity}
+.pcol{flex:1 0 190px;min-width:190px;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px;scroll-snap-align:start}
+.pch{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--ink);padding:2px 2px 6px;border-bottom:3px solid var(--c)}
+.pch i{font-style:normal;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--c);color:#fff;font-size:11px;flex:none}
+.pch b{margin-left:auto;color:var(--mute)}
+.pcard{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:8px 10px;display:grid;gap:4px;box-shadow:var(--sh)}
+.pcard .tt{font-weight:800;text-align:left}.pcard small{display:block;color:var(--mute);font-weight:600;font-size:12px}
+.pcard .nx{justify-self:start;font-size:12px;font-weight:800;color:var(--olive);padding:2px 0}
+.pempty{font-size:12px;color:var(--mute);text-align:center;padding:10px 0}
+.pclosed{display:flex;flex-wrap:wrap;gap:10px}.pclosed .pcard{min-width:220px}
+#pdlg{width:min(680px,calc(100% - 24px))}
+.chip.pr{font-weight:800}
 /* hero */
 .hero{color:var(--cream);position:relative;z-index:5;overflow:visible;padding-bottom:0!important;isolation:isolate}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(color-mix(in srgb,var(--cream) 5%,transparent) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,color-mix(in srgb,var(--cream) 5%,transparent) 1px,transparent 1px) 0 0/32px 32px;mask-image:linear-gradient(180deg,#000 40%,transparent)}
@@ -343,7 +356,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
    </div>
    <div class="hud" id="hud"></div>
   </div>
-  <nav class="scroll" id="nav"><a href="#calendar">Calendar</a><a href="#tasks">Task list</a><a href="#jobs">Job hunt</a><a href="#year">Year at a glance</a><a href="#habits">Habits</a><a href="#clock">World clock</a><a href="#gcal">Google Calendar</a><a href="#work">Workspace</a><a href="#toolkit">VA toolkit</a></nav>
+  <nav class="scroll" id="nav"><a href="#calendar">Calendar</a><a href="#tasks">Task list</a><a href="#jobs">Job hunt</a><a href="#pair">Client pairing</a><a href="#year">Year</a><a href="#habits">Habits</a><a href="#clock">World clock</a><a href="#gcal">Google Calendar</a><a href="#work">Workspace</a><a href="#toolkit">VA toolkit</a></nav>
  </div>
 </header>
 <main class="band"><div class="in">
@@ -376,6 +389,13 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <h2 class="h2s">Training and portfolio progress</h2>
   <form id="padd" class="filters"><input id="pname" required placeholder="e.g. HubSpot Inbound certification" aria-label="Course or project name"><select id="ptype" aria-label="Type"></select><input id="plink" type="url" placeholder="Link (optional)" aria-label="Link"><label class="pdl">Start<input id="pstart" type="date" min="2026-11-01" max="2027-12-31"></label><label class="pdl">End<input id="pdue" type="date" min="2026-11-01" max="2027-12-31"></label><button class="pri">Add</button><div class="psch">Training days<span class="wdb" id="pwd"></span><span>Hours per session</span><input id="phr" type="number" min="0.5" max="24" step="0.5" placeholder="3" aria-label="Hours per session"><span>Leave days empty if it runs every day.</span></div></form>
   <div class="card" id="plist"></div>
+ </section>
+ <section class="view" id="v-pair" hidden>
+  <div class="phd"><div><h2>Client pairing and onboarding</h2><p class="empty">Track each client match from endorsement to deployment. Dates show on the calendar, in Up next and in reminders.</p></div><button class="pri" type="button" data-pair="">+ Add client match</button></div>
+  <div class="stats" id="pstats"></div>
+  <div class="pipe" id="pipe" aria-label="Pairing pipeline"></div>
+  <h2 class="h2s">Not selected, on hold or withdrawn</h2>
+  <div class="pclosed" id="pclosed"></div>
  </section>
  <section class="view" id="v-year" hidden>
   <div class="yt">
@@ -473,6 +493,22 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <div class="acts"><button class="pri" value="save" id="fsave">Save task</button><button class="ghost" type="button" id="fws">Open workspace</button><a class="ghost lnk" id="fgcal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/u/0/r">Add to Google Calendar</a><button class="ghost" type="button" id="fdup">Duplicate</button><button class="ghost" type="button" id="fcancel">Cancel</button><span class="grow"></span><button class="ghost" type="button" id="fdel">Delete</button></div>
  </form>
 </dialog>
+<dialog id="pdlg">
+ <form id="pf" method="dialog">
+  <h2 id="ptitle">Client match</h2>
+  <div class="r2"><div><label for="q-co">Client or company</label><input id="q-co" required placeholder="e.g. Bright Smile Dental"></div><div><label for="q-ind">Industry and niche</label><input id="q-ind" placeholder="e.g. Healthcare · dental clinics"></div></div>
+  <div class="r2"><div><label for="q-role">Target VA role</label><input id="q-role" placeholder="e.g. Lead Generation VA"></div><div><label for="q-stage">Pairing status</label><select id="q-stage"></select></div></div>
+  <div><label for="q-resp">Job responsibilities</label><textarea id="q-resp" rows="2" placeholder="One per line"></textarea></div>
+  <div><label for="q-skills">Required skills and tools</label><input id="q-skills" placeholder="e.g. Apollo.io, HubSpot, Google Sheets, cold email"></div>
+  <div class="r2"><div><label for="q-sched">Working schedule</label><input id="q-sched" placeholder="e.g. Mon–Fri, 9 AM–5 PM their time"></div><div><label for="q-tz">Client time zone</label><input id="q-tz" list="tzl" placeholder="e.g. EST, PST, Sydney"></div></div>
+  <div class="r2"><div><label for="q-comp">Proposed compensation</label><input id="q-comp" placeholder="e.g. $5/hr, 40 hrs/week"></div><div><label for="q-endorsed">Date endorsed</label><input id="q-endorsed" type="date" min="2026-11-01" max="2027-12-31"></div></div>
+  <div class="r2"><div><label for="q-ivd">Interview date</label><input id="q-ivd" type="date" min="2026-11-01" max="2027-12-31"></div><div><label for="q-ivt">Interview time (your time)</label><input id="q-ivt" type="time"></div></div>
+  <div class="r2"><div><label for="q-adl">Assessment deadline</label><input id="q-adl" type="date" min="2026-11-01" max="2027-12-31"></div><div><label for="q-fu">Next follow-up</label><input id="q-fu" type="date" min="2026-11-01" max="2027-12-31"></div></div>
+  <div class="r2"><div><label for="q-start">Expected start date</label><input id="q-start" type="date" min="2026-11-01" max="2027-12-31"></div><div><label for="q-link">Meeting link</label><input id="q-link" type="url" placeholder="Zoom, Meet or Teams link"></div></div>
+  <div><label for="q-notes">Notes</label><textarea id="q-notes" rows="2" placeholder="Recruiter or coordinator, feedback, contract notes"></textarea></div>
+  <div class="acts"><button class="pri" id="qsave">Save</button><button class="ghost" type="button" id="qtask">+ Add task</button><button class="ghost" type="button" id="qcancel">Cancel</button><span class="grow"></span><button class="ghost" type="button" id="qdel">Delete</button></div>
+ </form>
+</dialog>
 <dialog id="adlg">
  <form id="af" method="dialog">
   <h2 id="atitle">Job application</h2>
@@ -490,7 +526,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <script>
 {
 const Y=2027,MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const CATS={'Job Hunting':'#d77a61',Interview:'#8b5fc7',Deadline:'#a8324f',Training:'#4f7bab','Lead Gen':'#2f7d6d','General VA':'#c98a2e',Admin:'#6b6fb5',SMM:'#c75c8f','E-commerce':'#7a8f2f',Portfolio:'#c94545',Networking:'#2f8fbf',Personal:'#c4824f',Health:'#3f9a7f',Finance:'#b8902e',Family:'#c76a92',Other:'#8c8b78'};
+const CATS={'Job Hunting':'#d77a61',Interview:'#8b5fc7',Deadline:'#a8324f',Training:'#4f7bab','Lead Gen':'#2f7d6d','General VA':'#c98a2e',Admin:'#6b6fb5',SMM:'#c75c8f','E-commerce':'#7a8f2f',Portfolio:'#c94545',Networking:'#2f8fbf','Client Pairing':'#5b6fd6',Personal:'#c4824f',Health:'#3f9a7f',Finance:'#b8902e',Family:'#c76a92',Other:'#8c8b78'};
 const LEG={'Client Support':'#c98a2e',Work:'#4e6a36',Learning:'#4f7bab'};
 const PHH={'01-01':"New Year's Day",'02-06':'Chinese New Year','02-14':"Valentine's Day",'02-25':'EDSA Anniversary','03-10':"Eid'l Fitr (tentative)",'03-25':'Maundy Thursday','03-26':'Good Friday','03-27':'Black Saturday','03-28':'Easter Sunday','04-09':'Araw ng Kagitingan','05-01':'Labor Day','05-17':"Eid'l Adha (tentative)",'05-09':"Mother's Day",'06-12':'Independence Day','06-20':"Father's Day",'08-21':'Ninoy Aquino Day','08-30':'National Heroes Day','10-31':'Halloween','11-01':"All Saints' Day",'11-02':"All Souls' Day",'11-30':'Bonifacio Day','12-08':'Immaculate Conception','12-24':'Christmas Eve','12-25':'Christmas Day','12-30':'Rizal Day','12-31':"New Year's Eve"};
 const USH={'01-01':"New Year's Day",'01-18':'Martin Luther King Jr. Day','02-15':"Presidents' Day",'05-31':'Memorial Day','06-18':'Juneteenth (observed)','06-19':'Juneteenth','07-04':'Independence Day','07-05':'Independence Day (observed)','09-06':'Labor Day','10-11':'Columbus Day','11-11':'Veterans Day','11-25':'Thanksgiving Day','12-24':'Christmas Day (observed)','12-25':'Christmas Day'};
@@ -510,6 +546,7 @@ const TPL=[
 ['Email and client communication','General VA',[['Draft follow-up emails','Medium',''],['Answer inquiries within 24 hours','High',''],['Proofread with Grammarly','Low',''],['Send the weekly update email','Medium','']]],
 ['Tech and eCommerce support','E-commerce',[['Work the Zendesk ticket queue','High',''],['Shopify: track orders and update customers','High',''],['Process refunds and returns in Gorgias','Medium',''],['Update canned replies and macros','Low',''],['Log and escalate bugs','Medium','']]],
 ['Job applications and interviews','Interview',[['Interview','High','Research the company, reread the job post, test mic, camera and internet'],['Final interview','High',''],['Skills test or trial task','High',''],['Send a thank-you email after the interview','Medium',''],['Follow up on my application','Medium',''],['Apply to this job','Medium','']]],
+['Client pairing and onboarding','Client Pairing',[['Client matching check-in with the coordinator','Medium',''],['Research the client: website, socials, niche, competitors','High',''],['Update profile for endorsement','High','Resume, intro video, portfolio links'],['Client interview','High','Reread the role, test mic, camera and internet'],['Client assessment','High',''],['Discovery call','Medium','Goals, tools, communication, working hours'],['Follow up on pairing status','Medium',''],['Review client feedback','Medium',''],['Review the contract','High','Rate, hours, time zone, scope, payment terms'],['Onboarding session','High',''],['Account setup: email, Slack, tools, password manager','High',''],['Client-specific training','Medium',''],['Deployment prep: SOPs, schedule, checklist','High','']]],
 ['Growth and portfolio','Portfolio',[['Add a new sample project to the portfolio','Medium',''],['Apply to 5 VA jobs','High','OnlineJobs.ph, Upwork, LinkedIn'],['Write 3 tailored proposals','Medium',''],['Typing test practice','Low','Goal: beat 55 WPM'],['Learn a new tool for 30 minutes','Low',''],['Post on LinkedIn about your VA journey','Medium',''],['Update resume and cover letter','Medium','']]]];
 const RT=[['Social media week','SMM',['Plan the weekly content calendar','Design 5 posts in Canva','Schedule posts in Buffer or Meta Business Suite','Reply to comments and DMs','Weekly insights report']],
 ['Lead gen week','Lead Gen',['Boolean search: 30 USA business owners','Find decision-maker emails in Apollo.io or Snov.io','Verify emails and mark status','Clean and dedupe the lead sheet','Lead delivery summary and QA check']],
@@ -522,9 +559,9 @@ const nd=new Date(),TODAY=`${nd.getFullYear()}-${pad(nd.getMonth()+1)}-${pad(nd.
 const dim=m=>new Date(yr(m),mo(m)+1,0).getDate(),first=m=>new Date(yr(m),mo(m),1).getDay();
 const fmt=s=>{const[,m,d]=s.split('-').map(Number);return `${MN[m-1].slice(0,3)} ${d}`};
 const fmtTime=t=>{if(!t)return'';let[h,mi]=t.split(':').map(Number);const ap=h<12?'AM':'PM';h=h%12||12;return `${h}:${pad(mi)} ${ap}`};
-const S={apps:{},prog:{},tasks:{},months:{},habits:{},meta:{},tpl:{},sheets:{},work:null,view:'calendar',m:nd.getFullYear()===Y?nd.getMonth():(nd.getFullYear()===Y-1&&nd.getMonth()>=10?nd.getMonth()-12:0),sel:null,edit:null};
+const S={pairs:{},apps:{},prog:{},tasks:{},months:{},habits:{},meta:{},tpl:{},sheets:{},work:null,view:'calendar',m:nd.getFullYear()===Y?nd.getMonth():(nd.getFullYear()===Y-1&&nd.getMonth()>=10?nd.getMonth()-12:0),sel:null,edit:null};
 let db=null;const LS='planner2027';
-const COLS=['tasks','months','habits','meta','tpl','sheets','apps','prog'];
+const COLS=['tasks','months','habits','meta','tpl','sheets','apps','prog','pairs'];
 
 function setStatus(t){$('status').textContent=t}
 function loadLocal(){try{const o=JSON.parse(localStorage.getItem(LS)||'{}');for(const k of COLS)S[k]=o[k]||{}}catch{}}
@@ -571,20 +608,20 @@ const dOf=k=>new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8));
 try{S.cv=localStorage.getItem(LS+'-cv')||'month'}catch{S.cv='month'}
 function renderWeek(sel,bd){const d0=dOf(sel);d0.setDate(d0.getDate()-d0.getDay());const days=[];for(let i=0;i<7;i++){const d=new Date(d0);d.setDate(d0.getDate()+i);days.push(kOf(d))}
  const a=days[0],b=days[6];$('mtitle').textContent=`${fmt(a)} – ${a.slice(5,7)===b.slice(5,7)?+b.slice(8):fmt(b)}, ${b.slice(0,4)}`;
- return days.map(k=>{if(!inRange(k))return'<div class="day out"></div>';const ts=bd[k]||[],hs=holOf(k),wd=dOf(k).getDay();return `<div class="day${wd%6===0?' we':''}${k===TODAY?' today':''}${k===sel?' sel':''}" data-day="${k}" role="button" tabindex="0" aria-label="${fmt(k)}, ${ts.length} tasks"><b><span>${dOf(k).toLocaleDateString('en-US',{weekday:'short'})} ${+k.slice(8)}</span></b>${hs.map(holLine).join('')}<div class="cells">${gcOf(k).map(e=>`<a class="chip gce" style="--c:#4285f4" href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.n)}</a>`).join('')}${trnOf(k).map(trnChip).join('')}${ts.map(chip).join('')}</div><button class="more" data-new="${k}" style="text-align:left">+ Add</button></div>`}).join('')}
+ return days.map(k=>{if(!inRange(k))return'<div class="day out"></div>';const ts=bd[k]||[],hs=holOf(k),wd=dOf(k).getDay();return `<div class="day${wd%6===0?' we':''}${k===TODAY?' today':''}${k===sel?' sel':''}" data-day="${k}" role="button" tabindex="0" aria-label="${fmt(k)}, ${ts.length} tasks"><b><span>${dOf(k).toLocaleDateString('en-US',{weekday:'short'})} ${+k.slice(8)}</span></b>${hs.map(holLine).join('')}<div class="cells">${gcOf(k).map(e=>`<a class="chip gce" style="--c:#4285f4" href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.n)}</a>`).join('')}${pairOf(k).map(pairChip).join('')}${trnOf(k).map(trnChip).join('')}${ts.map(chip).join('')}</div><button class="more" data-new="${k}" style="text-align:left">+ Add</button></div>`}).join('')}
 function renderUp(){const open=tasks().filter(t=>!closed(t)&&t.date>=TODAY).slice(0,6),late=tasks().filter(isLate).length,fu=apps().filter(fuDue),pd=prog().filter(p=>p.due&&(+p.pct||0)<100&&p.due<=kOf(new Date(nd.getTime()+14*864e5)));
- $('upn').innerHTML=`<h3>Up next</h3>${late?`<p class="late" style="margin-bottom:6px">${late} overdue ${late===1?'task':'tasks'} · <a href="#tasks" data-late>see them</a></p>`:''}${open.length?`<ul class="tl">${open.map(t=>`<li style="--c:${col(t)}"><button class="tt" data-id="${esc(t.id)}">${esc(t.title)}<small>${[fmt(t.date),trange(t),t.cat].filter(Boolean).map(esc).join(' · ')}</small></button></li>`).join('')}</ul>`:'<p class="empty">Nothing coming up.</p>'}${fu.length?`<p class="lbl">Follow-ups due</p><ul class="tl">${fu.map(a=>`<li style="--c:${STC[a.stage]||'#8c8b78'}"><button class="tt" data-app="${esc(a.id)}">${esc(a.co)}<small>${[a.role,a.stage,'since '+fmt(a.fu)].filter(Boolean).map(esc).join(' · ')}</small></button></li>`).join('')}</ul>`:''}${pd.length?`<p class="lbl">Training deadlines</p><ul class="tl">${pd.map(p=>`<li style="--c:${PTC[p.type]||'#4f7bab'}"><a class="tt" href="#jobs" style="text-decoration:none;color:inherit">${esc(p.name)}<small>${esc(p.type)} · ${+p.pct||0}% · ends ${fmt(p.due)}</small></a></li>`).join('')}</ul>`:''}`}
+ $('upn').innerHTML=`<h3>Up next</h3>${late?`<p class="late" style="margin-bottom:6px">${late} overdue ${late===1?'task':'tasks'} · <a href="#tasks" data-late>see them</a></p>`:''}${open.length?`<ul class="tl">${open.map(t=>`<li style="--c:${col(t)}"><button class="tt" data-id="${esc(t.id)}">${esc(t.title)}<small>${[fmt(t.date),trange(t),t.cat].filter(Boolean).map(esc).join(' · ')}</small></button></li>`).join('')}</ul>`:'<p class="empty">No tasks coming up.</p>'}${fu.length?`<p class="lbl">Follow-ups due</p><ul class="tl">${fu.map(a=>`<li style="--c:${STC[a.stage]||'#8c8b78'}"><button class="tt" data-app="${esc(a.id)}">${esc(a.co)}<small>${[a.role,a.stage,'since '+fmt(a.fu)].filter(Boolean).map(esc).join(' · ')}</small></button></li>`).join('')}</ul>`:''}${pd.length?`<p class="lbl">Training deadlines</p><ul class="tl">${pd.map(p=>`<li style="--c:${PTC[p.type]||'#4f7bab'}"><a class="tt" href="#jobs" style="text-decoration:none;color:inherit">${esc(p.name)}<small>${esc(p.type)} · ${+p.pct||0}% · ends ${fmt(p.due)}</small></a></li>`).join('')}</ul>`:''}`}
 function renderCal(){gcBar();gcLoad(S.m);
  const m=S.m,bd=byDate();$('mtitle').textContent=`${MN[mo(m)]} ${yr(m)}`;
  for(const b of document.querySelectorAll('[data-cv]'))b.setAttribute('aria-pressed',b.dataset.cv===S.cv);
- $('v-calendar').classList.toggle('wkmode',S.cv==='week');$('cal').classList.toggle('wkv',S.cv==='week');renderUp();
+ $('v-calendar').classList.toggle('wkmode',S.cv==='week');$('cal').classList.toggle('wkv',S.cv==='week');renderUp();upPair();
  const cells=[];for(let i=0;i<first(m);i++)cells.push('<div class="day out"></div>');
  for(let d=1;d<=dim(m);d++){const k=ds(m,d),ts=bd[k]||[],hs=holOf(k),wd=(first(m)+d-1)%7;
-  cells.push(`<div class="day${wd%6===0?' we':''}${k===TODAY?' today':''}${k===S.sel?' sel':''}" data-day="${k}" role="button" tabindex="0" aria-label="${fmt(k)}, ${ts.length} tasks"><b><span>${d}</span></b>${hs.map(holLine).join('')}<div class="cells">${gcOf(k).slice(0,2).map(e=>`<a class="chip gce" style="--c:#4285f4" href="${esc(e.link)}" target="_blank" rel="noopener" title="Google Calendar: ${esc(e.n)}">${esc(e.n)}</a>`).join('')}${trnOf(k).map(trnChip).join('')}${ts.slice(0,3).map(chip).join('')}</div>${ts.length>3?`<span class="more">+${ts.length-3} more</span>`:''}</div>`)}
+  cells.push(`<div class="day${wd%6===0?' we':''}${k===TODAY?' today':''}${k===S.sel?' sel':''}" data-day="${k}" role="button" tabindex="0" aria-label="${fmt(k)}, ${ts.length} tasks"><b><span>${d}</span></b>${hs.map(holLine).join('')}<div class="cells">${gcOf(k).slice(0,2).map(e=>`<a class="chip gce" style="--c:#4285f4" href="${esc(e.link)}" target="_blank" rel="noopener" title="Google Calendar: ${esc(e.n)}">${esc(e.n)}</a>`).join('')}${pairOf(k).map(pairChip).join('')}${trnOf(k).map(trnChip).join('')}${ts.slice(0,3).map(chip).join('')}</div>${ts.length>3?`<span class="more">+${ts.length-3} more</span>`:''}</div>`)}
  const sel=S.sel&&S.sel.startsWith(mkey(m))?S.sel:(TODAY.startsWith(mkey(m))?TODAY:ds(m,1));
  $('cal').innerHTML=S.cv==='week'?renderWeek(sel,bd):cells.join('');
  const ts=bd[sel]||[],hs=holOf(sel);
- $('dayp').innerHTML=`<h3>${new Date(+sel.slice(0,4),+sel.slice(5,7)-1,+sel.slice(8)).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</h3>${hs.length?`<div style="display:grid;gap:4px;margin-bottom:10px">${hs.map(holLine).join('')}</div>`:''}${gcOf(sel).length?`<ul class="tl" style="margin-bottom:8px">${gcOf(sel).map(e=>`<li style="--c:#4285f4"><a class="tt" style="text-decoration:none;color:inherit" href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.n)}<small>${e.t?esc(fmtTime(e.t))+' · ':''}Google Calendar</small></a></li>`).join('')}</ul>`:''}${ts.length?`<ul class="tl">${ts.map(li).join('')}</ul>`:'<p class="empty">Nothing planned yet.</p>'}<button class="ghost" style="margin-top:12px;width:100%" data-new="${sel}">+ Add task on ${fmt(sel)}</button>`;
+ $('dayp').innerHTML=`<h3>${new Date(+sel.slice(0,4),+sel.slice(5,7)-1,+sel.slice(8)).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</h3>${hs.length?`<div style="display:grid;gap:4px;margin-bottom:10px">${hs.map(holLine).join('')}</div>`:''}${gcOf(sel).length?`<ul class="tl" style="margin-bottom:8px">${gcOf(sel).map(e=>`<li style="--c:#4285f4"><a class="tt" style="text-decoration:none;color:inherit" href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.n)}<small>${e.t?esc(fmtTime(e.t))+' · ':''}Google Calendar</small></a></li>`).join('')}</ul>`:''}${pairOf(sel).length?`<ul class="tl" style="margin-bottom:8px">${pairOf(sel).map(e=>`<li style="--c:${CATS['Client Pairing']}"><button class="tt" data-pair="${esc(e.p.id)}">${esc(e.l)} · ${esc(e.p.co)}<small>${[e.t?fmtTime(e.t):'',e.p.role,e.p.stage].filter(Boolean).map(esc).join(' · ')}</small></button>${/^https:\/\//.test(e.p.link||'')&&e.l==='Interview'?`<a class="x join" href="${esc(e.p.link)}" target="_blank" rel="noopener" aria-label="Join meeting">↗</a>`:''}</li>`).join('')}</ul>`:''}${ts.length?`<ul class="tl">${ts.map(li).join('')}</ul>`:pairOf(sel).length?'':'<p class="empty">Nothing planned yet.</p>'}<button class="ghost" style="margin-top:12px;width:100%" data-new="${sel}">+ Add task on ${fmt(sel)}</button>`;
  const mp=$('mplan');
  if(!mp.contains(document.activeElement)||mp.dataset.m!=m){
   const k='m'+pad(m+1),mx=S.months[k]||{},mt=tasks().filter(t=>t.date.startsWith(mkey(m))),dn=mt.filter(t=>t.status==='Done').length,hl=Array.from({length:dim(m)},(_,i)=>ds(m,i+1)).flatMap(k=>holOf(k).map(x=>[k.slice(5),x]));
@@ -638,11 +675,11 @@ function renderKey(){const L=[['ph','PH holidays'],['us','US holidays'],['oc','O
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hv]');if(!b)return;HV[b.dataset.hv]=!HV[b.dataset.hv];try{localStorage.setItem('planner2027-hv',JSON.stringify(HV))}catch{}render()});
 function render(){renderKey();if(typeof SKP!=='undefined')applySkin();renderHero();
  for(const a of $('nav').children)a.toggleAttribute('aria-current',a.hash==='#'+S.view);
- for(const v of ['calendar','tasks','jobs','year','habits','clock','toolkit','work','gcal'])$('v-'+v).hidden=v!==S.view;
- if(S.view==='calendar')renderCal();else if(S.view==='tasks')renderTasks();else if(S.view==='year')renderYear();else if(S.view==='clock')renderClock();else if(S.view==='toolkit')renderToolkit();else if(S.view==='work')renderWork();else if(S.view==='gcal')renderGcal();else if(S.view==='jobs')renderJobs();else renderHabits();
+ for(const v of ['calendar','tasks','jobs','pair','year','habits','clock','toolkit','work','gcal'])$('v-'+v).hidden=v!==S.view;
+ if(S.view==='calendar')renderCal();else if(S.view==='tasks')renderTasks();else if(S.view==='year')renderYear();else if(S.view==='clock')renderClock();else if(S.view==='toolkit')renderToolkit();else if(S.view==='work')renderWork();else if(S.view==='gcal')renderGcal();else if(S.view==='jobs')renderJobs();else if(S.view==='pair')renderPair();else renderHabits();
 }
 
-function route(){const h=location.hash.slice(1);S.view=['calendar','tasks','jobs','year','habits','clock','toolkit','work','gcal'].includes(h)?h:'calendar';render()}
+function route(){const h=location.hash.slice(1);S.view=['calendar','tasks','jobs','pair','year','habits','clock','toolkit','work','gcal'].includes(h)?h:'calendar';render()}
 
 // dialog
 function fillCats(){const o=Object.keys(cats()).map(c=>`<option>${esc(c)}</option>`).join('');for(const[id,pre]of[['f-cat',''],['fc','<option value="">All categories</option>'],['ttc','']]){const el=$(id),v=el.value;el.innerHTML=pre+o;if(v)el.value=v}}
@@ -803,6 +840,42 @@ $('rmd').onclick=async()=>{RM=!RM;if(RM&&'Notification'in window&&Notification.p
 function rmTick(){if(!RM)return;const n=new Date(),k=kOf(n),mins=n.getHours()*60+n.getMinutes();
  for(const t of tasks()){if(t.date!==k||!t.time||closed(t))continue;const[h,mi]=t.time.split(':').map(Number),d=h*60+mi-mins,key=t.id+t.date+t.time;if(d<0||d>10||fired.has(key))continue;fired.add(key);const msg=`${t.title} at ${fmtTime(t.time)}`;toast('Reminder: '+msg);try{if('Notification'in window&&Notification.permission==='granted')new Notification('2027 planner',{body:msg})}catch{}}}
 rmBtn();setInterval(rmTick,30000);setTimeout(rmTick,2000);
+
+// client pairing and onboarding
+const PSTG=['Awaiting Match','Client Identified','Endorsed','Interview','Assessment','Awaiting Feedback','Successfully Paired','Onboarding','Deployment Ready'];
+const PXS=['Not Selected','On Hold','Withdrawn'];
+const PSC=['#9a9a8a','#7d8fb3','#5b6fd6','#8b5fc7','#c98a2e','#d07a5a','#2f9a6d','#2f8fbf','#2f7d6d'];
+const pcol=st=>PSC[PSTG.indexOf(st)]||({'Not Selected':'#c94545','On Hold':'#b8902e',Withdrawn:'#8c8b78'})[st]||'#8c8b78';
+const QF=['co','ind','role','stage','resp','skills','sched','tz','comp','endorsed','ivd','ivt','adl','fu','start','link','notes'];
+const pairs=()=>Object.entries(S.pairs).map(([id,p])=>({...p,id})).sort((a,b)=>(a.made||0)-(b.made||0));
+const pairEv=p=>p.stage==='Not Selected'||p.stage==='Withdrawn'?[]:[[p.ivd,'Interview',p.ivt],[p.adl,'Assessment due'],[p.fu,'Follow up'],[p.start,'Start date']].filter(e=>e[0]).map(([k,l,t])=>({k,l,t,p}));
+const pairOf=k=>pairs().flatMap(pairEv).filter(e=>e.k===k);
+const pairChip=e=>`<button class="chip pr" style="--c:${CATS['Client Pairing']}" data-pair="${esc(e.p.id)}" title="${esc(e.l+' · '+e.p.co)}${e.t?' · '+fmtTime(e.t):''}">${esc(e.l)} · ${esc(e.p.co)}${S.cv==='week'&&e.t?`<small>${fmtTime(e.t)}</small>`:''}</button>`;
+const pnext=p=>pairEv(p).filter(e=>e.k>=TODAY).sort((a,b)=>(a.k+(a.t||'')).localeCompare(b.k+(b.t||'')))[0];
+$('q-stage').innerHTML=`<optgroup label="Pipeline">${PSTG.map(x=>`<option>${x}</option>`).join('')}</optgroup><optgroup label="Closed">${PXS.map(x=>`<option>${x}</option>`).join('')}</optgroup>`;
+function pcard(p){const n=pnext(p),i=PSTG.indexOf(p.stage),fl=p.fu&&p.fu<TODAY&&!PXS.includes(p.stage);
+ return `<div class="pcard" style="--c:${pcol(p.stage)}"><button class="tt" type="button" data-pair="${esc(p.id)}">${esc(p.co)}<small>${[p.role,p.comp].filter(Boolean).map(esc).join(' · ')}</small></button>${n?`<small>${esc(n.l)}: ${fmt(n.k)}${n.t?' · '+fmtTime(n.t):''}</small>`:''}${fl?`<small class="late">Follow-up overdue · ${fmt(p.fu)}</small>`:''}${PXS.includes(p.stage)?`<small>${esc(p.stage)}</small>`:i>=0&&i<PSTG.length-1?`<button class="nx" type="button" data-padv="${esc(p.id)}">Move to ${PSTG[i+1]} →</button>`:''}</div>`}
+function renderPair(){const P=pairs(),act=P.filter(p=>!PXS.includes(p.stage)),n=x=>P.filter(p=>p.stage===x).length;
+ $('pstats').innerHTML=[['Active matches',act.length],['Interviews',n('Interview')],['Awaiting feedback',n('Awaiting Feedback')],['Paired',n('Successfully Paired')+n('Onboarding')+n('Deployment Ready')],['Follow-ups due',act.filter(p=>p.fu&&p.fu<=TODAY).length,1]].map(([l,v,h])=>`<div class="stat${h&&v?' hot':''}"><b>${v}</b><span>${l}</span></div>`).join('');
+ $('pipe').innerHTML=PSTG.map((st,i)=>{const c=P.filter(p=>p.stage===st);return `<div class="pcol" style="--c:${PSC[i]}"><div class="pch"><i>${i+1}</i>${st}<b>${c.length}</b></div>${c.length?c.map(pcard).join(''):'<p class="pempty">None</p>'}</div>`}).join('');
+ const X=P.filter(p=>PXS.includes(p.stage));$('pclosed').innerHTML=X.length?X.map(pcard).join(''):'<p class="empty">None. Open a match and change its status to Not Selected, On Hold or Withdrawn.</p>'}
+function openPair(id){const p=id?S.pairs[id]:{};S.qedit=id||null;$('ptitle').textContent=id?'Edit client match':'New client match';
+ for(const k of QF)$('q-'+k).value=p?.[k]||'';$('q-stage').value=p?.stage||'Awaiting Match';$('qdel').hidden=!id;$('qtask').hidden=!id;$('pdlg').showModal();$('q-co').focus()}
+$('pf').addEventListener('submit',e=>{e.preventDefault();if(!$('q-co').value.trim())return;const o={};for(const k of QF)o[k]=$('q-'+k).value.trim();
+ const id=S.qedit||uid();put('pairs',id,{...(S.pairs[id]||{made:Date.now()}),...o});$('pdlg').close()});
+$('qcancel').onclick=()=>$('pdlg').close();
+$('qdel').onclick=()=>{const id=S.qedit,p=S.pairs[id];if(!id)return;del('pairs',id);$('pdlg').close();toast('Client match deleted',()=>put('pairs',id,p))};
+$('qtask').onclick=()=>{const p=S.pairs[S.qedit];if(!p)return;$('pdlg').close();const st=p.stage;const title=({'Awaiting Match':'Matching check-in','Client Identified':'Research the client','Endorsed':'Follow up on endorsement','Interview':'Prepare for client interview','Assessment':'Complete the client assessment','Awaiting Feedback':'Follow up on feedback','Successfully Paired':'Review the contract','Onboarding':'Onboarding and account setup','Deployment Ready':'Deployment prep'})[st]||'Client pairing task';
+ openTask(null,st==='Interview'&&p.ivd?p.ivd:st==='Assessment'&&p.adl?p.adl:'',{title:title+' · '+p.co,cat:'Client Pairing',pri:'High',link:p.link,time:st==='Interview'?p.ivt:'',notes:[p.role&&'Role: '+p.role,p.skills&&'Skills: '+p.skills].filter(Boolean).join('\n')})};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pair],[data-padv]');if(!b)return;e.stopPropagation();
+ if(b.dataset.padv){const id=b.dataset.padv,p=S.pairs[id],i=PSTG.indexOf(p.stage);if(i<0||i>=PSTG.length-1)return;const old={...p};put('pairs',id,{...p,stage:PSTG[i+1]});toast('Moved to '+PSTG[i+1],()=>put('pairs',id,old))}
+ else{e.preventDefault();openPair(b.dataset.pair)}},true);
+function upPair(){const lim=kOf(new Date(nd.getTime()+14*864e5)),ev=pairs().flatMap(pairEv).filter(e=>e.k>=TODAY&&e.k<=lim).sort((a,b)=>(a.k+(a.t||'')).localeCompare(b.k+(b.t||''))),od=pairs().filter(p=>p.fu&&p.fu<TODAY&&!PXS.includes(p.stage));
+ if(!ev.length&&!od.length)return;$('upn').insertAdjacentHTML('beforeend',`<p class="lbl">Client pairing</p><ul class="tl">${od.map(p=>`<li style="--c:#c94545"><button class="tt" data-pair="${esc(p.id)}">Follow up · ${esc(p.co)}<small class="late">Overdue since ${fmt(p.fu)}</small></button></li>`).join('')}${ev.map(e=>`<li style="--c:${CATS['Client Pairing']}"><button class="tt" data-pair="${esc(e.p.id)}">${esc(e.l)} · ${esc(e.p.co)}<small>${[fmt(e.k),e.t?fmtTime(e.t):'',e.p.stage].filter(Boolean).map(esc).join(' · ')}</small></button></li>`).join('')}</ul>`)}
+const pfired=new Set();
+function pmTick(){if(!RM)return;const n=new Date(),k=kOf(n),mins=n.getHours()*60+n.getMinutes();
+ for(const p of pairs()){if(p.ivd!==k||!p.ivt||PXS.includes(p.stage))continue;const[h,mi]=p.ivt.split(':').map(Number),d=h*60+mi-mins,key=p.id+k+p.ivt;if(d<0||d>10||pfired.has(key))continue;pfired.add(key);const msg=`Client interview with ${p.co} at ${fmtTime(p.ivt)}`;toast('Reminder: '+msg);try{if('Notification'in window&&Notification.permission==='granted')new Notification('2027 planner',{body:msg})}catch{}}}
+setInterval(pmTick,30000);setTimeout(pmTick,2500);
 
 // world clock
 const TZS=Intl.supportedValuesOf?Intl.supportedValuesOf('timeZone'):['Asia/Manila','America/New_York','America/Chicago','America/Denver','America/Los_Angeles','Europe/London','Europe/Zurich','Europe/Paris','Asia/Tokyo','Asia/Singapore','Asia/Dubai','Australia/Sydney'];
