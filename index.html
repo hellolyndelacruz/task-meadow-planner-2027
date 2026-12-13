@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="mxm1v1cp">
+<meta name="build" content="mxm3bk02">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2027 Planner</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='4' y='8' width='56' height='52' rx='10' fill='%23fcf3e3' stroke='%234e6a36' stroke-width='4'/><path d='M4 18a10 10 0 0 1 10-10h36a10 10 0 0 1 10 10v6H4z' fill='%234e6a36'/><rect x='16' y='2' width='7' height='14' rx='3.5' fill='%232c3323'/><rect x='41' y='2' width='7' height='14' rx='3.5' fill='%232c3323'/><circle cx='45' cy='35' r='6' fill='%23e3a94f'/><path d='M9 56l15-20 8 10 7-7 16 17z' fill='%234e6a36'/></svg>">
@@ -120,6 +120,29 @@ select[data-stg]{border-left:4px solid var(--c)}
 .pclosed{display:flex;flex-wrap:wrap;gap:10px}.pclosed .pcard{min-width:220px}
 #pdlg{width:min(680px,calc(100% - 24px))}
 .chip.pr{font-weight:800}
+.rbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}.rbar input{flex:1 1 260px}
+.rchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.rchips button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 12px;min-height:32px;font-size:13px;font-weight:800;color:var(--mute)}
+.rchips button i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.rchips button[aria-pressed=true]{background:color-mix(in srgb,var(--c,var(--olive)) 18%,var(--card));border-color:var(--c,var(--olive));color:var(--ink)}
+.rchips small{font-weight:700;opacity:.7}
+.fav{width:22px;height:22px;border-radius:6px;flex:none;display:inline-grid;place-items:center;font-size:12px;font-weight:800;background:color-mix(in srgb,var(--c) 22%,var(--card));color:var(--ink);object-fit:contain}
+.rl{display:grid;gap:6px}
+.rrow{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:6px 10px}
+.rrow .rn{flex:1;min-width:0}.rrow .rn a,.rcard h3 a{color:var(--ink);text-decoration:none;font-weight:800}.rrow .rn a:hover,.rcard h3 a:hover{text-decoration:underline}
+.rrow small,.rcard small{display:block;color:var(--mute);font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rtags{display:flex;flex-wrap:wrap;gap:4px}.rtags button{font-size:11px;font-weight:800;color:var(--mute);background:var(--soft);border-radius:99px;padding:1px 8px}
+.racts{display:flex;align-items:center;gap:2px;flex:none}.racts .x{width:32px;height:32px;font-size:15px}.racts .x.on{color:var(--gold)}
+.racts select{min-height:30px;padding:0 6px;font-size:12px;width:auto}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.rcard{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--sh)}
+.rcard h3{display:flex;align-items:center;gap:8px;font-size:15px;font-family:inherit}
+.rcard p{font-size:13px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rcard .racts{margin-top:auto;flex-wrap:wrap}
+.rpin{font-size:11px;font-weight:800;color:var(--olive)}
+#rcmp{margin-bottom:14px}#rcmp .rcr{display:flex;gap:8px;align-items:center;margin-bottom:6px}#rcmp .rcr input[type=text]{flex:1}#rcmp input[type=color]{width:42px;height:36px;padding:2px}#rcmp select{width:auto}
+#rdup{color:var(--red);font-weight:700;font-size:13px}
+@media(max-width:600px){.rrow{flex-wrap:wrap}.racts{width:100%;justify-content:flex-end}}
 .chip.soft{background:var(--c);border-left-color:color-mix(in srgb,var(--c) 55%,#6b4a5e);color:#3a2a35}
 .tl li.soft{border-left-color:color-mix(in srgb,var(--c) 70%,#6b4a5e)}
 .tag.soft{background:var(--c);color:#3a2a35}
@@ -362,7 +385,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
    </div>
    <div class="hud" id="hud"></div>
   </div>
-  <nav class="scroll" id="nav"><a href="#calendar">Calendar</a><a href="#tasks">Task list</a><a href="#jobs">Job hunt</a><a href="#pair">Client pairing</a><a href="#year">Year</a><a href="#habits">Habits</a><a href="#clock">World clock</a><a href="#gcal">Google Calendar</a><a href="#toolkit">VA toolkit</a></nav>
+  <nav class="scroll" id="nav"><a href="#calendar">Calendar</a><a href="#tasks">Task list</a><a href="#jobs">Job hunt</a><a href="#pair">Client pairing</a><a href="#res">Resources</a><a href="#year">Year</a><a href="#habits">Habits</a><a href="#clock">World clock</a><a href="#gcal">Google Calendar</a><a href="#toolkit">VA toolkit</a></nav>
  </div>
 </header>
 <main class="band"><div class="in">
@@ -402,6 +425,13 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <div class="pipe" id="pipe" aria-label="Pairing pipeline"></div>
   <h2 class="h2s">Not selected, on hold or withdrawn</h2>
   <div class="pclosed" id="pclosed"></div>
+ </section>
+ <section class="view" id="v-res" hidden>
+  <div class="phd"><div><h2>Resource library</h2><p class="empty">Saved links for job hunting, learning and tools. They stay bookmarks unless you turn one into an application or reminder.</p></div><button class="pri" type="button" data-res="">+ Add resource</button></div>
+  <div class="rbar"><input id="rq" type="search" placeholder="Search name, link, notes or #tag" aria-label="Search resources"><span class="seg" role="group" aria-label="Layout"><button type="button" data-rv="list">List</button><button type="button" data-rv="cards">Cards</button></span><button class="ghost" type="button" id="rcmb" aria-expanded="false">Categories</button></div>
+  <div class="card" id="rcmp" hidden></div>
+  <div class="rchips" id="rchips" role="group" aria-label="Filter by category"></div>
+  <div id="rlist"></div>
  </section>
  <section class="view" id="v-year" hidden>
   <div class="yt">
@@ -518,6 +548,18 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <div class="acts"><button class="pri" id="qsave">Save</button><button class="ghost" type="button" id="qtask">+ Add task</button><button class="ghost" type="button" id="qcancel">Cancel</button><span class="grow"></span><button class="ghost" type="button" id="qdel">Delete</button></div>
  </form>
 </dialog>
+<dialog id="rdlg">
+ <form id="rf" method="dialog">
+  <h2 id="rtitle">New resource</h2>
+  <div><label for="r-url">Website link</label><input id="r-url" required placeholder="e.g. onlinejobs.ph" inputmode="url" autocomplete="off"><p id="rdup" hidden></p></div>
+  <div><label for="r-name">Name</label><input id="r-name" placeholder="Leave blank to use the website name"></div>
+  <div class="r2"><div><label for="r-cat">Category</label><select id="r-cat"></select></div><div id="r-stw"><label for="r-st">Learning status</label><select id="r-st"><option value="">None</option><option>To Explore</option><option>In Progress</option><option>Completed</option></select></div></div>
+  <div><label for="r-tags">Tags (comma separated)</label><input id="r-tags" placeholder="e.g. lead gen, free, philippines"></div>
+  <div><label for="r-notes">Notes</label><textarea id="r-notes" rows="2" placeholder="What it's for, login hints, what to check"></textarea></div>
+  <div class="r2"><div><label for="r-added">Date added</label><input id="r-added" type="date"></div><div style="display:flex;gap:16px;align-items:flex-end;padding-bottom:10px"><label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="r-fav" style="width:auto">Favorite</label><label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="r-pin" style="width:auto">Pin to top</label></div></div>
+  <div class="acts"><button class="pri" id="rsave">Save</button><button class="ghost" type="button" id="rapp">+ Application</button><button class="ghost" type="button" id="rrem">Remind me to apply</button><button class="ghost" type="button" id="rcancel">Cancel</button><span class="grow"></span><button class="ghost" type="button" id="rdel">Delete</button></div>
+ </form>
+</dialog>
 <dialog id="adlg">
  <form id="af" method="dialog">
   <h2 id="atitle">Job application</h2>
@@ -574,9 +616,9 @@ const nd=new Date(),TODAY=`${nd.getFullYear()}-${pad(nd.getMonth()+1)}-${pad(nd.
 const dim=m=>new Date(yr(m),mo(m)+1,0).getDate(),first=m=>new Date(yr(m),mo(m),1).getDay();
 const fmt=s=>{const[,m,d]=s.split('-').map(Number);return `${MN[m-1].slice(0,3)} ${d}`};
 const fmtTime=t=>{if(!t)return'';let[h,mi]=t.split(':').map(Number);const ap=h<12?'AM':'PM';h=h%12||12;return `${h}:${pad(mi)} ${ap}`};
-const S={pairs:{},apps:{},prog:{},tasks:{},months:{},habits:{},meta:{},tpl:{},sheets:{},work:null,view:'calendar',m:nd.getFullYear()===Y?nd.getMonth():(nd.getFullYear()===Y-1&&nd.getMonth()>=10?nd.getMonth()-12:0),sel:null,edit:null};
+const S={links:{},pairs:{},apps:{},prog:{},tasks:{},months:{},habits:{},meta:{},tpl:{},sheets:{},work:null,view:'calendar',m:nd.getFullYear()===Y?nd.getMonth():(nd.getFullYear()===Y-1&&nd.getMonth()>=10?nd.getMonth()-12:0),sel:null,edit:null};
 let db=null;const LS='planner2027';
-const COLS=['tasks','months','habits','meta','tpl','sheets','apps','prog','pairs'];
+const COLS=['tasks','months','habits','meta','tpl','sheets','apps','prog','pairs','links'];
 
 function setStatus(t){$('status').textContent=t}
 function loadLocal(){try{const o=JSON.parse(localStorage.getItem(LS)||'{}');for(const k of COLS)S[k]=o[k]||{}}catch{}}
@@ -698,11 +740,11 @@ function renderKey(){const L=[['ph','PH holidays'],['us','US holidays'],['oc','O
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hv]');if(!b)return;HV[b.dataset.hv]=!HV[b.dataset.hv];try{localStorage.setItem('planner2027-hv',JSON.stringify(HV))}catch{}render()});
 function render(){renderKey();if(typeof SKP!=='undefined')applySkin();renderHero();
  for(const a of $('nav').children)a.toggleAttribute('aria-current',a.hash==='#'+S.view);
- for(const v of ['calendar','tasks','jobs','pair','year','habits','clock','toolkit','work','gcal'])$('v-'+v).hidden=v!==S.view;
- if(S.view==='calendar')renderCal();else if(S.view==='tasks')renderTasks();else if(S.view==='year')renderYear();else if(S.view==='clock')renderClock();else if(S.view==='toolkit')renderToolkit();else if(S.view==='work')renderWork();else if(S.view==='gcal')renderGcal();else if(S.view==='jobs')renderJobs();else if(S.view==='pair')renderPair();else renderHabits();
+ for(const v of ['calendar','tasks','jobs','pair','res','year','habits','clock','toolkit','work','gcal'])$('v-'+v).hidden=v!==S.view;
+ if(S.view==='calendar')renderCal();else if(S.view==='tasks')renderTasks();else if(S.view==='year')renderYear();else if(S.view==='clock')renderClock();else if(S.view==='toolkit')renderToolkit();else if(S.view==='work')renderWork();else if(S.view==='gcal')renderGcal();else if(S.view==='jobs')renderJobs();else if(S.view==='pair')renderPair();else if(S.view==='res')renderRes();else renderHabits();
 }
 
-function route(){const h=location.hash.slice(1);S.view=['calendar','tasks','jobs','pair','year','habits','clock','toolkit','gcal'].includes(h)?h:'calendar';render()}
+function route(){const h=location.hash.slice(1);S.view=['calendar','tasks','jobs','pair','res','year','habits','clock','toolkit','gcal'].includes(h)?h:'calendar';render()}
 
 // dialog
 function fillCats(){const o=Object.keys(cats()).map(c=>`<option>${esc(c)}</option>`).join('');for(const[id,pre]of[['f-cat',''],['fc','<option value="">All categories</option><option value="@w">All work and career</option><option value="@p">All personal</option>'],['ttc','']]){const el=$(id),v=el.value;el.innerHTML=pre+o;if(v)el.value=v}}
@@ -836,8 +878,8 @@ function renderJobs(){
  const P=prog();
  $('plist').innerHTML=P.length?`<ul class="tl">${P.map(p=>`<li style="--c:${PTC[p.type]||'#4f7bab'}"><span class="tt">${/^https:\/\//.test(p.link||'')?`<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.name)}</a>`:esc(p.name)}<span class="pdt">${esc(p.type)} · <input type="date" value="${esc(p.start||'')}" data-pst="${esc(p.id)}" aria-label="Start date" title="Start date"> to <input type="date" value="${esc(p.due||'')}" data-pend="${esc(p.id)}" aria-label="End date" title="End date"><span class="wdb">${WDN.map((n,i)=>`<button type="button" data-pday="${esc(p.id)}:${i}" aria-pressed="${(p.days||[]).includes(i)}" aria-label="${n}">${n.slice(0,2)}</button>`).join('')}</span><input class="phr" type="number" min="0.5" max="24" step="0.5" value="${+p.hrs||''}" placeholder="hrs" data-phr="${esc(p.id)}" aria-label="Hours per session" title="Hours per session">${pdays(p)?`<b>${pdays(p)} ${(p.days||[]).length?(pdays(p)===1?'session':'sessions'):(pdays(p)===1?'day':'days')}${+p.hrs?` · ${+(pdays(p)*p.hrs).toFixed(1)} hrs total`:''}</b>`:''}</span><span class="pbar"><i style="width:${+p.pct||0}%"></i></span></span><input type="range" min="0" max="100" step="10" value="${+p.pct||0}" data-pct="${esc(p.id)}" aria-label="Progress for ${esc(p.name)}"><b class="pct">${+p.pct||0}%</b><button class="x" type="button" data-pdel="${esc(p.id)}" aria-label="Delete ${esc(p.name)}">×</button></li>`).join('')}</ul>`:'<p class="empty">Add a course, certification or portfolio sample to track your progress.</p>';
 }
-function openApp(id){const a=id?S.apps[id]:{};S.aedit=id||null;$('atitle').textContent=id?'Edit application':'New application';
- for(const k of ['co','role','src','post','applied','fu','rate','notes'])$('a-'+k).value=a?.[k]||'';$('a-stage').value=a?.stage||'Applied';if(!id)$('a-applied').value=inRange(TODAY)?TODAY:'';
+function openApp(id,pre){const a=id?S.apps[id]:(pre||{});S.aedit=id||null;$('atitle').textContent=id?'Edit application':'New application';
+ for(const k of ['co','role','src','post','applied','fu','rate','notes'])$('a-'+k).value=a?.[k]||'';$('a-stage').value=a?.stage||'Applied';if(!id&&!pre)$('a-applied').value=inRange(TODAY)?TODAY:'';
  $('adel').hidden=!id;$('aiv').hidden=!id;$('adlg').showModal();$('a-co').focus()}
 $('af').addEventListener('submit',e=>{e.preventDefault();const co=$('a-co').value.trim();if(!co)return;const o={};for(const k of ['co','role','src','post','applied','fu','rate','notes','stage'])o[k]=$('a-'+k).value.trim();
  if(!o.fu&&o.applied&&o.stage==='Applied'){const d=dOf(o.applied);d.setDate(d.getDate()+7);o.fu=kOf(d)}
@@ -913,6 +955,75 @@ const pfired=new Set();
 function pmTick(){if(!RM)return;const n=new Date(),k=kOf(n),mins=n.getHours()*60+n.getMinutes();
  for(const p of pairs()){if(p.ivd!==k||!p.ivt||PXS.includes(p.stage))continue;const[h,mi]=p.ivt.split(':').map(Number),d=h*60+mi-mins,key=p.id+k+p.ivt;if(d<0||d>10||pfired.has(key))continue;pfired.add(key);const msg=`Client interview with ${p.co} at ${fmtTime(p.ivt)}`;toast('Reminder: '+msg);try{if('Notification'in window&&Notification.permission==='granted')new Notification('2027 planner',{body:msg})}catch{}}}
 setInterval(pmTick,30000);setTimeout(pmTick,2500);
+
+// resource library (bookmarks, kept separate from tasks and events)
+const RDEF=[['Job Platforms','#4f7bab','job'],['VA Agencies','#8b5fc7','job'],['Company Careers','#2f7d6d','job'],['Learning & Tutorials','#c98a2e','learn'],['Free Certifications','#3f9a7f','learn'],['VA Tools & Software','#5b6fd6',''],['Portfolio Inspiration','#c75c8f',''],['Templates & Resources','#b8902e',''],['Communities','#2f8fbf','']];
+const rcats=()=>S.meta.rcats?.list||RDEF;
+const rcat=n=>rcats().find(c=>c[0]===n)||[n,'#8c8b78',''];
+const normU=u=>{try{const x=new URL(/^https?:\/\//i.test(u)?u:'https://'+u);return (x.hostname.replace(/^www\./,'')+x.pathname.replace(/\/+$/,'')+x.search).toLowerCase()}catch{return u.trim().toLowerCase()}};
+const hostOf=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch{return ''}};
+const links=()=>Object.entries(S.links).map(([id,x])=>({...x,id}));
+let RF={cat:'',tag:''};try{S.rv=localStorage.getItem(LS+'-rv')||'list'}catch{S.rv='list'}
+const favi=x=>{const h=hostOf(x.url),l=esc((x.name||h||'?').trim().charAt(0).toUpperCase());return IN_CLAUDE||!h?`<span class="fav">${l}</span>`:`<img class="fav" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(h)}&sz=64" alt="" loading="lazy" data-l="${l}">`};
+document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.classList?.contains('fav')){const sp=document.createElement('span');sp.className='fav';sp.textContent=t.dataset.l||'?';t.replaceWith(sp)}},true);
+function rActs(x,card){const k=rcat(x.cat)[2],job=k==='job',learn=k==='learn';
+ return `<div class="racts">${learn?`<select data-rst="${esc(x.id)}" aria-label="Learning status"><option value="">Status</option>${['To Explore','In Progress','Completed'].map(v=>`<option${x.st===v?' selected':''}>${v}</option>`).join('')}</select>`:''}${job?`<button class="ghost sm" type="button" data-rapp="${esc(x.id)}">+ Application</button><button class="ghost sm" type="button" data-rrem="${esc(x.id)}">Remind</button>`:''}<button class="x${x.fav?' on':''}" type="button" data-rfav="${esc(x.id)}" aria-pressed="${!!x.fav}" aria-label="Favorite" title="Favorite">${x.fav?'★':'☆'}</button><button class="x${x.pin?' on':''}" type="button" data-rpin="${esc(x.id)}" aria-pressed="${!!x.pin}" aria-label="Pin" title="${x.pin?'Unpin':'Pin to top'}">${x.pin?'▲':'△'}</button><button class="x" type="button" data-res="${esc(x.id)}" aria-label="Edit" title="Edit">✎</button></div>`}
+function renderRes(){
+ for(const b of document.querySelectorAll('[data-rv]'))b.setAttribute('aria-pressed',b.dataset.rv===S.rv);
+ const L=links(),q=$('rq').value.trim().toLowerCase(),cnt=n=>L.filter(x=>x.cat===n).length;
+ $('rchips').innerHTML=`<button type="button" data-rc="" aria-pressed="${!RF.cat}">All <small>${L.length}</small></button><button type="button" data-rc="★" aria-pressed="${RF.cat==='★'}" style="--c:var(--gold)">★ Favorites <small>${L.filter(x=>x.fav).length}</small></button>${rcats().map(([n,c])=>`<button type="button" data-rc="${esc(n)}" aria-pressed="${RF.cat===n}" style="--c:${esc(c)}"><i></i>${esc(n)} <small>${cnt(n)}</small></button>`).join('')}${RF.tag?`<button type="button" data-rtag="" aria-pressed="true">#${esc(RF.tag)} ✕</button>`:''}`;
+ const qt=q.startsWith('#')?q.slice(1):'';
+ const f=L.filter(x=>(!RF.cat||(RF.cat==='★'?x.fav:x.cat===RF.cat))&&(!RF.tag||(x.tags||[]).includes(RF.tag))&&(!q||(qt?(x.tags||[]).some(t=>t.includes(qt)):[x.name,x.url,x.notes,(x.tags||[]).join(' '),x.cat].join(' ').toLowerCase().includes(q))))
+  .sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||(b.added||'').localeCompare(a.added||'')||(b.made||0)-(a.made||0));
+ if(!L.length){$('rlist').innerHTML=`<div class="card" style="text-align:center;padding:32px 18px"><h3>Save your first link</h3><p class="empty" style="margin:8px 0 14px">Job boards, agencies, free courses, tools: keep them all here.</p><button class="pri" type="button" data-res="">+ Add resource</button></div>`;return}
+ if(!f.length){$('rlist').innerHTML='<p class="empty">No resources match.</p>';return}
+ const tg=x=>(x.tags||[]).length?`<span class="rtags">${x.tags.map(t=>`<button type="button" data-rtag="${esc(t)}">#${esc(t)}</button>`).join('')}</span>`:'';
+ const meta=x=>[hostOf(x.url),x.cat,x.st,x.added?'added '+fmt(x.added):''].filter(Boolean).map(esc).join(' · ');
+ $('rlist').innerHTML=S.rv==='cards'?`<div class="rgrid">${f.map(x=>`<article class="rcard" style="--c:${esc(rcat(x.cat)[1])}">${x.pin?'<span class="rpin">▲ Pinned</span>':''}<h3>${favi(x)}<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name||hostOf(x.url))}</a></h3><small>${meta(x)}</small>${x.notes?`<p>${esc(x.notes)}</p>`:''}${tg(x)}${rActs(x,1)}</article>`).join('')}</div>`
+  :`<div class="rl">${f.map(x=>`<div class="rrow" style="--c:${esc(rcat(x.cat)[1])}">${favi(x)}<div class="rn"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name||hostOf(x.url))}</a>${x.pin?' <span class="rpin">▲</span>':''}<small>${meta(x)}${x.notes?' · '+esc(x.notes):''}</small>${tg(x)}</div>${rActs(x)}</div>`).join('')}</div>`;
+}
+function rFillCats(v){$('r-cat').innerHTML=rcats().map(([n])=>`<option>${esc(n)}</option>`).join('');if(v)$('r-cat').value=v;rStToggle()}
+const rStToggle=()=>{$('r-stw').hidden=rcat($('r-cat').value)[2]!=='learn';const job=rcat($('r-cat').value)[2]==='job'&&!!S.redit;$('rapp').hidden=!job;$('rrem').hidden=!job};
+$('r-cat').addEventListener('change',rStToggle);
+function openRes(id){const x=id?S.links[id]:{};S.redit=id||null;S.rdupOk=false;$('rtitle').textContent=id?'Edit resource':'New resource';
+ $('r-url').value=x.url||'';$('r-name').value=x.name||'';rFillCats(x.cat||(RF.cat&&RF.cat!=='★'?RF.cat:rcats()[0][0]));$('r-st').value=x.st||'';$('r-tags').value=(x.tags||[]).join(', ');$('r-notes').value=x.notes||'';$('r-added').value=x.added||TODAY;$('r-fav').checked=!!x.fav||(!id&&RF.cat==='★');$('r-pin').checked=!!x.pin;
+ $('rdup').hidden=true;$('rsave').textContent='Save';$('rdel').hidden=!id;rStToggle();$('rdlg').showModal();$('r-url').focus()}
+$('r-url').addEventListener('input',()=>{S.rdupOk=false;$('rdup').hidden=true;$('rsave').textContent='Save'});
+$('rf').addEventListener('submit',e=>{e.preventDefault();let u=$('r-url').value.trim();if(!u)return;if(!/^https?:\/\//i.test(u))u='https://'+u;
+ try{new URL(u)}catch{toast('That link does not look right');$('r-url').focus();return}
+ const d=links().find(x=>x.id!==S.redit&&normU(x.url)===normU(u));
+ if(d&&!S.rdupOk){S.rdupOk=true;$('rdup').textContent=`Already saved as "${d.name||hostOf(d.url)}" in ${d.cat}. Press Save again to keep both.`;$('rdup').hidden=false;$('rsave').textContent='Save anyway';return}
+ const tags=[...new Set($('r-tags').value.split(',').map(t=>t.trim().toLowerCase().replace(/^#/,'')).filter(Boolean))];
+ const o={url:u,name:$('r-name').value.trim()||hostOf(u),cat:$('r-cat').value,st:rcat($('r-cat').value)[2]==='learn'?$('r-st').value:'',tags,notes:$('r-notes').value.trim(),added:$('r-added').value||TODAY,fav:$('r-fav').checked,pin:$('r-pin').checked};
+ const id=S.redit||uid();put('links',id,{...(S.links[id]||{made:Date.now()}),...o});$('rdlg').close()});
+$('rcancel').onclick=()=>$('rdlg').close();
+$('rdel').onclick=()=>{const id=S.redit,x=S.links[id];if(!id)return;del('links',id);$('rdlg').close();toast('Resource deleted',()=>put('links',id,x))};
+const rApp=id=>{const x=S.links[id];if(!x)return;const src={'onlinejobs.ph':'OnlineJobs.ph','upwork.com':'Upwork','linkedin.com':'LinkedIn','indeed.com':'Indeed','ph.indeed.com':'Indeed'}[hostOf(x.url)]||(rcat(x.cat)[0]==='Company Careers'?'Company website':'Other');openApp(null,{co:x.name,post:x.url,src,stage:'Saved',notes:x.notes})};
+const rRem=id=>{const x=S.links[id];if(!x)return;openTask(null,'',{title:'Apply · '+x.name,cat:'Job Hunting',pri:'Medium',link:x.url,notes:x.notes})};
+$('rapp').onclick=()=>{const id=S.redit;$('rdlg').close();rApp(id)};
+$('rrem').onclick=()=>{const id=S.redit;$('rdlg').close();rRem(id)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-res],[data-rfav],[data-rpin],[data-rc],[data-rtag],[data-rv],[data-rapp],[data-rrem]');if(!b)return;const d=b.dataset;
+ if(d.res!==undefined)openRes(d.res);
+ else if(d.rfav){const x=S.links[d.rfav];put('links',d.rfav,{...x,fav:!x.fav})}
+ else if(d.rpin){const x=S.links[d.rpin];put('links',d.rpin,{...x,pin:!x.pin})}
+ else if(d.rc!==undefined){RF.cat=RF.cat===d.rc&&d.rc?'':d.rc;renderRes()}
+ else if(d.rtag!==undefined){RF.tag=d.rtag;renderRes()}
+ else if(d.rv){S.rv=d.rv;try{localStorage.setItem(LS+'-rv',S.rv)}catch{}renderRes()}
+ else if(d.rapp)rApp(d.rapp);else if(d.rrem)rRem(d.rrem)});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.rst){const x=S.links[t.dataset.rst];put('links',t.dataset.rst,{...x,st:t.value})}});
+$('rq').addEventListener('input',renderRes);
+// category manager
+function renderRcm(){const cl=rcats();$('rcmp').innerHTML=`<h3 style="margin-bottom:8px">Categories</h3>${cl.map(([n,c,k],i)=>`<div class="rcr"><input type="color" value="${esc(c)}" data-rcc="${i}" aria-label="Color for ${esc(n)}"><input type="text" value="${esc(n)}" data-rcn="${i}" aria-label="Name"><select data-rck="${i}" aria-label="Type"><option value=""${!k?' selected':''}>General</option><option value="job"${k==='job'?' selected':''}>Job related</option><option value="learn"${k==='learn'?' selected':''}>Learning</option></select><button class="x" type="button" data-rcd="${i}" aria-label="Delete ${esc(n)}">✕</button></div>`).join('')}<form id="rcadd" class="rcr" style="margin-top:10px"><input type="color" id="rcac" value="#8b5fc7" aria-label="New category color"><input type="text" id="rcan" placeholder="New category name" aria-label="New category name"><button class="ghost sm">Add</button></form><p class="empty" style="font-size:12px">Job related adds "+ Application" and "Remind" buttons. Learning adds a status.</p>`;
+ $('rcadd').onsubmit=e=>{e.preventDefault();const n=$('rcan').value.trim();if(!n)return;if(rcats().some(c=>c[0].toLowerCase()===n.toLowerCase())){toast('That category already exists');return}saveRc([...rcats(),[n,$('rcac').value,'']]);RF.cat=n}}
+const saveRc=list=>put('meta','rcats',{list});
+$('rcmb').onclick=()=>{const o=$('rcmp').hidden;$('rcmp').hidden=!o;$('rcmb').setAttribute('aria-expanded',o);if(o)renderRcm()};
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(d.rcc===undefined&&d.rcn===undefined&&d.rck===undefined)return;const cl=rcats().map(c=>[...c]);
+ if(d.rcc!==undefined)cl[+d.rcc][1]=t.value;
+ else if(d.rck!==undefined)cl[+d.rck][2]=t.value;
+ else{const i=+d.rcn,old=cl[i][0],n=t.value.trim();if(!n||n===old){t.value=old;return}if(cl.some((c,j)=>j!==i&&c[0].toLowerCase()===n.toLowerCase())){toast('That category already exists');t.value=old;return}cl[i][0]=n;for(const x of links())if(x.cat===old){const{id,...y}=x;put('links',id,{...y,cat:n})}if(RF.cat===old)RF.cat=n}
+ saveRc(cl);renderRcm()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rcd]');if(!b)return;const cl=rcats(),i=+b.dataset.rcd,n=cl[i][0],used=links().filter(x=>x.cat===n).length;
+ if(used){toast(`Move or delete the ${used} ${used===1?'resource':'resources'} in "${n}" first`);return}if(cl.length<2)return;saveRc(cl.filter((_,j)=>j!==i));if(RF.cat===n)RF.cat='';setTimeout(renderRcm)});
 
 // correct misclassified personal events and merge repeated copies (runs once per load, after data arrives)
 let migDone=false;
